@@ -1,0 +1,5 @@
+ssh-keygen -l -f /data/var/ssh/ssh_host_rsa_key 2>&1 | cut -c1-100; echo "rsa -l rc=$?"
+ssh-keygen -y -f /data/var/ssh/ssh_host_rsa_key 2>&1 | cut -c1-60
+@40 /system/bin/sshd -ddd -t -f /dev/null -h /data/var/ssh/ssh_host_ed25519_key 2>&1 | tail -12
+@40 /system/bin/sshd -ddd -t -f /dev/null -h /data/var/ssh/ssh_host_rsa_key 2>&1 | tail -12
+@40 /system/bin/sshd -ddd -t -f /dev/null -o UsePAM=yes -h /data/var/ssh/ssh_host_ed25519_key 2>&1 | tail -12

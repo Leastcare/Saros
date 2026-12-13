@@ -1,0 +1,3 @@
+@60 /data/home/root/saros/api_probe 10 200 50
+@30 /data/home/root/saros/udp_probe 10.0.2.2 50009 5 200; echo "negative control exit=$?"
+@120 /data/home/root/saros/udp_probe 10.0.2.2 50001 100 500; echo "udp_probe exit=$?"

@@ -1,0 +1,11 @@
+uname -a; id
+pidin arg | grep -E "sshd|qconn|dumper|io-sock|slog2|ksh"
+ls -l /system/bin/sshd /system/bin/ssh-keygen /system/bin/sshd-session /system/bin/sshd-auth /system/etc/ssh
+cat /system/etc/ssh/sshd_config
+ls -l /data/var/ssh
+ls -ld /data/var/dumper /data/var/dumper/cores
+ls -l /data/var/dumper/cores
+ls -l /system/etc/pam /system/etc/pam/pam.conf /system/lib/dll/pam
+@30 slog2info 2>&1 | tail -70
+@30 sshd -t -f /system/etc/ssh/sshd_config
+ls -l /usr/libexec /system/libexec

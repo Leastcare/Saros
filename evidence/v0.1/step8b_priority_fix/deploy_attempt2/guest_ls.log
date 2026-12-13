@@ -1,0 +1,12 @@
+
+### [1] ls -l /data/home/root/saros
+ls -l /data/home/root/saros; echo MK""RD_1
+total 150
+-rwxr-xr-x  1 root root 10152 2026-12-13 07:36 api_probe
+-rw-r--r--  1 root root   624 2026-12-13 10:14 i5_run2.out
+-rwxr-xr-x  1 root root 18344 2026-12-13 10:11 saros-ctrl
+-rwxr-xr-x  1 root root 18344 2026-12-13 10:48 saros-ctrl-faultprio-TESTONLY
+-rwxr-xr-x  1 root root 18344 2026-12-13 10:47 saros-ctrl-v2
+-rwxr-xr-x  1 root root 10152 2026-12-13 07:36 udp_probe
+MKRD_1
+

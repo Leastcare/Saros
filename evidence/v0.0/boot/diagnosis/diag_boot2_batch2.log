@@ -1,0 +1,127 @@
+### connect, initial bytes: '\r\r\n# '
+
+### [1] ls -la /data/var/dumper
+ls -la /data/var/dumper; echo MK""RD_1
+total 15416
+drwx------   2 30   30      4096 2026-12-13 05:26 .
+drwxr-xr-x  10 root root    4096 2026-12-13 05:09 ..
+-rw-r-----   1 root 30   7884800 2026-12-13 05:26 sshd.core
+MKRD_1
+
+### [2] slog2info 2>&1 | grep -i -E "dumper|sshd|sigsegv|signal|fault|core|terminated|abnormal" | grep -v -E "io_usb_otg|iousb0" | tail -30
+
+# slog2info 2>&1 | grep -i -E "dumper|sshd|sigsegv|signal|fault|core|terminated|abnormal" | grep -v -E "io_usb_otg|iousb0" | tail -30; echo MK""RD_2
+Dec 13 05:24:50.278                  random.131081              qcrypto*     0  qcrypto: default tag: 'random'
+Dec 13 05:24:54.318                  dhcpcd.221199                 slog      0  <30>Dec 13 05:24:54 dhcpcd[225297-1]: vtnet0: adding default route via fe80::2
+Dec 13 05:24:59.170                  dhcpcd.221199                 slog      0  <30>Dec 13 05:24:59 dhcpcd[225297-1]: vtnet0: adding default route via 10.0.2.2
+MKRD_2
+
+
+### [3] sshd -h 2>&1 | head -5; echo "sshd -h rc=$?"
+# sshd -h 2>&1 | head -5; echo "sshd -h rc=$?"; echo MK""RD_3
+sshd: option requires an argument -- h
+OpenSSH_10.4p1, OpenSSL 3.0.22 25 Aug 2026
+usage: sshd [-46DdeGiqTtV] [-C connection_spec] [-c host_cert_file]
+            [-E log_file] [-f config_file] [-g login_grace_time]
+            [-h host_key_file] [-o option] [-p port] [-u len]
+sshd -h rc=0
+MKRD_3
+
+### [4] ssh-keygen -y -f /data/var/ssh/ssh_host_ed25519_key 2>&1 | cut -c1-60
+
+# ssh-keygen -y -f /data/var/ssh/ssh_host_ed25519_key 2>&1 | cut -c1-60; echo MK""RD_4
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILRGgcPnYvwyILCtReRqnBS8
+MKRD_4
+
+
+### [5] sshd -t -f /dev/null; echo "sshd -t -f /dev/null rc=$?"
+# sshd -t -f /dev/null; echo "sshd -t -f /dev/null rc=$?"; echo MK""RD_5
+sshd: no hostkeys available -- exiting.
+sshd -t -f /dev/null rc=1
+MKRD_5
+
+### [6] ldd /system/bin/sshd 2>&1 | head -20
+
+# ldd /system/bin/sshd 2>&1 | head -20; echo MK""RD_6
+	libsecpol.so.1 => /proc/boot/libsecpol.so.1 (0x281884a000)
+	libpam.so.2 => /system/lib/libpam.so.2 (0x2818851000)
+	libsocket.so.4 => /proc/boot/libsocket.so.4 (0x281885f000)
+	libregex.so.1 => /proc/boot/libregex.so.1 (0x28188ae000)
+	libcrypto.so.3 => /proc/boot/libcrypto.so.3 (0x28188c1000)
+	libz.so.2 => /proc/boot/libz.so.2 (0x2818d30000)
+	libc.so.6 => /proc/boot/libc.so.6 (0x2818d4c000)
+	libgcc_s.so.1 => /proc/boot/libgcc_s.so.1 (0x2818dff000)
+MKRD_6
+
+
+### [7] LD_DEBUG=libs sshd -t -f /system/etc/ssh/sshd_config 2>&1 | tail -40
+# LD_DEBUG=libs sshd -t -f /system/etc/ssh/sshd_config 2>&1 | tail -40; echo MK""RD_7
+libs: load_object: attempt load of libc.so.6
+libs: find_file:2180: name=libc.so.6 libpath=/proc/boot:/system/lib:/system/lib/dll rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libc.so.6 path=/proc/boot:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libc.so.6
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libc.so.6: file opened
+libs: searchpath:2139:/proc/boot/libc.so.6: success
+libs: libc.so.6: found; real path:/proc/boot/libc.so.6
+libs: load_elf: Shared library base: 0x373a756000
+libs: load_elf: libc.so.6 relro segment is now lazy mapping; 373a7fd000-373a801000
+libs: load_elf: loaded lib at addr 373a756000(text) 373a7fd3b0(data)
+libs: object libc.so.6 loaded; real soname: libc.so.6 loaded from: /proc/boot/libc.so.6
+libs: load_object: attempt load of libgcc_s.so.1
+libs: find_file:2180: name=libgcc_s.so.1 libpath=/proc/boot:/system/lib:/system/lib/dll rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libgcc_s.so.1 path=/proc/boot:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libgcc_s.so.1
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libgcc_s.so.1: file opened
+libs: searchpath:2139:/proc/boot/libgcc_s.so.1: success
+libs: libgcc_s.so.1: found; real path:/proc/boot/libgcc_s.so.1
+libs: load_elf: Shared library base: 0x373a809000
+libs: load_elf: libgcc_s.so.1 relro segment is now lazy mapping; 373a825000-373a826000
+libs: load_elf: loaded lib at addr 373a809000(text) 373a825c70(data)
+libs: object libgcc_s.so.1 loaded; real soname: libgcc_s.so.1 loaded from: /proc/boot/libgcc_s.so.1
+
+libs: init: libgcc_s.so.1 obj->refcount: 1
+libs: init: libc.so.6 obj->refcount: 1
+libs: init: ldqnx-64.so.2 obj->refcount: 0
+libs: init: libz.so.2 obj->refcount: 1
+libs: init: libcrypto.so.3 obj->refcount: 1
+libs: init: libregex.so.1 obj->refcount: 1
+libs: init: libsocket.so.4 obj->refcount: 1
+libs: init: libpam.so.2 obj->refcount: 1
+libs: init: libsecpol.so.1 obj->refcount: 1
+libs: dlopen("/proc/boot/libcrypto.so.3",2)
+Mode: NOW 
+
+libs: Neither RTLD_GROUP nor RTLD_WORLD specified, assuming RTLD_GROUP | RTLD_WORLD
+libs: load_object: attempt load of /proc/boot/libcrypto.so.3
+libs: find_file:2180: name=/proc/boot/libcrypto.so.3 libpath=/proc/boot:/system/lib:/system/lib/dll rpath=NULL runpath=NULL
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libcrypto.so.3: file opened
+libs: /proc/boot/libcrypto.so.3: found; real path:/proc/boot/libcrypto.so.3
+Memory fault (core dumped) 
+MKRD_7
+
+
+### [8] (sshd -D -e -f /system/etc/ssh/sshd_config > /dev/shmem/sshd_manual.log 2>&1 &); sleep 4; echo "--- sshd_manual.log ---"; cat /dev/shmem/sshd_manual.log; echo "--- sshd running? ---"; pidin arg | grep sshd
+# (sshd -D -e -f /system/etc/ssh/sshd_config > /dev/shmem/sshd_manual.log 2>&1 &); sleep 4; echo "--- sshd_manual.log ---"; cat /dev/shmem/sshd_manual.log; echo "--- sshd running? ---"; pidin arg | grep sshd; echo MK""RD_8
+--- sshd_manual.log ---
+sshd requires execution with an absolute path
+--- sshd running? ---
+  843792 grep sshd 
+MKRD_8
+
+
+### [9] ls -la /data/var/dumper
+# ls -la /data/var/dumper; echo MK""RD_9
+total 15416
+drwx------   2 30   30      4096 2026-12-13 05:27 .
+drwxr-xr-x  10 root root    4096 2026-12-13 05:09 ..
+-rw-r-----   1 root 30   7884800 2026-12-13 05:27 sshd.core
+MKRD_9
+
+
+### [10] ls -la /dev/shmem
+# ls -la /dev/shmem; echo MK""RD_10
+total 0
+dr-xr-xr-x  2 root root  0 2026-12-13 05:27 pci
+dr-xr-xr-x  2 root root  0 2026-12-13 05:27 slogger2
+-rw-r--r--  2 root root 47 2026-12-13 05:27 sshd_manual.log
+MKRD_10

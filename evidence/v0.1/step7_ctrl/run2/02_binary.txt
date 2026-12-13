@@ -1,0 +1,32 @@
+== 02 binary inspection ==
+qnx/build/qnx/saros-ctrl: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=ecd3b411694844576505ec6ca9fee9b2, with debug_info, not stripped
+e34267b91ce4cf6550602a109e7b27ae63d189cfcf02ee025f06ed40c1bf1e8b  qnx/build/qnx/saros-ctrl
+size 23744 bytes
+--- program interpreter (PT_INTERP)
+  INTERP         0x000200 0x0000000000000200 0x0000000000000200 0x000017 0x000017 R   0x1
+      [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+--- ELF header
+  Class:                             ELF64
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Position-Independent Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+--- dynamic NEEDED
+ 0x0000000000000001 (NEEDED)             Shared library: [libsocket.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+--- undefined symbols (imports)
+ChannelCreate ChannelDestroy ConnectAttach ConnectDetach MsgReceivePulse _Stderr _Stdout __cxa_finalize __get_errno_ptr __inet_pton@libsocket.so.4 __isfinitef __stack_chk_fail __stack_chk_guard _fini_array _init_array _init_libc _preinit_array atexit clock_gettime close errno exit fcntl fflush fprintf fwrite getopt optarg optind perror printf pthread_getschedparam pthread_self pthread_setschedparam recvfrom@libsocket.so.4 sendto@libsocket.so.4 sigaction sigemptyset socket@libsocket.so.4 strcmp strerror strtol timer_create timer_delete timer_settime 
+--- forbidden-API check (AGENTS.md): epoll timerfd signalfd sched_setaffinity ClockPeriod
+none found
+--- shared code linked once (no duplicate implementations)
+00000000000025a0 T saros_clamp
+0000000000002450 T saros_cmd_decode
+00000000000023f0 T saros_cmd_encode
+00000000000026d0 T saros_filter_apply
+00000000000025e0 T saros_filter_init
+0000000000002810 T saros_filter_sizeof
+0000000000002530 T saros_limits_valid
+0000000000002350 T saros_state_decode
+00000000000022e0 T saros_state_encode
+00000000000024e0 T saros_vec_finite

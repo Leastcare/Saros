@@ -1,0 +1,21 @@
++ cd /home/agnib/saros
++ T=step9_readme
++ make -C qnx clean test
+make: Entering directory '/home/agnib/saros/qnx'
+rm -rf build/host build/qnx
+mkdir -p build/host
+gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -o build/host/test_wire tests/test_wire.c common/saros_wire.c -lm
+gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -o build/host/wire_dump tools/wire_dump.c common/saros_wire.c
+gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -o build/host/test_clamp tests/test_clamp.c common/saros_clamp.c -lm
+gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -fPIC -shared -o build/host/libsaros_clamp.so common/saros_clamp.c -lm
+./build/host/test_wire
+test_wire: 2502 checks, 0 failures
+./build/host/test_clamp
+test_clamp: 161 checks, 0 failures
+make: Leaving directory '/home/agnib/saros/qnx'
++ cd host
++ /home/agnib/saros-venv/bin/python -m pytest -q -p no:cacheprovider tests
+..................................                                       [100%]
+34 passed in 4.72s
++ scripts/run_i1.sh step9_readme
+evidence/v0.1/step9_final/readme_check/01_blocks_run.sh: line 6: scripts/run_i1.sh: Permission denied

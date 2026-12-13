@@ -1,0 +1,24 @@
+
+### [1] uname -a
+uname -a; echo MK""RD_1
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+MKRD_1
+
+### [2] ls -l /usr/lib/ldqnx-64.so.2 /proc/boot/ldqnx-64.so.2 /proc/boot/libm.so.3 /proc/boot/libsocket.so.4 /proc/boot/libc.so.6 /proc/boot/libgcc_s.so.1
+
+# ls -l /usr/lib/ldqnx-64.so.2 /proc/boot/ldqnx-64.so.2 /proc/boot/libm.so.3 /proc/boot/libsocket.so.4 /proc/boot/libc.so.6 /proc/boot/libgcc_s.so.1; echo MK""RD_2
+ls: /usr/lib/ldqnx-64.so.2: No such file or directory
+-r-xr-xr-x  1 root root 241664 2026-12-12 18:32 /proc/boot/ldqnx-64.so.2
+-r-xr-xr-x  1 root root 708608 2026-12-12 18:32 /proc/boot/libc.so.6
+-r-xr-xr-x  1 root root 122880 2026-12-12 18:32 /proc/boot/libgcc_s.so.1
+-r-xr-xr-x  1 root root 229376 2026-12-12 18:32 /proc/boot/libm.so.3
+-r-xr-xr-x  1 root root 299008 2026-12-12 18:32 /proc/boot/libsocket.so.4
+MKRD_2
+
+### [3] ls -l /data/home/root/saros
+
+# ls -l /data/home/root/saros; echo MK""RD_3
+total 40
+-rwxr-xr-x  1 root root 10152 2026-12-13 07:36 api_probe
+-rwxr-xr-x  1 root root 10152 2026-12-13 07:36 udp_probe
+MKRD_3

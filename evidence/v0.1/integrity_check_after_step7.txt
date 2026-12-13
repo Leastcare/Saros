@@ -1,0 +1,29 @@
+# integrity check after step 7, 2026-12-13T10:04:36+00:00
+qnxvm_pristine:
+ifs.bin: OK
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_boot2_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_ed25519_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_serialrun_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+evidence/v0.0 identical to Windows originals (106 files)
+Windows original PROGRESS_CONTEXT.md sha256 38bc6b7926051f52b02dff5c09dcc4d8d58f322ceab916d7bcdb7e74597ccf4a (frozen: 38bc6b79…ccf4a)
+third_party/so101 identical to upstream 526cc497
+earlier evidence dirs present: 10/10
+step 6 I1 run1/run2 data unchanged: 3 mismatching lines (0 = unchanged)
+VM ~/qnxvm_v01 not booted in step 7: 0 qemu processes
+saros-ctrl sha256: e34267b91ce4cf6550602a109e7b27ae63d189cfcf02ee025f06ed40c1bf1e8b (build output, gitignored)
+
+# CORRECTION appended 2026-12-13T10:05:15+00:00:
+# The line 'step 6 I1 run1/run2 data unchanged: 3 mismatching lines' above was a path error in my check:
+# the checksum file's paths are relative to host/, but the check ran from the repo root, so the files were not found.
+# Re-run from host/:
+../evidence/v0.1/step6_i1/run1/sim_cmd.csv: OK
+../evidence/v0.1/step6_i1/run1/sim_state.csv: OK
+../evidence/v0.1/step6_i1/run1/ctrl_ctrl.csv: OK

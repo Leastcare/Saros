@@ -1,0 +1,6 @@
+
+### [1] /data/home/root/saros/saros-ctrl -h; echo "usage exit=$?"
+/data/home/root/saros/saros-ctrl -h; echo "usage exit=$?"; echo MK""RD_1
+usage: saros-ctrl [-H host] [-p port] [-r rate_hz 1..1000] [-d duration_s] [-P prio 1..253]
+usage exit=2
+MKRD_1

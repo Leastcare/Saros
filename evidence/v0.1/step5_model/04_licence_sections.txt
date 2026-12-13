@@ -1,0 +1,176 @@
+# commit 526cc497b73413ecd990200b926be9357c6e6b26
+########## root LICENSE: section headers ##########
+2:License for contents in the directory 'agilex_piper/'
+29:License for contents in the directory 'agility_cassie/'
+54:License for contents in the directory 'aloha/'
+87:License for contents in the directory 'anybotics_anymal_b/'
+122:License for contents in the directory 'anybotics_anymal_c/'
+157:License for contents in the directory 'apptronik_apollo/'
+365:License for contents in the directory 'arx_l5/'
+399:License for contents in the directory 'berkeley_humanoid/'
+432:License for contents in the directory 'bitcraze_crazyflie_2/'
+447:License for contents in the directory 'booster_t1/'
+655:License for contents in the directory 'boston_dynamics_spot/'
+690:License for contents in the directory 'dyna_taku/'
+900:License for contents in the directory 'dynamixel_2r/'
+925:License for contents in the directory 'fanuc_crx5ia/'
+1004:License for contents in the directory 'flexiv_rizon4/'
+1247:License for contents in the directory 'flexiv_rizon4s/'
+1455:License for contents in the directory 'flybody/'
+1662:License for contents in the directory 'fourier_n1/'
+1869:License for contents in the directory 'franka_emika_panda/'
+2051:License for contents in the directory 'franka_fr3/'
+2294:License for contents in the directory 'franka_fr3_duo/'
+2537:License for contents in the directory 'franka_fr3_v2/'
+2776:License for contents in the directory 'google_barkour_v0/'
+2984:License for contents in the directory 'google_barkour_vb/'
+3192:License for contents in the directory 'google_robot/'
+3400:License for contents in the directory 'hello_robot_stretch/'
+3438:License for contents in the directory 'hello_robot_stretch_3/'
+3645:License for contents in the directory 'i2rt_yam/'
+3672:License for contents in the directory 'iit_softfoot/'
+3689:License for contents in the directory 'kinova_gen3/'
+3706:License for contents in the directory 'kuka_iiwa_14/'
+3743:License for contents in the directory 'leap_hand/'
+3756:License for contents in the directory 'low_cost_robot_arm/'
+3963:License for contents in the directory 'ms_human_700/'
+4170:License for contents in the directory 'pal_talos/'
+4352:License for contents in the directory 'pal_tiago/'
+4559:License for contents in the directory 'pal_tiago_dual/'
+4766:License for contents in the directory 'pndbotics_adam_lite/'
+4793:License for contents in the directory 'python/'
+5000:License for contents in the directory 'rainbow_robotics_rby1/'
+5214:License for contents in the directory 'realsense_d435i/'
+5422:License for contents in the directory 'rethink_robotics_sawyer/'
+5629:License for contents in the directory 'robot_soccer_kit/'
+5642:License for contents in the directory 'robotiq_2f85/'
+5671:License for contents in the directory 'robotiq_2f85_v4/'
+5700:License for contents in the directory 'robotis_omy_3m/'
+5907:License for contents in the directory 'robotis_op3/'
+6114:License for contents in the directory 'robotstudio_so101/'
+6321:License for contents in the directory 'seeed_rebot_devarm/'
+6348:License for contents in the directory 'shadow_dexee/'
+6556:License for contents in the directory 'shadow_hand/'
+6764:License for contents in the directory 'sharpa_wave/'
+6972:License for contents in the directory 'skydio_x2/'
+7180:License for contents in the directory 'stanford_tidybot/'
+7207:License for contents in the directory 'tetheria_aero_hand_open/'
+7415:License for contents in the directory 'toddlerbot_2xc/'
+7442:License for contents in the directory 'toddlerbot_2xm/'
+7469:License for contents in the directory 'trossen_vx300s/'
+7502:License for contents in the directory 'trossen_wx250s/'
+7535:License for contents in the directory 'trossen_wxai/'
+7570:License for contents in the directory 'trs_so_arm100/'
+7777:License for contents in the directory 'ufactory_lite6/'
+7810:License for contents in the directory 'ufactory_xarm7/'
+7843:License for contents in the directory 'umi_gripper/'
+7870:License for contents in the directory 'unitree_a1/'
+7905:License for contents in the directory 'unitree_g1/'
+7938:License for contents in the directory 'unitree_go1/'
+7973:License for contents in the directory 'unitree_go2/'
+8006:License for contents in the directory 'unitree_h1/'
+8039:License for contents in the directory 'unitree_z1/'
+8074:License for contents in the directory 'universal_robots_ur10e/'
+8106:License for contents in the directory 'universal_robots_ur5e/'
+8138:License for contents in the directory 'wonik_allegro/'
+
+########## root LICENSE: section for robotstudio_so101 ##########
+License for contents in the directory 'robotstudio_so101/'
+================================================================================
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+
+########## robotstudio_so101/README.md ##########
+# The Robot Studio SO101 Description (MJCF)
+
+> [!IMPORTANT]
+> Requires MuJoCo 3.1.3 or later.
+
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for a full history of changes.
+
+## Overview
+
+This package contains a robot description (MJCF) of the [The Robot Studio SO101 robot](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Simulation/SO101) developed by [I2
+RT Robotics]. It is derived from the [publicly available
+MJCF](https://github.com/TheRobotStudio/SO-ARM100/blob/608122e9ac330a753735f2e18aee73338e9ac407/Simulation/SO101/so101_new_calib.xml#L1).
+
+<p float="left">
+  <img src="so101.png" width="400">
+</p>
+
+## MJCF derivation steps
+
+1. Copied `so101_new_calib.xml` (commit SHA aec17bbc256d1a7342d53aaa4950595d4c30b40d).
+2. Rounded floats and reformatted the XML for readability.
+3. Switched to implicitfast.
+4. Use default `forcerange` for actuators rather than 3.35 N/m.
+5. Added primitive collision geometries for the gripper and arm.
+6. Add default collision solver parameters for the gripper that work well for manipulation.
+7. Add a camera mount.
+
+## License
+
+This model is released under the [Apache License 2.0](LICENSE).
+
+########## robotstudio_so101/CHANGELOG.md ##########
+# Changelog – SO-ARM100 Description
+
+All notable changes to this model will be documented in this file.
+
+## [2026-09-27]
+
+- Fix the `wrist_roll` joint range upper limit to match the source and the actuator `ctrlrange`.
+
+## [2026-09-18]
+
+- Add camera mount PCB board to SO101 XML and move wrist_cam forward so that it's not obstructed by the PCB board.
+
+## [2025-12-18]
+
+- Initial release.
+
+########## licence/copyright mentions inside the MJCF ##########
+
+########## robotstudio_so101/LICENSE vs official Apache-2.0 (~/saros/LICENSE) ##########
+DIFFERS:
+0a1
+> 
+c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  robotstudio_so101/LICENSE

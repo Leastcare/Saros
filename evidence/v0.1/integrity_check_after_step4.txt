@@ -1,0 +1,18 @@
+# integrity check after step 4, 2026-12-13T08:12:49+00:00
+qnxvm_pristine:
+ifs.bin: OK
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_boot2_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_ed25519_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_serialrun_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+evidence/v0.0 identical to Windows originals (106 files)
+Windows original PROGRESS_CONTEXT.md sha256: 38bc6b7926051f52b02dff5c09dcc4d8d58f322ceab916d7bcdb7e74597ccf4a (frozen; expected 2026-12-13 ~12:00 IST version, mtime 2026-12-13 06:35:12.054626400 +0000)
+repo copy differs from Windows original (intended, maintained copy): yes
+other docs/context files identical to Windows originals: checked

@@ -1,0 +1,24 @@
+mujoco 4.1.0 numpy 2.5.5
+
+##### compiled so101.xml
+timestep 0.005 s, integrator mjINT_IMPLICITFAST, njnt 6, nu 6, nq 6, nv 6, nkey 0
+substeps per 10 ms control period: 2.000000
+
+##### compiled scene.xml
+timestep 0.005 s, integrator mjINT_IMPLICITFAST, njnt 6, nu 6, nq 6, nv 6, nkey 0
+substeps per 10 ms control period: 2.000000
+
+##### joints (scene.xml)
+  [0] shoulder_pan   type=mjJNT_HINGE limited=1 range=[-1.919860, 1.919860] qposadr=0 dofadr=0
+  [1] shoulder_lift  type=mjJNT_HINGE limited=1 range=[-1.745329, 1.745329] qposadr=1 dofadr=1
+  [2] elbow_flex     type=mjJNT_HINGE limited=1 range=[-1.690000, 1.690000] qposadr=2 dofadr=2
+  [3] wrist_flex     type=mjJNT_HINGE limited=1 range=[-1.658063, 1.658063] qposadr=3 dofadr=3
+  [4] wrist_roll     type=mjJNT_HINGE limited=1 range=[-2.743847, 2.841206] qposadr=4 dofadr=4
+  [5] gripper        type=mjJNT_HINGE limited=1 range=[-0.174533, 1.745329] qposadr=5 dofadr=5
+
+##### actuators (scene.xml)
+Traceback (most recent call last):
+  File "/home/agnib/saros/scripts/step5_model_check.py", line 36, in <module>
+    GAIN = {int(v): v.name for v in mujoco.mjtGain}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'pybind11_type' object is not iterable

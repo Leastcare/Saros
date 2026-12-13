@@ -1,0 +1,22 @@
+
+### [1] rm -f /data/home/root/saros/i5_run1.out; ( /data/home/root/saros/saros-ctrl -d 60 > /data/home/root/saros/i5_run1.out 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/i5_run1.out ) &
+rm -f /data/home/root/saros/i5_run1.out; ( /data/home/root/saros/saros-ctrl -d 60 > /data/home/root/saros/i5_run1.out 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/i5_run1.out ) &; echo MK""RD_1
+ksh: syntax error: `;' unexpected
+# 
+[TIMEOUT waiting for marker]
+
+
+### [2] sleep 5; echo "--- pidin (I6 priority check, saros-ctrl running)"; pidin | grep -E "^ +pid|[s]aros-ctrl"; pidin -p saros-ctrl
+sleep 5; echo "--- pidin (I6 priority check, saros-ctrl running)"; pidin | grep -E "^ +pid|[s]aros-ctrl"; pidin -p saros-ctrl; echo MK""RD_2
+--- pidin (I6 priority check, saros-ctrl running)
+     pid tid name                         prio STATE          Blocked                     
+     pid tid name                         prio STATE          Blocked                     
+MKRD_2
+
+
+### [3] n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "waited $n s"; cat /data/home/root/saros/i5_run1.out
+# n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "waited $n s"; cat /data/home/root/saros/i5_run1.out; echo MK""RD_3
+waited 0 s
+cat: /data/home/root/saros/i5_run1.out: No such file or directory
+MKRD_3
+

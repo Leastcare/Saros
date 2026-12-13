@@ -1,0 +1,1 @@
+fault_server: {"mode": "badmagic", "rx": 501, "hello": 500, "actions": 0, "shutdown": 1, "nonfinite_actions": 0, "bad_rx": 0, "replies_bad_magic": 334, "replies_bad_size": 166, "replies_valid": 0, "replies_with_nonfinite_target": 0, "sources": ["127.0.0.1:41858"]}

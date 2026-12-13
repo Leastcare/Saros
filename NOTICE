@@ -1,0 +1,21 @@
+SAROS
+Copyright 2026 The SAROS contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components
+----------------------
+Each third-party component is listed here when it is added to this
+repository, with its source, version or commit, and licence.
+
+1. SO-101 robot model (MJCF and STL meshes), directory third_party/so101/
+   Source:  MuJoCo Menagerie, https://github.com/google-deepmind/mujoco_menagerie
+            directory robotstudio_so101/, commit 526cc497b73413ecd990200b926be9357c6e6b26
+   Licence: Apache License 2.0 (third_party/so101/LICENSE)
+   Derived by MuJoCo Menagerie from The Robot Studio SO-ARM100,
+            https://github.com/TheRobotStudio/SO-ARM100 (Apache License 2.0)
+   Vendored unmodified. Provenance: third_party/SO101_PROVENANCE.md
+
+Software used but not redistributed (installed with pip):
+   MuJoCo 4.1.0 (Apache-2.0), NumPy 2.5.5 (BSD-3-Clause and others),
+   pytest (MIT), Hypothesis (MPL-2.0).

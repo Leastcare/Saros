@@ -1,0 +1,12 @@
+== env ==
+2026-12-13T08:05:56+00:00
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+	12.2.0,gcc_ntox86_64	(default)
+Python 3.12.3
+hypothesis==6.173.2
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+sortedcontainers==2.4.0

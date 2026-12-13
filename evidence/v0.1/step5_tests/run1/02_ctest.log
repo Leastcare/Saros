@@ -1,0 +1,5 @@
+== C unit tests ==
+test_wire: 2502 checks, 0 failures
+test_wire exit code: 0
+test_clamp: 161 checks, 0 failures
+test_clamp exit code: 0

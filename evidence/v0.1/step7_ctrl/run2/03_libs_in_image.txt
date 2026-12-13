@@ -1,0 +1,10 @@
+== 03 NEEDED libraries present in the QNX image (pristine ifs.bin, read-only) ==
+pristine image hashes OK before dumpifs
+dumpifs exit 0
+libsocket.so.4 ->  1d53000 49000 ---- proc/boot/libsocket.so.4;
+libm.so.3 ->  17eb000 38000 ---- proc/boot/libm.so.3;
+libc.so.6 ->  16e5000 ad000 ---- proc/boot/libc.so.6;
+libgcc_s.so.1 ->  17cd000 1e000 ---- proc/boot/libgcc_s.so.1;
+ldqnx-64.so.2 ->  1792000 3b000 ---- proc/boot/ldqnx-64.so.2;
+--- /usr/lib/ldqnx-64.so.2 interpreter path: guest symlink check is part of step 8 (v0.0 hello used the same interpreter and ran)
+pristine image hashes OK after dumpifs

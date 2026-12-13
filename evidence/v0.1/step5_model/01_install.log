@@ -1,0 +1,33 @@
+# 2026-12-13T08:23:31+00:00 pip install into /home/agnib/saros-venv
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 2.7 MB/s eta 0:00:00
+Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.3/226.3 kB 2.6 MB/s eta 0:00:00
+Installing collected packages: pyopengl, glfw, websockets, numpy, mujoco-studio-wasm, mujoco-core, mujoco-studio, mujoco
+Successfully installed glfw-2.11.1 mujoco-4.1.0 mujoco-core-4.1.0 mujoco-studio-4.1.0 mujoco-studio-wasm-4.1.0 numpy-2.5.5 pyopengl-3.1.10 websockets-17.4
+exit code: 0
+# versions
+mujoco 4.1.0
+numpy 2.5.5
+# licence metadata (pip show)
+Name: mujoco
+Version: 4.1.0
+Home-page: 
+License: 
+Requires: glfw, mujoco-core, mujoco-studio, numpy, pyopengl
+Name: numpy
+Version: 2.5.5
+Home-page: 
+License: 
+Requires: 
+# licence files shipped in the wheels
+mujoco dist-info: licenses
+--- /home/agnib/saros-venv/lib/python3.12/site-packages/mujoco-4.1.0.dist-info/licenses (first 3 lines)
+head: error reading '/home/agnib/saros-venv/lib/python3.12/site-packages/mujoco-4.1.0.dist-info/licenses': Is a directory
+--- /home/agnib/saros-venv/lib/python3.12/site-packages/mujoco-4.1.0.dist-info/licenses/LICENSE (first 3 lines)
+
+                                 Apache License
+                           Version 2.0, January 2004
+--- /home/agnib/saros-venv/lib/python3.12/site-packages/mujoco-4.1.0.dist-info/licenses/LICENSES_THIRD_PARTY.md (first 3 lines)
+## Third-party licenses
+
+Pre-built [wheels](https://packaging.python.org/en/latest/specifications/

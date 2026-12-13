@@ -1,0 +1,5 @@
+rm -f /data/home/root/saros/i5b_run1.out; ( ( /data/home/root/saros/saros-ctrl-v2 -d 60 > /data/home/root/saros/i5b_run1.out 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/i5b_run1.out ) & ); echo "saros-ctrl-v2 started in background"
+@30 sleep 5; echo "--- pidin sample 1 (~5 s)"; pidin | grep -E "^ +pid|[s]aros-ctrl"
+@40 sleep 20; echo "--- pidin sample 2 (~25 s)"; pidin | grep -E "^ +pid|[s]aros-ctrl"
+@40 sleep 20; echo "--- pidin sample 3 (~45 s)"; pidin | grep -E "^ +pid|[s]aros-ctrl"
+@150 n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "waited $n s"; cat /data/home/root/saros/i5b_run1.out

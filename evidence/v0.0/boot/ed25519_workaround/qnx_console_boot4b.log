@@ -1,0 +1,76 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:22
+Startup complete
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+# pidin arg | grep -E "sshd|qconn"; echo MK""RD_1
+  253966 qconn 
+  593936 grep -E sshd|qconn 
+MKRD_1
+# ls -la /data/var/dumper; echo MK""RD_2
+total 15544
+drwx------   2 30   30      4096 2026-12-13 05:46 .
+drwxr-xr-x  10 root root    4096 2026-12-13 05:09 ..
+-rw-r-----   1 root 30   7950336 2026-12-13 05:46 sshd.core
+MKRD_2
+# slog2info 2>&1 | grep -v -E "io_usb_otg|iousb0" | tail -25; echo MK""RD_3
+Dec 13 05:44:58.176                 io_sock.163853          main_buffer     25  virtio_pci0: <VirtIO PCI (legacy) Network adapter> on pci0
+Dec 13 05:44:58.184                 io_sock.163853          main_buffer     25  vtnet0: <VirtIO Networking Adapter> on virtio_pci0
+Dec 13 05:44:58.221                 io_sock.163853          main_buffer     25  vtnet0: Ethernet address: 52:54:00:b8:cc:0f
+Dec 13 05:44:58.223                 io_sock.163853          main_buffer     25  vtnet0: added to devs-vtnet_pci.so
+Dec 13 05:44:58.239                 io_sock.163853          main_buffer     25  vtnet0: netmap queues/slots: TX 1/256, RX 1/128
+Dec 13 05:44:58.240                 io_sock.163853          main_buffer     25  698.239891 [ 450] vtnet_netmap_attach       vtnet attached txq=1, txd=256 rxq=1, rxd=128
+Dec 13 05:44:58.244                 io_sock.163853          main_buffer     25  devs-vtnet_pci.so: loaded
+Dec 13 05:44:59.303                 io_sock.163853          main_buffer     13  vtnet0: link state changed to UP
+Dec 13 05:44:59.438                 io_sock.163853          main_buffer     26  io-sock dropped uid:gid(s) to: 33:33
+Dec 13 05:44:59.573                  dhcpcd.221199                 slog*     0  <30>Dec 13 05:44:59 dhcpcd[221199-1]: dhcpcd-10.0.1 starting
+Dec 13 05:44:59.619                  dhcpcd.221199                 slog      0  <30>Dec 13 05:44:59 dhcpcd[225297-1]: DUID 00:01:00:01:32:b0:ec:8e:52:54:00:b8:cc:0f
+Dec 13 05:44:59.838                  dhcpcd.221199                 slog      0  <30>Dec 13 05:44:59 dhcpcd[225297-1]: vtnet0: IAID 00:b8:cc:0f
+Dec 13 05:44:59.858                 sshd.245776..0                 slog*     0  <38>Dec 13 05:44:59 sshd[245776-1]: Server listening on :: port 22.
+Dec 13 05:44:59.866                 sshd.245776..1                 slog*     0  <38>Dec 13 05:44:59 sshd[245776-1]: Server listening on 0.0.0.0 port 22.
+Dec 13 05:44:59.883                  dhcpcd.221199                 slog      0  <30>Dec 13 05:44:59 dhcpcd[225297-1]: vtnet0: soliciting an IPv6 router
+Dec 13 05:45:00.696                  dhcpcd.221199                 slog      0  <30>Dec 13 05:45:00 dhcpcd[225297-1]: vtnet0: rebinding lease of 10.0.2.15
+Dec 13 05:45:00.721                  dhcpcd.221199                 slog      0  <30>Dec 13 05:45:00 dhcpcd[225297-1]: vtnet0: probing address 10.0.2.15/24
+Dec 13 05:45:00.864                  dhcpcd.221199                 slog      0  <30>Dec 13 05:45:00 dhcpcd[225297-1]: vtnet0: Router Advertisement from fe80::2
+Dec 13 05:45:00.871                  dhcpcd.221199                 slog      0  <30>Dec 13 05:45:00 dhcpcd[225297-1]: vtnet0: adding address fec0::39c3:88a3:31bf:a47d/64
+Dec 13 05:45:00.879                 io_sock.163853          main_buffer     15  nd6_dad_timer: called with non-tentative address fec0::39c3:88a3:31bf:a47d(vtnet0)
+Dec 13 05:45:00.886                  dhcpcd.221199                 slog      0  <30>Dec 13 05:45:00 dhcpcd[225297-1]: vtnet0: adding route to fec0::/64
+Dec 13 05:45:01.463                  dhcpcd.221199                 slog      0  <30>Dec 13 05:45:01 dhcpcd[225297-1]: vtnet0: adding default route via fe80::2
+Dec 13 05:45:06.154                  dhcpcd.221199                 slog      0  <30>Dec 13 05:45:06 dhcpcd[225297-1]: vtnet0: leased 10.0.2.15 for 86400 seconds
+Dec 13 05:45:06.166                  dhcpcd.221199                 slog      0  <30>Dec 13 05:45:06 dhcpcd[225297-1]: vtnet0: adding route to 10.0.2.0/24
+Dec 13 05:45:06.167                  dhcpcd.221199                 slog      0  <30>Dec 13 05:45:06 dhcpcd[225297-1]: vtnet0: adding default route via 10.0.2.2
+MKRD_3
+# ls -l /system/bin/sshd-session /system/bin/sshd-auth; ls -ld /usr/libexec 2>&1; echo MK""RD_4
+-r-xr-xr-x  1 root root 1114312 2026-12-12 18:32 /system/bin/sshd-auth
+-r-xr-xr-x  1 root root 1155144 2026-12-12 18:32 /system/bin/sshd-session
+ls: /usr/libexec: No such file or directory
+MKRD_4
+# netstat -an 2>&1 | grep -E "LISTEN|:22 "; echo MK""RD_5
+tcp4           0      0 *.8000                 *.*                    LISTEN     
+tcp6           0      0 *.8000                 *.*                    LISTEN     
+MKRD_5
+# 
+# sync; sync; sleep 2; echo synced; echo MK""RD_1
+synced
+MKRD_1
+# 

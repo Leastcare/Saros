@@ -1,0 +1,121 @@
+mujoco 4.1.0 numpy 2.5.5
+
+##### compiled so101.xml
+timestep 0.005 s, integrator mjINT_IMPLICITFAST, njnt 6, nu 6, nq 6, nv 6, nkey 0
+substeps per 10 ms control period: 2.000000
+
+##### compiled scene.xml
+timestep 0.005 s, integrator mjINT_IMPLICITFAST, njnt 6, nu 6, nq 6, nv 6, nkey 0
+substeps per 10 ms control period: 2.000000
+
+##### joints (scene.xml)
+  [0] shoulder_pan   type=mjJNT_HINGE limited=1 range=[-1.919860, 1.919860] qposadr=0 dofadr=0
+  [1] shoulder_lift  type=mjJNT_HINGE limited=1 range=[-1.745329, 1.745329] qposadr=1 dofadr=1
+  [2] elbow_flex     type=mjJNT_HINGE limited=1 range=[-1.690000, 1.690000] qposadr=2 dofadr=2
+  [3] wrist_flex     type=mjJNT_HINGE limited=1 range=[-1.658063, 1.658063] qposadr=3 dofadr=3
+  [4] wrist_roll     type=mjJNT_HINGE limited=1 range=[-2.743847, 2.841206] qposadr=4 dofadr=4
+  [5] gripper        type=mjJNT_HINGE limited=1 range=[-0.174533, 1.745329] qposadr=5 dofadr=5
+
+##### actuators (scene.xml)
+  [0] shoulder_pan   trn=mjTRN_JOINT -> joint shoulder_pan   gain=mjGAIN_FIXED kp=998.22 bias=mjBIAS_AFFINE biasprm=[0, -998.22, -2.731] => POSITION (gain fixed kp, bias affine [0,-kp,-kv])
+       ctrllimited=1 ctrlrange=[-1.919860, 1.919860] forcelimited=1 forcerange=[-2.94, 2.94]
+  [1] shoulder_lift  trn=mjTRN_JOINT -> joint shoulder_lift  gain=mjGAIN_FIXED kp=998.22 bias=mjBIAS_AFFINE biasprm=[0, -998.22, -2.731] => POSITION (gain fixed kp, bias affine [0,-kp,-kv])
+       ctrllimited=1 ctrlrange=[-1.745330, 1.745330] forcelimited=1 forcerange=[-2.94, 2.94]
+  [2] elbow_flex     trn=mjTRN_JOINT -> joint elbow_flex     gain=mjGAIN_FIXED kp=998.22 bias=mjBIAS_AFFINE biasprm=[0, -998.22, -2.731] => POSITION (gain fixed kp, bias affine [0,-kp,-kv])
+       ctrllimited=1 ctrlrange=[-1.690000, 1.690000] forcelimited=1 forcerange=[-2.94, 2.94]
+  [3] wrist_flex     trn=mjTRN_JOINT -> joint wrist_flex     gain=mjGAIN_FIXED kp=998.22 bias=mjBIAS_AFFINE biasprm=[0, -998.22, -2.731] => POSITION (gain fixed kp, bias affine [0,-kp,-kv])
+       ctrllimited=1 ctrlrange=[-1.658060, 1.658060] forcelimited=1 forcerange=[-2.94, 2.94]
+  [4] wrist_roll     trn=mjTRN_JOINT -> joint wrist_roll     gain=mjGAIN_FIXED kp=998.22 bias=mjBIAS_AFFINE biasprm=[0, -998.22, -2.731] => POSITION (gain fixed kp, bias affine [0,-kp,-kv])
+       ctrllimited=1 ctrlrange=[-2.743850, 2.841210] forcelimited=1 forcerange=[-2.94, 2.94]
+  [5] gripper        trn=mjTRN_JOINT -> joint gripper        gain=mjGAIN_FIXED kp=998.22 bias=mjBIAS_AFFINE biasprm=[0, -998.22, -2.731] => POSITION (gain fixed kp, bias affine [0,-kp,-kv])
+       ctrllimited=1 ctrlrange=[-0.174530, 1.745330] forcelimited=1 forcerange=[-2.94, 2.94]
+
+##### keyframes (scene.xml)
+
+##### checks
+joint names == expected 6, in order: True ['shoulder_pan', 'shoulder_lift', 'elbow_flex', 'wrist_flex', 'wrist_roll', 'gripper']
+actuator names: ['shoulder_pan', 'shoulder_lift', 'elbow_flex', 'wrist_flex', 'wrist_roll', 'gripper']
+actuator targets == expected joints, in order: True
+
+##### ctrlrange vs docs/context/02_ARCHITECTURE.md table, and vs joint range
+  shoulder_pan   ctrlrange [-1.919860, 1.919860] | doc [-1.91986, 1.91986] match(1e-5): True | joint range [-1.919860, 1.919860] equal: True
+  shoulder_lift  ctrlrange [-1.745330, 1.745330] | doc [-1.74533, 1.74533] match(1e-5): True | joint range [-1.745329, 1.745329] equal: False
+  elbow_flex     ctrlrange [-1.690000, 1.690000] | doc [-1.69000, 1.69000] match(1e-5): True | joint range [-1.690000, 1.690000] equal: True
+  wrist_flex     ctrlrange [-1.658060, 1.658060] | doc [-1.65806, 1.65806] match(1e-5): True | joint range [-1.658063, 1.658063] equal: False
+  wrist_roll     ctrlrange [-2.743850, 2.841210] | doc [-2.74385, 2.84121] match(1e-5): True | joint range [-2.743847, 2.841206] equal: False
+  gripper        ctrlrange [-0.174530, 1.745330] | doc [-0.17453, 1.74533] match(1e-5): True | joint range [-0.174533, 1.745329] equal: False
+
+##### raw XML lines with range / ctrlrange / timestep / integrator / class (so101.xml, scene.xml)
+  so101.xml:2: <option integrator="implicitfast" timestep="0.005" cone="elliptic" iterations="10" ls_iterations="20" impratio="10"/>
+  so101.xml:11: <default>
+  so101.xml:14: <default class="so101">
+  so101.xml:16: <position kp="50"/>
+  so101.xml:17: <default class="visual">
+  so101.xml:20: <default class="collision">
+  so101.xml:23: <default class="collision_gripper">
+  so101.xml:26: <default class="collision_gripper_mesh">
+  so101.xml:31: <default class="sts3215">
+  so101.xml:38: <position kp="998.22" kv="2.731" forcerange="-2.94 2.94"/>
+  so101.xml:41: <default class="backlash">
+  so101.xml:43: <joint damping="0.01" frictionloss="0" armature="0.01" limited="true" range="-0.0087267 0.0087267"/>
+  so101.xml:84: <body name="base" pos="0 0 0" quat="1 0 0 0" childclass="so101">
+  so101.xml:88: <geom type="mesh" class="visual" pos="-0.006365 -9.9e-05 -0.0024" quat="1 1 1 1" mesh="base_motor_holder_so101_v1"
+  so101.xml:91: <geom type="mesh" class="visual" pos="-0.006365 0 -0.0024" quat="1 1 1 1" mesh="base_so101_v2"
+  so101.xml:94: <geom type="mesh" class="visual" pos="0.0263353 0 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1"
+  so101.xml:97: <geom type="mesh" class="visual" pos="-0.0309827 -0.000199 0.0474" quat="1 1 1 1"
+  so101.xml:104: <joint axis="0 0 1" name="shoulder_pan" type="hinge" range="-1.91986 1.91986" class="sts3215"/>
+  so101.xml:108: <geom type="mesh" class="visual" pos="-0.030399 0.000422 -0.0417" quat="1 1 1 -1" mesh="sts3215_03a_v1"
+  so101.xml:110: <geom type="box" class="collision" pos="-0.030399 0.000422 -0.0387" quat="1 1 1 -1" size="0.023 0.015 0.01"/>
+  so101.xml:112: <geom type="mesh" class="visual" pos="-0.067599 -0.0001778 0.01585" quat="1 1 -1 1"
+  so101.xml:114: <geom type="box" class="collision" pos="-0.025 0 0.0" quat="1 1 -1 1" size="0.038 0.025 0.02"/>
+  so101.xml:116: <geom type="mesh" class="visual" pos="0.012201 2.2e-05 0.0464" quat="1 -1 0 0" mesh="rotation_pitch_so101_v1"
+  so101.xml:121: <joint axis="0 0 1" name="shoulder_lift" type="hinge" range="-1.7453293 1.7453293" class="sts3215"/>
+  so101.xml:125: <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -1 1 0" mesh="sts3215_03a_v1"
+  so101.xml:127: <geom type="box" class="collision" pos="-0.06 0 0.02" quat="0 -1 1 0" size="0.01 0.07 0.03"/>
+  so101.xml:129: <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1"
+  so101.xml:131: <geom type="box" class="collision" pos="-0.12 -0.014 0.0182" quat="0 1 0 0" size="0.01 0.02 0.015"/>
+  so101.xml:136: <joint axis="0 0 1" name="elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+  so101.xml:140: <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1"
+  so101.xml:142: <geom type="box" class="collision" pos="-0.05 0 0.0182" quat="0 1 0 0" size="0.07 0.01 0.03"/>
+  so101.xml:144: <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.018" quat="0 -1 0 0"
+  so101.xml:146: <geom type="box" class="collision" pos="-0.125 0.005 0.018" quat="0 -1 0 0" size="0.023 0.013 0.018"/>
+  so101.xml:148: <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1"
+  so101.xml:153: <joint axis="0 0 1" name="wrist_flex" type="hinge" range="-1.658063 1.658063" class="sts3215"/>
+  so101.xml:157: <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="1 1 1 -1" mesh="sts3215_03a_no_horn_v1"
+  so101.xml:159: <geom type="box" class="collision" pos="0 -0.0424 0.0256" quat="1 1 1 -1" size="0.029 0.015 0.018"/>
+  so101.xml:161: <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="1 -1 -1 -1" mesh="wrist_roll_pitch_so101_v2"
+  so101.xml:163: <geom type="box" class="collision" pos="0 -0.02 0.0191" quat="1 -1 -1 -1" size="0.027 0.01 0.03"/>
+  so101.xml:167: <joint axis="0 0 1" name="wrist_roll" type="hinge" range="-2.7438473 2.8412063" class="sts3215"/>
+  so101.xml:171: <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="1 -1 0 0" mesh="sts3215_03a_v1"
+  so101.xml:174: <geom type="mesh" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0"
+  so101.xml:176: <geom type="box" class="collision" pos="0 -0.000218 0.00095" quat="0 1 0 0" size="0.01 0.01 0.018"/>
+  so101.xml:178: <geom name="fixed_jaw_box1" class="collision_gripper" type="box" size="0.0325 0.015 0.015"
+  so101.xml:180: <geom name="fixed_jaw_box2" class="collision_gripper" type="box" size="0.01 0.015 0.005"
+  so101.xml:182: <geom name="fixed_jaw_sph_tip1" class="collision_gripper" type="sphere" size="0.00075"
+  so101.xml:184: <geom name="fixed_jaw_sph_tip2" class="collision_gripper" type="sphere" size="0.00075"
+  so101.xml:186: <geom name="fixed_jaw_sph_tip3" class="collision_gripper" type="sphere" size="0.00075"
+  so101.xml:188: <geom type="mesh" class="collision_gripper_mesh" pos="0 -0.000218 0.00095" quat="0 1 0 0"
+  so101.xml:190: <geom name="fixed_jaw_box3" class="collision_gripper" type="capsule" size="0.0011 0.002"
+  so101.xml:192: <geom name="fixed_jaw_box4" class="collision_gripper" type="box" size="0.001 0.004 0.004"
+  so101.xml:194: <geom name="fixed_jaw_box5" class="collision_gripper" type="box" size="0.001 0.005 0.006"
+  so101.xml:196: <geom name="fixed_jaw_box6" class="collision_gripper" type="box" size="0.001 0.009 0.008"
+  so101.xml:198: <geom name="fixed_jaw_box7" class="collision_gripper" type="box" size="0.001 0.01 0.008"
+  so101.xml:206: <geom type="mesh" mass="0.012" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0"
+  so101.xml:214: <geom name="camera_box1" class="collision_gripper" type="box" size="0.015 0.015 0.003"
+  so101.xml:216: <geom name="camera_box2" class="collision_gripper" type="box" size="0.021 0.021 0.003"
+  so101.xml:222: <joint axis="0 0 1" name="gripper" type="hinge" range="-0.174533 1.7453292" class="sts3215"/>
+  so101.xml:226: <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1"
+  so101.xml:229: <geom type="mesh" class="collision_gripper_mesh" pos="0 0 0.0189" quat="1 0 0 0"
+  so101.xml:231: <geom type="mesh" class="collision_gripper_mesh" pos="0 0 0.0189" quat="1 0 0 0"
+  so101.xml:233: <geom name="moving_jaw_box1" class="collision_gripper" type="box" size="0.01 0.01 0.015"
+  so101.xml:235: <geom name="moving_jaw_sph_tip1" class="collision_gripper" type="sphere" size="0.00075"
+  so101.xml:237: <geom name="moving_jaw_sph_tip2" class="collision_gripper" type="sphere" size="0.00075"
+  so101.xml:239: <geom name="moving_jaw_sph_tip3" class="collision_gripper" type="sphere" size="0.00075"
+  so101.xml:241: <geom name="moving_jaw_box2" class="collision_gripper" type="box" size="0.001 0.004 0.004"
+  so101.xml:243: <geom name="moving_jaw_box3" class="collision_gripper" type="box" size="0.001 0.005 0.006"
+  so101.xml:255: <position class="sts3215" name="shoulder_pan" joint="shoulder_pan" ctrlrange="-1.91986 1.91986"/>
+  so101.xml:256: <position class="sts3215" name="shoulder_lift" joint="shoulder_lift" ctrlrange="-1.74533 1.74533"/>
+  so101.xml:257: <position class="sts3215" name="elbow_flex" joint="elbow_flex" ctrlrange="-1.69 1.69"/>
+  so101.xml:258: <position class="sts3215" name="wrist_flex" joint="wrist_flex" ctrlrange="-1.65806 1.65806"/>
+  so101.xml:259: <position class="sts3215" name="wrist_roll" joint="wrist_roll" ctrlrange="-2.74385 2.84121"/>
+  so101.xml:260: <position class="sts3215" name="gripper" joint="gripper" ctrlrange="-0.17453 1.74533"/>

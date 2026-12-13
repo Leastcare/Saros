@@ -1,0 +1,44 @@
+# v0.0 Hello World: built on the host with QNX SDP 8.0 qcc, executed INSIDE the QNX 8.0 guest
+# Access channel: QEMU serial console (host-local Unix socket). SSH was NOT used; SSH remains unresolved.
+# Full raw logs: serial_run/run_batch2_transfer.log, serial_run/run_batch3_verify_run.log
+
+## Source (~/qnx-test/hello.c)
+#include <stdio.h>
+int main(void) { printf("Hello from QNX!\n"); return 0; }
+
+## Build (host, Ubuntu-24.04, performed earlier by the user)
+qcc -Vgcc_ntox86_64 -o hello hello.c          # toolchain: 12.2.0 gcc_ntox86_64
+file: ELF 64-bit LSB pie executable, x86-64, dynamically linked, interpreter /usr/lib/ldqnx-64.so.2
+
+## Host reference hashes (host_hello_hashes.txt)
+size   9176
+sha256 095ee69618ffab158e7c4c7ae260f1c3cb08dcd900048708b1c78d2babf26d51
+sha1   ffc52c4ad0416efcaf9410c0f79774607f95b32f
+md5    5c98e990eb37a3af6ee607ce1b26de12
+
+## Transfer: base64 -w 76 on host -> 161 lines, each appended with  echo '<line>' >> /data/home/root/hello.b64
+guest: 161 /data/home/root/hello.b64 ; 12397 bytes (= 12236 base64 chars + 161 newlines) ; 0 console timeouts
+
+## Guest session (verbatim from run_batch3_verify_run.log)
+# base64 -d /data/home/root/hello.b64 > /data/home/root/hello; echo "base64 -d rc=$?"
+base64 -d rc=0
+# ls -l /data/home/root/hello
+-rw-r--r--  1 root root 9176 2026-12-13 05:52 /data/home/root/hello
+# openssl dgst -sha256 /data/home/root/hello; echo "openssl rc=$?"
+SHA2-256(/data/home/root/hello)= 095ee69618ffab158e7c4c7ae260f1c3cb08dcd900048708b1c78d2babf26d51
+openssl rc=0
+# sha1sum /data/home/root/hello
+ffc52c4ad0416efcaf9410c0f79774607f95b32f  /data/home/root/hello
+# md5sum /data/home/root/hello
+5c98e990eb37a3af6ee607ce1b26de12  /data/home/root/hello
+# chmod 755 /data/home/root/hello; ls -l /data/home/root/hello
+-rwxr-xr-x  1 root root 9176 2026-12-13 05:52 /data/home/root/hello
+# /data/home/root/hello; echo "hello exit code=$?"
+Hello from QNX!
+hello exit code=0
+# uname -a
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+## Result
+SHA-256, SHA-1 and MD5 inside the guest all equal the host values. The QNX binary ran in the QNX 8.0 guest,
+printed "Hello from QNX!" and exited 0.

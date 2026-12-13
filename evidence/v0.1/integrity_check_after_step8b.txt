@@ -1,0 +1,38 @@
+# integrity check after priority fix (step 8b), 2026-12-13T10:58:29+00:00
+qnxvm_pristine:
+ifs.bin: OK
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_boot2_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_ed25519_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_serialrun_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+evidence/v0.0 identical to Windows originals (106 files)
+Windows original PROGRESS_CONTEXT.md sha256 38bc6b7926051f52b02dff5c09dcc4d8d58f322ceab916d7bcdb7e74597ccf4a (frozen: 38bc6b79…ccf4a)
+step6 I1 run1 data unchanged
+step8 I5 run2 data unchanged
+step8 evidence dirs present: 4/4
+third_party/so101 identical to upstream 526cc497
+packet formats unchanged: saros_wire.h/.c and wire.py not modified in this step: see git diff
+qemu processes: 0; UDP 50000 listeners: 0
+
+# CORRECTION appended 2026-12-13T10:59:36+00:00:
+# The line 'packet formats unchanged: ... see git diff' was a flaw in my check: the repo has no commit yet, so
+# 'git diff --cached' compares against an empty tree and always reports a difference. Proper check: last-modified
+# times of the protected files (all must be before step 8b started, 2026-12-13 10:40 UTC):
+#   2026-12-13T07:54:41Z  qnx/common/saros_wire.h  unchanged in step 8b
+#   2026-12-13T07:55:22Z  qnx/common/saros_wire.c  unchanged in step 8b
+#   2026-12-13T08:06:35Z  host/saros/wire.py  unchanged in step 8b
+#   2026-12-13T08:33:29Z  qnx/common/saros_limits.h  unchanged in step 8b
+#   2026-12-13T08:37:11Z  qnx/common/saros_clamp.h  unchanged in step 8b
+#   2026-12-13T08:40:02Z  qnx/common/saros_clamp.c  unchanged in step 8b
+#   2026-12-13T08:42:57Z  host/saros/limits.py  unchanged in step 8b
+#   2026-12-13T08:46:39Z  host/saros/demos.py  unchanged in step 8b
+#   2026-12-13T09:11:50Z  host/saros/sim_server.py  unchanged in step 8b
+# deploy_attempt1 directory contents:
+#   evidence/v0.1/step8b_priority_fix/deploy_attempt1_faultprio_binary_missing/boot_console_tail.txt (71 bytes)

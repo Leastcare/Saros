@@ -1,0 +1,29 @@
+
+### [1] rm -f /data/home/root/saros/i5_run2.out; ( ( /data/home/root/saros/saros-ctrl -d 60 > /data/home/root/saros/i5_run2.out 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/i5_run2.out ) & ); echo "saros-ctrl started in background"
+rm -f /data/home/root/saros/i5_run2.out; ( ( /data/home/root/saros/saros-ctrl -d 60 > /data/home/root/saros/i5_run2.out 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/i5_run2.out ) & ); echo "saros-ctrl started in background"; echo MK""RD_1
+saros-ctrl started in background
+MKRD_1
+
+### [2] sleep 5; echo "--- pidin (I6 priority check, saros-ctrl running)"; pidin | grep -E "^ +pid|[s]aros-ctrl"; pidin -p saros-ctrl
+
+# sleep 5; echo "--- pidin (I6 priority check, saros-ctrl running)"; pidin | grep -E "^ +pid|[s]aros-ctrl"; pidin -p saros-ctrl; echo MK""RD_2
+--- pidin (I6 priority check, saros-ctrl running)
+     pid tid name                         prio STATE          Blocked                     
+  733186   1 a/home/root/saros/saros-ctrl  10f RECEIVE        1                           
+     pid tid name                         prio STATE          Blocked                     
+  733186   1 a/home/root/saros/saros-ctrl  10f RECEIVE        1                           
+MKRD_2
+
+
+### [3] n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "waited $n s"; cat /data/home/root/saros/i5_run2.out
+# n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "waited $n s"; cat /data/home/root/saros/i5_run2.out; echo MK""RD_3
+waited 50 s
+saros-ctrl: running host=10.0.2.2 port=50000 rate_hz=100 duration_s=60 SCHED_FIFO prio=50
+saros-ctrl summary: stop=duration host=10.0.2.2 port=50000 rate_hz=100 duration_s=60 prio=50
+  cycles=6000 actions_sent=5999 hello_sent=1 shutdown_sent=1 init_cycle=1 init_rejected=0
+  states_rx=5999 bad_size=0 bad_magic=0 foreign_rx=0 recv_errors=0 drain_limited=0 missed_state_total=0
+  filter_rejected=0 nonfinite_blocked=0 send_errors=0 wrong_pulse=0
+  timing [QEMU TCG emulation, guest CLOCK_MONOTONIC]: period_ms min=6.384 mean=10.0105 max=54.616; overrun_max_us=67666 overruns_ge_1ms=1941 late_ge_period=1933
+saros-ctrl exit=0
+MKRD_3
+

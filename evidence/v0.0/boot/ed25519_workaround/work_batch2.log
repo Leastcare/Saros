@@ -1,0 +1,73 @@
+### connect, initial bytes: '\r\r\n# '
+
+### [1] cp /system/etc/ssh/sshd_config /system/etc/ssh/sshd_config.orig; echo "backup rc=$?"; ls -l /system/etc/ssh
+cp /system/etc/ssh/sshd_config /system/etc/ssh/sshd_config.orig; echo "backup rc=$?"; ls -l /system/etc/ssh; echo MK""RD_1
+backup rc=0
+total 4
+-r--r--r--  1 root root 728 2026-12-13 05:09 sshd_config
+-r--r--r--  1 root root 728 2026-12-13 05:44 sshd_config.orig
+MKRD_1
+
+### [2] grep -v "ssh_host_rsa_key" /system/etc/ssh/sshd_config.orig > /dev/shmem/sshd_config.new; echo "filter rc=$?"; wc -l /system/etc/ssh/sshd_config.orig /dev/shmem/sshd_config.new
+
+# grep -v "ssh_host_rsa_key" /system/etc/ssh/sshd_config.orig > /dev/shmem/sshd_config.new; echo "filter rc=$?"; wc -l /system/etc/ssh/sshd_config.orig /dev/shmem/sshd_config.new; echo MK""RD_2
+filter rc=0
+     16 /system/etc/ssh/sshd_config.orig
+     15 /dev/shmem/sshd_config.new
+     31 total
+MKRD_2
+
+
+### [3] cat /dev/shmem/sshd_config.new > /system/etc/ssh/sshd_config; echo "write rc=$?"
+# cat /dev/shmem/sshd_config.new > /system/etc/ssh/sshd_config; echo "write rc=$?"; echo MK""RD_3
+write rc=0
+MKRD_3
+
+### [4] chmod 444 /system/etc/ssh/sshd_config; ls -l /system/etc/ssh
+
+# chmod 444 /system/etc/ssh/sshd_config; ls -l /system/etc/ssh; echo MK""RD_4
+total 4
+-r--r--r--  1 root root 689 2026-12-13 05:44 sshd_config
+-r--r--r--  1 root root 728 2026-12-13 05:44 sshd_config.orig
+MKRD_4
+
+### [5] diff /system/etc/ssh/sshd_config.orig /system/etc/ssh/sshd_config; echo "diff rc=$?"
+
+# diff /system/etc/ssh/sshd_config.orig /system/etc/ssh/sshd_config; echo "diff rc=$?"; echo MK""RD_5
+--- /system/etc/ssh/sshd_config.orig	2026-12-13 05:44:13.000000000 +0000
++++ /system/etc/ssh/sshd_config	2026-12-13 05:44:13.000000000 +0000
+@@ -1,5 +1,4 @@
+ Protocol 2
+-HostKey /data/var/ssh/ssh_host_rsa_key
+ HostKey /data/var/ssh/ssh_host_ed25519_key
+ Ciphers aes128-ctr,aes192-ctr,aes256-ctr
+ MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
+diff rc=1
+MKRD_5
+
+### [6] grep -n -i hostkey /system/etc/ssh/sshd_config
+
+# grep -n -i hostkey /system/etc/ssh/sshd_config; echo MK""RD_6
+2:HostKey /data/var/ssh/ssh_host_ed25519_key
+MKRD_6
+
+
+### [7] /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config 2>&1 | tail -8; echo "sshd -t finished"
+# /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config 2>&1 | tail -8; echo "sshd -t finished"; echo MK""RD_7
+debug3: /system/etc/ssh/sshd_config:11 setting PermitUserEnvironment yes
+debug3: /system/etc/ssh/sshd_config:12 setting PidFile none
+debug3: /system/etc/ssh/sshd_config:13 setting Subsystem sftp /system/bin/sftp-server
+debug3: /system/etc/ssh/sshd_config:14 setting SshdSessionPath /system/bin/sshd-session
+debug3: /system/etc/ssh/sshd_config:15 setting SshdAuthPath /system/bin/sshd-auth
+debug1: private host key #0: ssh-ed25519 SHA256:9swABYEW8SYqkT0vX4mP6Ty1VKkAbdo3KgzKCtX5u94
+debug3: pack_config: d config len 690
+debug3: pack_config: done
+sshd -t finished
+MKRD_7
+
+
+### [8] sync; sync; sleep 2; echo synced
+# sync; sync; sleep 2; echo synced; echo MK""RD_8
+synced
+MKRD_8
+

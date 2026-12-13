@@ -1,0 +1,1 @@
+fault_server: {"mode": "nonfinite", "rx": 1001, "hello": 1, "actions": 999, "shutdown": 1, "nonfinite_actions": 0, "bad_rx": 0, "replies_bad_magic": 0, "replies_bad_size": 0, "replies_valid": 1000, "replies_with_nonfinite_target": 100, "sources": ["127.0.0.1:58094"]}

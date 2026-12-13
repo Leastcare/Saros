@@ -1,0 +1,20 @@
+﻿=== host QEMU package and available updates (read-only) ===
+Package: qemu-system-x86
+Status: install ok installed
+Version: 1:8.2.2+ds-0ubuntu1.20
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+qemu-system-x86:
+  Installed: 1:8.2.2+ds-0ubuntu1.20
+  Candidate: 1:8.2.2+ds-0ubuntu1.20
+  Version table:
+ *** 1:8.2.2+ds-0ubuntu1.20 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        100 /var/lib/dpkg/status
+     1:8.2.2+ds-0ubuntu1.16 500
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     1:8.2.2+ds-0ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+--- changelog mentions of vinsert / avx2 / x128 ---
+  * d/rules: microvm build: do not explicitly enable avx2
+(end)
+

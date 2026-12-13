@@ -1,0 +1,5 @@
+pidin arg | grep -E "sshd|qconn"
+ls -la /data/var/dumper
+@45 slog2info 2>&1 | grep -v -E "io_usb_otg|iousb0" | tail -25
+@30 ls -l /system/bin/sshd-session /system/bin/sshd-auth; ls -ld /usr/libexec 2>&1
+netstat -an 2>&1 | grep -E "LISTEN|:22 "

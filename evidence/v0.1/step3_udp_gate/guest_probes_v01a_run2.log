@@ -1,0 +1,18 @@
+
+### [1] /data/home/root/saros/udp_probe 10.0.2.2 50009 5 200; echo "negative control (no server on 50009) exit=$?"
+/data/home/root/saros/udp_probe 10.0.2.2 50009 5 200; echo "negative control (no server on 50009) exit=$?"; echo MK""RD_1
+udp_probe: target 10.0.2.2:50009 count 5 timeout 200 ms
+udp_probe: sent 5, echoed_ok 0, timeouts 5, mismatched 0, foreign 0, send_errors 0
+udp_probe: FAIL (pass rule: >= 99% echoed with matching sequence and content)
+negative control (no server on 50009) exit=3
+MKRD_1
+
+### [2] /data/home/root/saros/udp_probe 10.0.2.2 50001 100 500; echo "udp_probe exit=$?"
+
+# /data/home/root/saros/udp_probe 10.0.2.2 50001 100 500; echo "udp_probe exit=$?"; echo MK""RD_2
+udp_probe: target 10.0.2.2:50001 count 100 timeout 500 ms
+udp_probe: sent 100, echoed_ok 100, timeouts 0, mismatched 0, foreign 0, send_errors 0
+udp_probe RTT [QEMU TCG emulation, guest CLOCK_MONOTONIC]: min 0.618 ms mean 2.157 ms max 3.287 ms
+udp_probe: PASS (pass rule: >= 99% echoed with matching sequence and content)
+udp_probe exit=0
+MKRD_2

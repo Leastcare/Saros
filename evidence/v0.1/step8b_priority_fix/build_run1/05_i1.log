@@ -1,0 +1,12 @@
+fake_ctrl exit code: 0
+sim_server exit code: 0
+sim_server exit code: 0
+fake_ctrl exit code: 0
+**Overall: PASS**
+| P1 packets | PASS | sim bad_size 0, bad_magic 0, foreign 0, stale 0; ctrl bad_rx 0 |
+| P2 commands finite + within ctrlrange | PASS | 5999 applied; non-finite 0; out of limits {'shoulder_pan': 0, 'shoulder_lift': 0, 'elbow_flex': 0, 'wrist_flex': 0, 'wrist_roll': 0, 'gripper': 0} |
+| P3 pairing | PASS | echo not a sent state 0; cmd != paired target 0; cycles increasing True; cycle gaps 0; echo decreasing 0; echo refers to future 0; sim vs ctrl echo mismatch 0 (missing 0); echo = latest state 5998, older state 1 |
+| P4 tracking < 0.050 rad (hold windows, 0.3 s settle) | PASS | 29 windows checked, 0 failed |
+| P5 movement >= 50 % of scripted range | PASS | see table |
+| P6 filter rejections = 0 | PASS | 0 (C counter 0) |
+verify_run exit code: 0

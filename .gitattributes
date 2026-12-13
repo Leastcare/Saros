@@ -1,0 +1,12 @@
+* text=auto eol=lf
+# Evidence and copied documents must stay byte-identical to the originals: no line-ending conversion.
+evidence/** -text
+docs/context/** -text
+docs/context_root_legacy/** -text
+docs/spec/** -text
+# Vendored third-party files must stay byte-identical to upstream.
+third_party/so101/** -text
+*.core binary
+*.bin binary
+*.png binary
+*.stl binary

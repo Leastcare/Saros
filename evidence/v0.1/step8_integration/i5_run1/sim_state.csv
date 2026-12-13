@@ -1,0 +1,1 @@
+host_tx_ns,sim_step,sim_time_ns,episode_id,flags,reason,q_shoulder_pan,q_shoulder_lift,q_elbow_flex,q_wrist_flex,q_wrist_roll,q_gripper,qd_shoulder_pan,qd_shoulder_lift,qd_elbow_flex,qd_wrist_flex,qd_wrist_roll,qd_gripper,target_shoulder_pan,target_shoulder_lift,target_elbow_flex,target_wrist_flex,target_wrist_roll,target_gripper

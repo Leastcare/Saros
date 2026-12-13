@@ -1,0 +1,5 @@
+uname -a
+which base64 uudecode openssl sha256sum cksum sha256 toybox 2>&1
+toybox 2>&1 | tr ' ' '\n' | grep -E "base64|sha|uudecode|md5" | tr '\n' ' '; echo
+ls -ld /data/home/root /dev/shmem /tmp 2>&1
+mount | grep -E "shmem|data"

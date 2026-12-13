@@ -1,0 +1,59 @@
+=== mujoco 4.1.0
+  License-Expression: Apache-2.0
+  License: None
+  file: mujoco-4.1.0.dist-info/licenses/LICENSE -> Apache License | Version 2.0, January 2004
+  file: mujoco-4.1.0.dist-info/licenses/LICENSES_THIRD_PARTY.md -> ## Third-party licenses | Pre-built [wheels](https://packaging.python.org/en/latest/specifications/
+=== mujoco-core 4.1.0
+  License-Expression: Apache-2.0
+  License: None
+  file: mujoco_core-4.1.0.dist-info/licenses/LICENSE -> Apache License | Version 2.0, January 2004
+  file: mujoco_core-4.1.0.dist-info/licenses/LICENSES_THIRD_PARTY.md -> ## Third-party licenses | Pre-built [wheels](https://packaging.python.org/en/latest/specifications/
+=== mujoco-studio 4.1.0
+  License-Expression: Apache-2.0
+  License: None
+  file: mujoco_studio-4.1.0.dist-info/licenses/LICENSE -> Apache License | Version 2.0, January 2004
+  file: mujoco_studio-4.1.0.dist-info/licenses/LICENSES_THIRD_PARTY.md -> ## Third-party licenses | Pre-built [wheels](https://packaging.python.org/en/latest/specifications/
+=== mujoco-studio-wasm 4.1.0
+  License-Expression: Apache-2.0
+  License: None
+  file: mujoco_studio_wasm-4.1.0.dist-info/licenses/LICENSE -> Apache License | Version 2.0, January 2004
+  file: mujoco_studio_wasm-4.1.0.dist-info/licenses/LICENSES_THIRD_PARTY.md -> ## Third-party licenses | Pre-built [wheels](https://packaging.python.org/en/latest/specifications/
+=== numpy 2.5.5
+  License-Expression: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+  License: None
+  file: numpy-2.5.5.dist-info/licenses/LICENSE.txt -> Copyright (c) 2005-2025, NumPy Developers. | All rights reserved.
+  file: numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt -> zlib License | ------------
+  file: numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING -> BSD Zero Clause License | Copyright Contributors to the pythoncapi_compat project.
+  file: numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE -> This project is primarily dual-licensed under your choice of either the Apache | License 2.0 or the BSD 3-Clau
+  file: numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt -> Copyright (c) 2014 Ryan Juckett | Permission is hereby granted, free of charge, to any person obtaining a copy
+  file: numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md -> BSD 3-Clause License | Copyright (c) 2022, Intel. All rights reserved.
+  file: numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE -> Copyright (c) 2005-2021, NumPy Developers. | All rights reserved.
+  file: numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md -> Copyright (C) 2010-2018 Max-Planck-Society | All rights reserved.
+  file: numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt -> Copyright (c) 1992-2013 The University of Tennessee and The University | of Tennessee Research Foundation.  Al
+  file: numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE -> * Copyright (c) 2006, University of Georgia and Pierre G.F. Gerard-Marchant | * All rights reserved. | * Redis
+  file: numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md -> **This software is dual-licensed under the The University of Illinois/NCSA | Open Source License (NCSA) and Th
+  file: numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md -> ## NumPy | Copyright (c) 2005-2017, NumPy Developers.
+  file: numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md -> # MT19937 | Copyright (c) 2003-2005, Jean-Sebastien Roy (js@jeannot.org)
+  file: numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md -> # PCG64 | ## The MIT License
+  file: numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md -> # PHILOX | Copyright 2010-2012, D. E. Shaw Research.
+  file: numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md -> # SFC64 | ## The MIT License
+  file: numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md -> # SPLITMIX64 | Written in 2015 by Sebastiano Vigna (vigna@acm.org)
+  file: numpy/_core/include/numpy/random/LICENSE.txt -> zlib License | ------------
+  file: numpy/ma/LICENSE -> * Copyright (c) 2006, University of Georgia and Pierre G.F. Gerard-Marchant | * All rights reserved. | * Redis
+  file: numpy/random/LICENSE.md -> **This software is dual-licensed under the The University of Illinois/NCSA | Open Source License (NCSA) and Th
+=== glfw 2.11.1
+  License-Expression: None
+  License: MIT
+  Classifier: License :: OSI Approved :: MIT License
+  file: glfw-2.11.1.dist-info/licenses/LICENSE.txt -> The MIT License (MIT) | Copyright (c) 2013-2019 Florian Rhiem
+=== pyopengl 3.1.10
+  License-Expression: None
+  License: None
+  Classifier: License :: OSI Approved :: BSD License
+  file: OpenGL/DLLS/freeglut_COPYING.txt -> Freeglut Copyright | ------------------
+  file: OpenGL/DLLS/gle_COPYING -> The different parts of this distribution have two different software | licenses that govern thier use.  Both l
+  file: OpenGL/DLLS/gle_COPYING.src -> The following agreement applies to the source code in this directory | only!  It does *NOT* apply to the HTML 
+=== websockets 17.4
+  License-Expression: BSD-3-Clause
+  License: None
+  file: websockets-17.4.dist-info/licenses/LICENSE -> Copyright (c) Aymeric Augustin and contributors | Redistribution and use in source and binary forms, with or w

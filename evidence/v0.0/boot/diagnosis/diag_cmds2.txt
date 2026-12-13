@@ -1,0 +1,10 @@
+ls -la /data/var/dumper
+@45 slog2info 2>&1 | grep -i -E "dumper|sshd|sigsegv|signal|fault|core|terminated|abnormal" | grep -v -E "io_usb_otg|iousb0" | tail -30
+sshd -h 2>&1 | head -5; echo "sshd -h rc=$?"
+ssh-keygen -y -f /data/var/ssh/ssh_host_ed25519_key 2>&1 | cut -c1-60
+sshd -t -f /dev/null; echo "sshd -t -f /dev/null rc=$?"
+@20 ldd /system/bin/sshd 2>&1 | head -20
+@30 LD_DEBUG=libs sshd -t -f /system/etc/ssh/sshd_config 2>&1 | tail -40
+(sshd -D -e -f /system/etc/ssh/sshd_config > /dev/shmem/sshd_manual.log 2>&1 &); sleep 4; echo "--- sshd_manual.log ---"; cat /dev/shmem/sshd_manual.log; echo "--- sshd running? ---"; pidin arg | grep sshd
+ls -la /data/var/dumper
+ls -la /dev/shmem

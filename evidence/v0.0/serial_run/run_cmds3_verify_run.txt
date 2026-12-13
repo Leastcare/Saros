@@ -1,0 +1,8 @@
+base64 -d /data/home/root/hello.b64 > /data/home/root/hello; echo "base64 -d rc=$?"
+ls -l /data/home/root/hello
+@30 openssl dgst -sha256 /data/home/root/hello; echo "openssl rc=$?"
+sha1sum /data/home/root/hello
+md5sum /data/home/root/hello
+chmod 755 /data/home/root/hello; ls -l /data/home/root/hello
+/data/home/root/hello; echo "hello exit code=$?"
+uname -a

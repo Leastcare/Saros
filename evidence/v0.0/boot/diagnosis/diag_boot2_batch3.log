@@ -1,0 +1,88 @@
+### connect, initial bytes: '\r\r\n# '
+
+### [1] (/system/bin/sshd -D -e -f /system/etc/ssh/sshd_config > /dev/shmem/sshd_manual2.log 2>&1 &); sleep 5; echo "--- sshd_manual2.log ---"; cat /dev/shmem/sshd_manual2.log; echo "--- sshd running? ---"; pidin arg | grep sshd
+(/system/bin/sshd -D -e -f /system/etc/ssh/sshd_config > /dev/shmem/sshd_manual2.log 2>&1 &); sleep 5; echo "--- sshd_manual2.log ---"; cat /dev/shmem/sshd_manual2.log; echo "--- sshd running? ---"; pidin arg | grep sshd; echo MK""RD_1
+--- sshd_manual2.log ---
+--- sshd running? ---
+  905232 grep sshd 
+MKRD_1
+
+### [2] /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config 2>&1 | tail -40
+
+# /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config 2>&1 | tail -40; echo MK""RD_2
+debug1: sshd version OpenSSH_10.4, OpenSSL 3.0.22 25 Aug 2026
+debug3: Running on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+debug3: Started with: /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config
+debug2: load_server_config: filename /system/etc/ssh/sshd_config
+debug2: load_server_config: done config len = 729
+debug2: parse_server_config_depth: config /system/etc/ssh/sshd_config len 729
+debug3: /system/etc/ssh/sshd_config:1 setting Protocol 2
+debug2: /system/etc/ssh/sshd_config line 1: Deprecated option Protocol
+debug3: /system/etc/ssh/sshd_config:2 setting HostKey /data/var/ssh/ssh_host_rsa_key
+debug3: /system/etc/ssh/sshd_config:3 setting HostKey /data/var/ssh/ssh_host_ed25519_key
+debug3: /system/etc/ssh/sshd_config:4 setting Ciphers aes128-ctr,aes192-ctr,aes256-ctr
+debug3: /system/etc/ssh/sshd_config:5 setting MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
+debug3: /system/etc/ssh/sshd_config:6 setting KexAlgorithms curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256
+debug3: kex names ok: [curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256]
+debug3: /system/etc/ssh/sshd_config:7 setting AuthorizedKeysFile .ssh/authorized_keys
+debug3: /system/etc/ssh/sshd_config:8 setting UsePAM yes
+debug3: /system/etc/ssh/sshd_config:11 setting PasswordAuthentication no
+debug3: /system/etc/ssh/sshd_config:12 setting PermitUserEnvironment yes
+debug3: /system/etc/ssh/sshd_config:13 setting PidFile none
+debug3: /system/etc/ssh/sshd_config:14 setting Subsystem sftp /system/bin/sftp-server
+debug3: /system/etc/ssh/sshd_config:15 setting SshdSessionPath /system/bin/sshd-session
+debug3: /system/etc/ssh/sshd_config:16 setting SshdAuthPath /system/bin/sshd-auth
+Memory fault (core dumped) 
+MKRD_2
+
+
+### [3] LD_DEBUG=libs /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config > /dev/shmem/ld3.log 2>&1; wc -l /dev/shmem/ld3.log; grep -n -E "^debug|^sshd|dlopen|Memory" /dev/shmem/ld3.log | tail -30
+# LD_DEBUG=libs /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config > /dev/shmem/ld3.log 2>&1; wc -l /dev/shmem/ld3.log; grep -n -E "^debug|^sshd|dlopen|Memory" /dev/shmem/ld3.log | tail -30; echo MK""RD_3
+132 /dev/shmem/ld3.log
+102:libs: dlopen("/proc/boot/libcrypto.so.3",2)
+110:debug1: sshd version OpenSSH_10.4, OpenSSL 3.0.22 25 Aug 2026
+111:debug3: Running on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+112:debug3: Started with: /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config
+113:debug2: load_server_config: filename /system/etc/ssh/sshd_config
+114:debug2: load_server_config: done config len = 729
+115:debug2: parse_server_config_depth: config /system/etc/ssh/sshd_config len 729
+116:debug3: /system/etc/ssh/sshd_config:1 setting Protocol 2
+117:debug2: /system/etc/ssh/sshd_config line 1: Deprecated option Protocol
+118:debug3: /system/etc/ssh/sshd_config:2 setting HostKey /data/var/ssh/ssh_host_rsa_key
+119:debug3: /system/etc/ssh/sshd_config:3 setting HostKey /data/var/ssh/ssh_host_ed25519_key
+120:debug3: /system/etc/ssh/sshd_config:4 setting Ciphers aes128-ctr,aes192-ctr,aes256-ctr
+121:debug3: /system/etc/ssh/sshd_config:5 setting MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
+122:debug3: /system/etc/ssh/sshd_config:6 setting KexAlgorithms curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256
+123:debug3: kex names ok: [curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256]
+124:debug3: /system/etc/ssh/sshd_config:7 setting AuthorizedKeysFile .ssh/authorized_keys
+125:debug3: /system/etc/ssh/sshd_config:8 setting UsePAM yes
+126:debug3: /system/etc/ssh/sshd_config:11 setting PasswordAuthentication no
+127:debug3: /system/etc/ssh/sshd_config:12 setting PermitUserEnvironment yes
+128:debug3: /system/etc/ssh/sshd_config:13 setting PidFile none
+129:debug3: /system/etc/ssh/sshd_config:14 setting Subsystem sftp /system/bin/sftp-server
+130:debug3: /system/etc/ssh/sshd_config:15 setting SshdSessionPath /system/bin/sshd-session
+131:debug3: /system/etc/ssh/sshd_config:16 setting SshdAuthPath /system/bin/sshd-auth
+132:Memory fault (core dumped) 
+MKRD_3
+
+
+### [4] grep -n -B6 'dlopen("/proc/boot/libcrypto' /dev/shmem/ld3.log | tail -30
+# grep -n -B6 'dlopen("/proc/boot/libcrypto' /dev/shmem/ld3.log | tail -30; echo MK""RD_4
+96-libs: init: libz.so.2 obj->refcount: 1
+97-libs: init: libcrypto.so.3 obj->refcount: 1
+98-libs: init: libregex.so.1 obj->refcount: 1
+99-libs: init: libsocket.so.4 obj->refcount: 1
+100-libs: init: libpam.so.2 obj->refcount: 1
+101-libs: init: libsecpol.so.1 obj->refcount: 1
+102:libs: dlopen("/proc/boot/libcrypto.so.3",2)
+MKRD_4
+
+
+### [5] ls -la /data/var/dumper
+# ls -la /data/var/dumper; echo MK""RD_5
+total 15416
+drwx------   2 30   30      4096 2026-12-13 05:28 .
+drwxr-xr-x  10 root root    4096 2026-12-13 05:09 ..
+-rw-r-----   1 root 30   7884800 2026-12-13 05:28 sshd.core
+MKRD_5
+

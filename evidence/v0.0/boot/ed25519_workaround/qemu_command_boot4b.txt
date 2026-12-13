@@ -1,0 +1,6 @@
+# started: 2026-12-13T05:44:56+00:00  tag=4b
+# cwd: /home/agnib/qnxvm_ed25519  (working copy built from ~/qnxvm_pristine)
+# qemu: QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+# accel: TCG (no --enable-kvm); cpu: max
+# serial: unix socket /home/agnib/logs/qnx_serial_work.sock (host-local, not a network port)
+# command: qemu-system-x86_64 -smp 2 --cpu max -m 1G -drive file=output/disk-qemu.vmdk,if=ide,id=drv0 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22 -device virtio-net-pci,netdev=net0,mac=52:54:00:b8:cc:0f -pidfile /home/agnib/logs/qemu_work.pid -display none -monitor none -kernel output/ifs.bin -chardev socket,id=ser0,path=/home/agnib/logs/qnx_serial_work.sock,server=on,wait=off,logfile=/home/agnib/logs/qnx_console_boot4b.log -serial chardev:ser0 -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0

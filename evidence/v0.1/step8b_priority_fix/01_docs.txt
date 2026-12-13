@@ -1,0 +1,132 @@
+######## sigevent.html: SIGEV_PULSE / sigev_priority
+23-        union {
+24-                struct {
+25-                        short           __sigev_code;
+26:                        short           __sigev_priority;
+27-                } __st;
+28-                pthread_attr_t          *__sigev_notify_attributes;
+29-                int                     __sigev_memop;
+30-        } __sigev_un2;
+31-};
+32-# define sigev_signo               __sigev_un1.__sigev_signo
+33-# define sigev_coid                __sigev_un1.__sigev_coid
+34-# define sigev_id                  __sigev_un1.__sigev_id
+--
+37-# define sigev_handle              __sigev_un1.__sigev_handle
+38-# define sigev_notify_attributes   __sigev_un2.__sigev_notify_attributes
+39-# define sigev_code                __sigev_un2.__st.__sigev_code
+40:# define sigev_priority            __sigev_un2.__st.__sigev_priority
+41-# define sigev_memop               __sigev_un2.__sigev_memop
+42-Description:
+43-The sigevent structure describes an event.
+44-POSIX specifies the basic structure and allows a lot of leeway in extending it.
+45-It effectively includes these members (although they aren't all usable at the same time):
+46-  Member
+47-  Classification
+48-  int sigev_notify
+--
+63-  POSIX
+64-  short sigev_code
+65-  QNX OS
+66:  short sigev_priority
+67-  QNX OS
+68-  pthread_attr_t *sigev_notify_attributes
+69-  POSIX
+70-  int sigev_memop
+71-  QNX OS
+72-The value of sigev_notify indicates how 
+73-the notification is to occur and which of the other members are used:
+74-SIGEV_INTR
+--
+178-int sigev_coid
+179-The connection ID. This should be attached to the channel with which
+180-  the pulse will be received.
+181:short sigev_priority
+182:The priority of the pulse, or SIGEV_PULSE_PRIO_INHERIT
+183-  if you want the thread that receives the pulse to run at the initial priority of the process.
+184-  The priority of the pulse must be in the range for the target process,
+185-  or that process must have the PROCMGR_AID_PRIORITY
+186-  ability enabled (see
+187-  procmgr_ability()).
+188-  If
+189-  procnto
+190-  was started with an s appended to the -P option, then
+######## channelcreate.html: _NTO_CHF_FIXED_PRIORITY
+15-              _NTO_CHF_COID_DISCONNECT
+16-              _NTO_CHF_DISCONNECT
+17:              _NTO_CHF_FIXED_PRIORITY
+18-              _NTO_CHF_INHERIT_RUNMASK
+19-              _NTO_CHF_MSG_PAUSING
+20-              _NTO_CHF_NET_MSG
+--
+71-By default, when a message is received from a channel, the thread priority
+72-of the receiver is set to match that of the thread that sent the message.
+73:This basic priority inheritance prevents priority inversion.
+74-If a message arrives at a channel and there's no thread waiting to receive it,
+75-the system boosts (if necessary) all threads in the process that have received
+76-a message from the channel in the past.
+--
+80-Server boost
+81-in the Interprocess Communication chapter of the System Architecture guide.
+82:Priority inheritance can be disabled by setting
+83:_NTO_CHF_FIXED_PRIORITY in the flags argument.
+84-In this case a thread's priority isn't affected by messages it
+85-receives on a channel.
+86-A manager typically involves the following loop.
+--
+162-  Over time, the server may run out of available IDs. If this flag isn't set,
+163-  the kernel removes the server connection ID automatically, making it available for reuse.
+164:_NTO_CHF_FIXED_PRIORITY
+165:Suppress priority inheritance when receiving messages.
+166-  Receiving threads won't change their priorities to those of the sending threads.
+167-_NTO_CHF_INHERIT_RUNMASK
+168-When a thread receives a message on the channel, the thread inherits the sender's runmask;
+######## pthread_getschedparam.html
+/home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_getschedparam.html
+######## sched_param.html
+/home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.neutrino.lib_ref/topic/s/sched_param.html
+7-#include <inttypes.h>
+8-struct sched_param { 
+9:    int32_t  sched_priority; 
+10:    int32_t  sched_curpriority; 
+11-    union { 
+12-        int32_t  reserved[8]; 
+13-        struct {    
+14-            int32_t  __ss_low_priority;  
+15-            int32_t  __ss_max_repl;  
+16-            struct timespec     __ss_repl_period;   
+--
+40-ThreadCreate()
+41-The members of sched_param include:
+42:sched_priority
+43-When you get the scheduling parameters, this member reflects the priority that was assigned to
+44-                        the thread or process. It doesn't reflect any temporary adjustments; for
+45-                        example, due to priority inheritance.  When you set the scheduling
+46-                            parameters, set this member to the priority that you want to use. The
+47-                            priority must be between the minimum and maximum values returned by
+48-                                sched_get_priority_min() and sched_get_priority_max() for the
+--
+63-                                PROCMGR_AID_PRIORITY ability enabled. For more
+64-                            information, see procmgr_ability().
+65:sched_curpriority
+66-When you get the scheduling parameters, this member is set to the
+67:  priority that the thread or process is currently running at.
+68-  This is the value that the kernel uses when making scheduling decisions.
+69-  When you set the scheduling parameters, this member is ignored.
+70-The other members are used with sporadic scheduling. The  
+71-following #define directives create the POSIX names that correspond to
+72-those members and should be used instead of accessing members directly.
+73-sched_ss_low_priority
+--
+93-  to run until the execution budget is replenished.
+94-Note: 
+95:The sched_priority must always be higher than
+96-  sched_ss_low_priority.
+97-The sched_ss_max_repl must be smaller than
+98-  SS_REPL_MAX.
+99-The sched_ss_init_budget must be smaller than
+######## header: struct sched_param
+######## header: SIGEV_PULSE_INIT + flags
+/home/agnib/qnx800/target/qnx/usr/include/sys/siginfo.h:170:# define SIGEV_PULSE_INIT(__e, __f, __p, __c, __v)	\
+/home/agnib/qnx800/target/qnx/usr/include/sys/siginfo.h:275:# define SIGEV_PULSE_PRIO_INHERIT (-1)
+/home/agnib/qnx800/target/qnx/usr/include/sys/neutrino.h:514:#define _NTO_CHF_FIXED_PRIORITY     0x0001u

@@ -1,0 +1,11 @@
+# 2026-12-13T09:59:16+00:00
+/home/agnib/qnx800/target/qnx/x86_64/lib/libm.so -> libm.so.3
+/home/agnib/qnx800/target/qnx/x86_64/lib/libm.so.3: 0000000000023630 T __isfinitef
+/home/agnib/qnx800/target/qnx/x86_64/lib/libm.so.3.sym: 0000000000023630 T __isfinitef
+/home/agnib/qnx800/target/qnx/x86_64/lib/libc.so.6: (no __isfinitef)
+--- math.h: isfinite definition
+76:#define isfinite(x)		__fp_generic(x, __isfinitef, __isfinite, __isfinitel)
+92:int __isfinitef(float);
+--- libm in the guest IFS / system partition (read-only listing)
+ 17eb000    38000     ---- proc/boot/libm.so.3
+/home/agnib/qnxvm/output/build/ifs.build:156:lib/libm.so.3

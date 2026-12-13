@@ -1,0 +1,54 @@
+### connect, initial bytes: '\r\r\n# '
+
+### [1] ssh-keygen -l -f /data/var/ssh/ssh_host_rsa_key 2>&1 | cut -c1-100; echo "rsa -l rc=$?"
+ssh-keygen -l -f /data/var/ssh/ssh_host_rsa_key 2>&1 | cut -c1-100; echo "rsa -l rc=$?"; echo MK""RD_1
+3072 SHA256:T1PjGWa/vghnt49vJVoYDFSdH3UggSn7qiEW+1t/qjI  (RSA)
+rsa -l rc=0
+MKRD_1
+
+### [2] ssh-keygen -y -f /data/var/ssh/ssh_host_rsa_key 2>&1 | cut -c1-60
+
+# ssh-keygen -y -f /data/var/ssh/ssh_host_rsa_key 2>&1 | cut -c1-60; echo MK""RD_2
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj/SEQlvM3IqKUMa2wFmI0
+MKRD_2
+
+### [3] /system/bin/sshd -ddd -t -f /dev/null -h /data/var/ssh/ssh_host_ed25519_key 2>&1 | tail -12
+
+# /system/bin/sshd -ddd -t -f /dev/null -h /data/var/ssh/ssh_host_ed25519_key 2>&1 | tail -12; echo MK""RD_3
+debug1: sshd version OpenSSH_10.4, OpenSSL 3.0.22 25 Aug 2026
+debug3: Running on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+debug3: Started with: /system/bin/sshd -ddd -t -f /dev/null -h /data/var/ssh/ssh_host_ed25519_key
+debug2: load_server_config: filename /dev/null
+debug2: load_server_config: done config len = 1
+debug2: parse_server_config_depth: config /dev/null len 1
+debug1: private host key #0: ssh-ed25519 SHA256:9swABYEW8SYqkT0vX4mP6Ty1VKkAbdo3KgzKCtX5u94
+debug3: pack_config: d config len 1
+debug3: pack_config: done
+MKRD_3
+
+
+### [4] /system/bin/sshd -ddd -t -f /dev/null -h /data/var/ssh/ssh_host_rsa_key 2>&1 | tail -12
+# /system/bin/sshd -ddd -t -f /dev/null -h /data/var/ssh/ssh_host_rsa_key 2>&1 | tail -12; echo MK""RD_4
+debug1: sshd version OpenSSH_10.4, OpenSSL 3.0.22 25 Aug 2026
+debug3: Running on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+debug3: Started with: /system/bin/sshd -ddd -t -f /dev/null -h /data/var/ssh/ssh_host_rsa_key
+debug2: load_server_config: filename /dev/null
+debug2: load_server_config: done config len = 1
+debug2: parse_server_config_depth: config /dev/null len 1
+Memory fault (core dumped) 
+MKRD_4
+
+### [5] /system/bin/sshd -ddd -t -f /dev/null -o UsePAM=yes -h /data/var/ssh/ssh_host_ed25519_key 2>&1 | tail -12
+
+# /system/bin/sshd -ddd -t -f /dev/null -o UsePAM=yes -h /data/var/ssh/ssh_host_ed25519_key 2>&1 | tail -12; echo MK""RD_5
+debug1: sshd version OpenSSH_10.4, OpenSSL 3.0.22 25 Aug 2026
+debug3: Running on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+debug3: Started with: /system/bin/sshd -ddd -t -f /dev/null -o UsePAM=yes -h /data/var/ssh/ssh_host_ed25519_key
+debug2: load_server_config: filename /dev/null
+debug2: load_server_config: done config len = 1
+debug2: parse_server_config_depth: config /dev/null len 1
+debug1: private host key #0: ssh-ed25519 SHA256:9swABYEW8SYqkT0vX4mP6Ty1VKkAbdo3KgzKCtX5u94
+debug3: pack_config: d config len 1
+debug3: pack_config: done
+MKRD_5
+

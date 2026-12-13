@@ -1,0 +1,8 @@
+cp /system/etc/ssh/sshd_config /system/etc/ssh/sshd_config.orig; echo "backup rc=$?"; ls -l /system/etc/ssh
+grep -v "ssh_host_rsa_key" /system/etc/ssh/sshd_config.orig > /dev/shmem/sshd_config.new; echo "filter rc=$?"; wc -l /system/etc/ssh/sshd_config.orig /dev/shmem/sshd_config.new
+cat /dev/shmem/sshd_config.new > /system/etc/ssh/sshd_config; echo "write rc=$?"
+chmod 444 /system/etc/ssh/sshd_config; ls -l /system/etc/ssh
+diff /system/etc/ssh/sshd_config.orig /system/etc/ssh/sshd_config; echo "diff rc=$?"
+grep -n -i hostkey /system/etc/ssh/sshd_config
+@40 /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config 2>&1 | tail -8; echo "sshd -t finished"
+sync; sync; sleep 2; echo synced

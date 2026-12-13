@@ -1,0 +1,98 @@
+################ lib_ref/topic/c/channelcreate.html -> /home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.neutrino.lib_ref/topic/c/channelcreate.html
+15-              _NTO_CHF_COID_DISCONNECT
+16-              _NTO_CHF_DISCONNECT
+17:              _NTO_CHF_FIXED_PRIORITY
+18:              _NTO_CHF_INHERIT_RUNMASK
+19-              _NTO_CHF_MSG_PAUSING
+20-              _NTO_CHF_NET_MSG
+21-              _NTO_CHF_PRIVATE
+22-              _NTO_CHF_THREAD_DEATH
+--
+57-MsgSendPulse()
+58-to enqueue messages and pulses on the channel.
+59:Messages and pulses are enqueued in priority order.
+60-To dequeue and read messages and pulses from a channel, use
+61-MsgReceive().
+62-Any number of threads may call
+63-MsgReceive() at the same time, in which case they block and
+--
+69-Most managers use a single channel for most, if not all,
+70-their communications with clients.
+71:By default, when a message is received from a channel, the thread priority
+72-of the receiver is set to match that of the thread that sent the message.
+73:This basic priority inheritance prevents priority inversion.
+74-If a message arrives at a channel and there's no thread waiting to receive it,
+75-the system boosts (if necessary) all threads in the process that have received
+76-a message from the channel in the past.
+77:This boost prevents a priority inversion of the client in the case where all threads are currently
+78:working on behalf of other clients, perhaps at a lower priority.
+79-For more information, see
+80-Server boost
+81-in the Interprocess Communication chapter of the System Architecture guide.
+82:Priority inheritance can be disabled by setting
+83:_NTO_CHF_FIXED_PRIORITY in the flags argument.
+84:In this case a thread's priority isn't affected by messages it
+85-receives on a channel.
+86-A manager typically involves the following loop.
+87-There may be one or more threads in the loop at a time.
+88-Typically your program calls ChannelCreate() only once, and
+--
+162-  Over time, the server may run out of available IDs. If this flag isn't set,
+163-  the kernel removes the server connection ID automatically, making it available for reuse.
+164:_NTO_CHF_FIXED_PRIORITY
+165:Suppress priority inheritance when receiving messages.
+166:  Receiving threads won't change their priorities to those of the sending threads.
+167:_NTO_CHF_INHERIT_RUNMASK
+168:When a thread receives a message on the channel, the thread inherits the sender's runmask;
+169-            this means the sender's runmask completely replaces the receiver's runmask—this
+170:            inheritance does not restrict the processors that the receiver can run on to the
+171-            intersection of the two runmasks.
+172-            When a thread receives a pulse on the channel, the thread's runmask is set to the
+173:            thread's inherit mask; for information about inherit masks, refer to
+174:            Processor affinity, clusters, runmasks, and inherit masks
+175-            in the Programmer's Guide.
+176-            If the receiving thread is running on a processor that the new
+177-                runmask excludes, the thread is rescheduled.
+178-_NTO_CHF_MSG_PAUSING
+################ lib_ref/topic/s/sigev_pulse_init.html -> NOT FOUND
+################ lib_ref/topic/m/msgreceivepulse.html -> /home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.neutrino.lib_ref/topic/m/msgreceivepulse.html
+50-waiting, the calling thread enters the RECEIVE-blocked state until a pulse arrives.
+51-If multiple pulses are sent to a channel without a thread waiting to
+52:receive them, the pulses are queued in priority order.
+53-When a thread receives a pulse:
+54-The kernel space allocated to hold the pulse is immediately released.
+55-The memory that pulse points to contains a pulse message of type
+56-  struct _pulse.
+57:The thread's effective priority might change.
+58-  For more information, see
+59:  Priority inheritance and messages
+60-  in the Interprocess Communication (IPC) chapter of the System Architecture guide.
+61-Note: 
+62-Don't reply to a pulse.
+63-Blocking states
+################ lib_ref/topic/t/timer_create.html -> /home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.neutrino.lib_ref/topic/t/timer_create.html
+124-    int prio;
+125-    chid = ChannelCreate(0);
+126:    /* Get our priority. */
+127-    if (SchedGet( 0, 0, &scheduling_params) != -1)
+128-    {
+129:        prio = scheduling_params.sched_priority;
+130-    }
+131-    else
+132-    {
+133-        prio = 10;
+################ other pages mentioning SIGEV_PULSE_PRIO_INHERIT
+/home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.neutrino.getting_started/topic/examples_time1.c.html
+/home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.screen/topic/manual/tscreen_screen_notify.html
+/home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.neutrino.lib_ref/index.xml
+/home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.neutrino.lib_ref/topic/s/sigevent.html
+/home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.neutrino.lib_ref/topic/p/procmgr_value_notify_add.html
+/home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.neutrino.lib_ref/topic/p/procmgr_event_notify.html
+/home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.neutrino.lib_ref/topic/p/procmgr_event_notify_add.html
+/home/agnib/qnx800/target/qnx/usr/help/eclipse/plugins/com.qnx.doc.neutrino.lib_ref/topic/m/msgdeliverevent.html
+################ siginfo.h
+273- * the priority at which the process was created.
+274- */
+275:# define SIGEV_PULSE_PRIO_INHERIT (-1)
+276-
+277-/*

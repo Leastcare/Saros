@@ -1,0 +1,220 @@
+﻿=== ls -la ~/qnxvm ===
+total 16
+drwxr-xr-x  4 agnib agnib 4096 Dec 13 05:09 .
+drwxr-x--- 11 agnib agnib 4096 Dec 13 05:09 ..
+drwxr-xr-x  6 agnib agnib 4096 Dec 13 05:09 local
+drwxr-xr-x  5 agnib agnib 4096 Dec 13 05:09 output
+=== ls -la output ===
+total 176300
+drwxr-xr-x 5 agnib agnib      4096 Dec 13 05:09 .
+drwxr-xr-x 4 agnib agnib      4096 Dec 13 05:09 ..
+drwxr-xr-x 2 agnib agnib      4096 Dec 13 05:09 build
+-rw-r--r-- 1 agnib agnib       269 Dec 13 05:09 di.params
+-rw-r--r-- 1 agnib agnib 157135360 Dec 13 05:09 disk-qemu
+-rw-r--r-- 1 agnib agnib       169 Dec 13 05:09 disk-qemu.vmdk
+-rw-r--r-- 1 agnib agnib         0 Dec 13 05:09 diskimage.out
+-rw-r--r-- 1 agnib agnib  10930920 Dec 13 05:09 ifs.bin
+drwxr-xr-x 2 agnib agnib      4096 Dec 13 05:09 inc
+drwxr-xr-x 2 agnib agnib      4096 Dec 13 05:09 option_files
+-rw-r--r-- 1 agnib agnib      2567 Dec 13 05:09 options
+-rwxr-xr-x 1 agnib agnib  12419152 Dec 13 05:09 procnto-smp-instr.sym
+=== file types ===
+output/ifs.bin:        ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV), statically linked, stripped
+output/disk-qemu.vmdk: ASCII text
+=== qemu-img info ===
+image: output/disk-qemu.vmdk
+file format: vmdk
+virtual size: 150 MiB (157135360 bytes)
+disk size: 150 MiB
+Format specific information:
+    cid: 4294967295
+    parent cid: 4294967295
+    create type: monolithicFlat
+    extents:
+        [0]:
+            virtual size: 157135360
+            filename: output/disk-qemu
+            format: FLAT
+Child node '/extents.0':
+    filename: output/disk-qemu
+    protocol type: file
+    file length: 150 MiB (157135360 bytes)
+    disk size: 150 MiB
+Child node '/file':
+    filename: output/disk-qemu.vmdk
+    protocol type: file
+    file length: 512 B (512 bytes)
+    disk size: 4 KiB
+=== sha256 ===
+aa9d9bbd5f4b88d5b58cafad0bb1050e3fcc751a181598f2f58e839a2fcbfbe5  output/ifs.bin
+1948ec4ea306a01a949f41a96ee9085047fc77269ac355bb36f4d1a7389a75d3  output/disk-qemu.vmdk
+=== qemu_options (generated) ===
+=== mkqnximage --options ===
+Target type: qemu
+Architecture: x86_64
+Security: no
+Repositories:
+    
+    /home/agnib/qnx800/target/qnx
+
+Options with default values:
+
+--aarch64-version='8'
+--ablelock='yes'
+--arch='x86_64'
+--aslr='yes'
+--assumed-ip='none'
+--boot-mode='default'
+--boot-size='0'
+--build='all'
+--certicom='no'
+--copy='all'
+--copy-dest='none'
+--cpu='2'
+--cryptodev='no'
+--data-inodes='3000'
+--data-size='60'
+--extra-dirs='none'
+--graphics='no'
+--guest='none'
+--io-sock-diag='no'
+--ip='dhcp'
+--nfs='no'
+--part-sizes='full'
+--pathtrust='no'
+--perl='no'
+--pkcs11='no'
+--policy='none'
+--proc='no'
+--python='no'
+--qaudit='no'
+--qcfs='no'
+--qfim='no'
+--qh-config='no'
+--qtd='no'
+--qtsafefs='no'
+--qvm='no'
+--ram='1G'
+--repos='$QNX_STAGE_nto:$QNX_TARGET'
+--root='no'
+--sanitizers='no'
+--secpol='no'
+--secure-data='no'
+--secure-procfs='yes'
+--slm='no'
+--sshd-pregen='yes'
+--sys-inodes='1000'
+--sys-size='20'
+--tcg='no'
+--time-servers='pool.ntp.org'
+--tomcrypt='no'
+--type='qemu'
+--tz='UTC0'
+--union='yes'
+--update='all'
+--usb='yes'
+--users='root:qnxuser:user1:user2:user3:user4:user5:user6'
+--valgrind='no'
+--zoneinfo='no'
+
+Options with non-default values:
+
+--hostname='qnxdr'
+--macaddr='52:54:00:b8:cc:0f'
+--ssh-ident='/home/agnib/.ssh/id_ed25519.pub'
+=== local/ ===
+local:
+total 36
+drwxr-xr-x 6 agnib agnib 4096 Dec 13 05:09 .
+drwxr-xr-x 4 agnib agnib 4096 Dec 13 05:09 ..
+drwxr-xr-x 2 agnib agnib 4096 Dec 13 05:09 misc_files
+drwxr-xr-x 2 agnib agnib 4096 Dec 13 05:09 opt_defaults
+drwxr-xr-x 2 agnib agnib 4096 Dec 13 05:09 opt_scripts
+-rw-r--r-- 1 agnib agnib 2567 Dec 13 05:09 options
+drwxr-xr-x 2 agnib agnib 4096 Dec 13 05:09 snippets
+-rw-r--r-- 1 agnib agnib  784 Dec 13 05:09 ssh-ident
+-rw-r--r-- 1 agnib agnib  349 Dec 13 05:09 valgrind.files
+
+local/snippets:
+total 32
+drwxr-xr-x 2 agnib agnib 4096 Dec 13 05:09 .
+drwxr-xr-x 6 agnib agnib 4096 Dec 13 05:09 ..
+-rw-r--r-- 1 agnib agnib   98 Dec 13 05:09 data_files.custom
+-rw-r--r-- 1 agnib agnib   86 Dec 13 05:09 ifs_files.custom
+-rw-r--r-- 1 agnib agnib  125 Dec 13 05:09 ifs_start.custom
+-rw-r--r-- 1 agnib agnib  664 Dec 13 05:09 post_start.custom
+-rw-r--r-- 1 agnib agnib   83 Dec 13 05:09 profile.custom
+-rw-r--r-- 1 agnib agnib  102 Dec 13 05:09 system_files.custom
+=== SDP version ===
+com.qnx.qnx800
+com.qnx.qnx800.eula.qdl
+com.qnx.qnx800.host.linux.x86_64
+com.qnx.qnx800.host.linux.x86_64.binutils
+com.qnx.qnx800.host.linux.x86_64.bison
+com.qnx.qnx800.host.linux.x86_64.build.thirdparty
+com.qnx.qnx800.host.linux.x86_64.cndfs
+com.qnx.qnx800.host.linux.x86_64.dumpefs
+com.qnx.qnx800.host.linux.x86_64.dumpifs
+com.qnx.qnx800.host.linux.x86_64.elfnote
+com.qnx.qnx800.host.linux.x86_64.fsutils
+com.qnx.qnx800.host.linux.x86_64.gcc
+com.qnx.qnx800.host.linux.x86_64.gdb
+com.qnx.qnx800.host.linux.x86_64.heartbeat
+com.qnx.qnx800.host.linux.x86_64.idehooks
+com.qnx.qnx800.host.linux.x86_64.liblicense
+com.qnx.qnx800.host.linux.x86_64.misc
+com.qnx.qnx800.host.linux.x86_64.mkifs
+com.qnx.qnx800.host.linux.x86_64.mkqfs
+com.qnx.qnx800.host.linux.x86_64.mkshadow
+com.qnx.qnx800.host.linux.x86_64.mkxfs
+com.qnx.qnx800.host.linux.x86_64.openssl
+com.qnx.qnx800.host.linux.x86_64.python3
+com.qnx.qnx800.host.linux.x86_64.qcc
+com.qnx.qnx800.host.linux.x86_64.qchecksec
+com.qnx.qnx800.host.linux.x86_64.qlicense
+com.qnx.qnx800.host.linux.x86_64.secpol
+com.qnx.qnx800.host.linux.x86_64.usemsg
+com.qnx.qnx800.host.linux.x86_64.utils.kdserver
+com.qnx.qnx800.host.mkqnximage
+=== qcc version ===
+Toolchain:  12.2.0	Version:  gcc_ntox86_64
+	
+
+=== disk use ===
+173M	/home/agnib/qnxvm
+3.6G	/home/agnib/qnx800
+=== build log head ===
+date: 2026-12-13T05:09:41+00:00
+cmd: mkqnximage --type=qemu --arch=x86_64 --ssh-ident=$HOME/.ssh/id_ed25519.pub --hostname=qnxdr --ram=1G --cpu=2 --noprompt --build
+Options changed
+Generating output/build/mount_fs.sh
+Generating output/build/expandfs.sh
+Generating output/build/post_startup.sh
+Generating output/build/start_net.sh
+Generating output/build/startup.sh
+Generating output/build/passwd
+Generating output/build/group
+Generating output/build/shadow
+Generating output/build/ifs.build
+Generating output/build/system.build
+Generating output/build/data.build
+Generating output/build/qemu_options
+Building disk
+Generating system partition . . .
+Generating data partition . . .
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Target type: qemu
+Architecture: x86_64
+Security: no
+Repositories:
+    
+    /home/agnib/qnx800/target/qnx
+
+Options with non-default values:
+
+
+For full list of options, run "mkqnximage --options"
+mkqnximage exit code: 0
+date: 2026-12-13T05:09:45+00:00

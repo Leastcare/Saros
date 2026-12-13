@@ -1,0 +1,14 @@
+
+### [1] /data/home/root/saros/saros-ctrl-faultprio-TESTONLY -d 5; echo "exit=$?"
+/data/home/root/saros/saros-ctrl-faultprio-TESTONLY -d 5; echo "exit=$?"; echo MK""RD_1
+saros-ctrl: *** TEST-ONLY BUILD (SAROS_FAULT_PRIO_INHERIT): old pulse priority settings ***
+saros-ctrl: running host=10.0.2.2 port=50000 rate_hz=100 duration_s=5 SCHED_FIFO prio=50 (start-up current prio 50)
+saros-ctrl: PRIORITY CHECK FAILED after pulse at cycle 0: policy=1 assigned=10 current=10 (expected SCHED_FIFO 50)
+saros-ctrl summary: stop=priority_lost host=10.0.2.2 port=50000 rate_hz=100 duration_s=5 prio=50
+  cycles=0 actions_sent=0 hello_sent=0 shutdown_sent=1 init_cycle=-1 init_rejected=0
+  states_rx=0 bad_size=0 bad_magic=0 foreign_rx=0 recv_errors=0 drain_limited=0 missed_state_total=0
+  filter_rejected=0 nonfinite_blocked=0 send_errors=0 wrong_pulse=0
+  priority: policy=SCHED_FIFO expected=50 checks_passed=0 first_pulse_current=10 current_min=-1 current_max=-1
+exit=3
+MKRD_1
+

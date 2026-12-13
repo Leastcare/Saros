@@ -1,0 +1,20 @@
+# integrity check after step 8, 2026-12-13T10:21:16+00:00
+qnxvm_pristine:
+ifs.bin: OK
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_boot2_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_ed25519_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_serialrun_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+evidence/v0.0 identical to Windows originals (106 files)
+Windows original PROGRESS_CONTEXT.md sha256 38bc6b7926051f52b02dff5c09dcc4d8d58f322ceab916d7bcdb7e74597ccf4a (frozen: 38bc6b79…ccf4a)
+step6 I1 run1 data unchanged (checked from host/)
+third_party/so101 identical to upstream 526cc497
+saros-ctrl build sha256 e34267b91ce4cf6550602a109e7b27ae63d189cfcf02ee025f06ed40c1bf1e8b (step 7: e34267b9…bf1e8b); upload copy c374eb584812ef97375c6937b3f060754d5aefd2ecae8e817f70ced410b27722
+qemu processes: 0; UDP 50000 listeners: 0

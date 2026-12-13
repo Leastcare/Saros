@@ -1,0 +1,7 @@
+2026-12-13T11:30:49+00:00
+6.18.58.1-microsoft-standard-WSL2
+mujoco 4.1.0 numpy 2.5.5
+12
+               total        used        free      shared  buff/cache   available
+Mem:            3584         476        1781           4        1404        3108
+UNCONN 0      0           127.0.0.1:50000      0.0.0.0:*    users:(("python",pid=506,fd=3))

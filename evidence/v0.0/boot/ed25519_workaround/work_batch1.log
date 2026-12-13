@@ -1,0 +1,67 @@
+### connect, initial bytes: '\r\r\n# '
+
+### [1] uname -a
+uname -a; echo MK""RD_1
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+MKRD_1
+
+
+### [2] mount | grep -E "system|data"
+# mount | grep -E "system|data"; echo MK""RD_2
+/dev/hd0t179 on /data type qnx6 
+/dev/hd0t178 on /system type qnx6 
+MKRD_2
+
+### [3] which sed grep cp cat sync chmod
+
+# which sed grep cp cat sync chmod; echo MK""RD_3
+/system/bin/sed
+/proc/boot/grep
+/system/bin/cp
+/proc/boot/cat
+/system/bin/sync
+/proc/boot/chmod
+MKRD_3
+
+### [4] grep -n -i hostkey /system/etc/ssh/sshd_config
+
+# grep -n -i hostkey /system/etc/ssh/sshd_config; echo MK""RD_4
+2:HostKey /data/var/ssh/ssh_host_rsa_key
+3:HostKey /data/var/ssh/ssh_host_ed25519_key
+MKRD_4
+
+
+### [5] ls -l /system/etc/ssh
+# ls -l /system/etc/ssh; echo MK""RD_5
+total 2
+-r--r--r--  1 root root 728 2026-12-13 05:09 sshd_config
+MKRD_5
+
+
+### [6] ls -l /data/home/root/.ssh /data/home/root
+# ls -l /data/home/root/.ssh /data/home/root; echo MK""RD_6
+/data/home/root:
+total 0
+
+/data/home/root/.ssh:
+total 0
+-rw-r--r--  1 root root 94 2026-12-13 05:09 authorized_keys
+-rw-------  1 root root 39 2026-12-13 05:09 environment
+MKRD_6
+
+
+### [7] touch /system/etc/ssh/.wtest; echo "system write test rc=$?"; ls -la /system/etc/ssh
+# touch /system/etc/ssh/.wtest; echo "system write test rc=$?"; ls -la /system/etc/ssh; echo MK""RD_7
+system write test rc=0
+total 18
+dr-xr-xr-x  2 root root 4096 2026-12-13 05:43 .
+drwxr-xr-x  7 root root 4096 2026-12-13 05:09 ..
+-rw-r--r--  1 root root    0 2026-12-13 05:43 .wtest
+-r--r--r--  1 root root  728 2026-12-13 05:09 sshd_config
+MKRD_7
+
+
+### [8] rm -f /system/etc/ssh/.wtest; echo "cleanup rc=$?"
+# rm -f /system/etc/ssh/.wtest; echo "cleanup rc=$?"; echo MK""RD_8
+cleanup rc=0
+MKRD_8

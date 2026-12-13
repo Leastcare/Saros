@@ -1,0 +1,3 @@
+2026-12-13T10:13:33+00:00
+guest binary: /data/home/root/saros/saros-ctrl (sha256 c374eb58...b27722, verified at upload)
+UNCONN 0      0           127.0.0.1:50000      0.0.0.0:*    users:(("python",pid=657,fd=3))          

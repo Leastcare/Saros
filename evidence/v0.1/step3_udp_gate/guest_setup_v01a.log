@@ -1,0 +1,11 @@
+
+### [1] mkdir -p /data/home/root/saros; ls -ld /data/home/root/saros
+mkdir -p /data/home/root/saros; ls -ld /data/home/root/saros; echo MK""RD_1
+drwxr-xr-x  2 root root 4096 2026-12-13 07:36 /data/home/root/saros
+MKRD_1
+
+
+### [2] uname -a
+# uname -a; echo MK""RD_2
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+MKRD_2

@@ -1,0 +1,8 @@
+# host reference, 2026-12-13T05:52:32+00:00
+# file: /home/agnib/qnx-test/hello  size: 9176
+095ee69618ffab158e7c4c7ae260f1c3cb08dcd900048708b1c78d2babf26d51  /home/agnib/qnx-test/hello
+ffc52c4ad0416efcaf9410c0f79774607f95b32f  /home/agnib/qnx-test/hello
+5c98e990eb37a3af6ee607ce1b26de12  /home/agnib/qnx-test/hello
+# base64 of file, sha256:
+bbed864a702bcc279283c5f99771f1e6c035fe4b9ebbcaa017db38052a7dc2df  -
+# base64 line count: 161

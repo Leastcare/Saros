@@ -1,0 +1,3 @@
+rm -f /data/home/root/saros/i5_run2.out; ( ( /data/home/root/saros/saros-ctrl -d 60 > /data/home/root/saros/i5_run2.out 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/i5_run2.out ) & ); echo "saros-ctrl started in background"
+@30 sleep 5; echo "--- pidin (I6 priority check, saros-ctrl running)"; pidin | grep -E "^ +pid|[s]aros-ctrl"; pidin -p saros-ctrl
+@150 n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "waited $n s"; cat /data/home/root/saros/i5_run2.out

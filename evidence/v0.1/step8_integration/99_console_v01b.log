@@ -1,0 +1,792 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:21
+Startup complete
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+# uname -a; echo MK""RD_1
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+MKRD_1
+# ls -l /usr/lib/ldqnx-64.so.2 /proc/boot/ldqnx-64.so.2 /proc/boot/libm.so.3 /proc/boot/libsocket.so.4 /proc/boot/libc.so.6 /proc/boot/libgcc_s.so.1; echo MK""RD_2
+ls: /usr/lib/ldqnx-64.so.2: No such file or directory
+-r-xr-xr-x  1 root root 241664 2026-12-12 18:32 /proc/boot/ldqnx-64.so.2
+-r-xr-xr-x  1 root root 708608 2026-12-12 18:32 /proc/boot/libc.so.6
+-r-xr-xr-x  1 root root 122880 2026-12-12 18:32 /proc/boot/libgcc_s.so.1
+-r-xr-xr-x  1 root root 229376 2026-12-12 18:32 /proc/boot/libm.so.3
+-r-xr-xr-x  1 root root 299008 2026-12-12 18:32 /proc/boot/libsocket.so.4
+MKRD_2
+# ls -l /data/home/root/saros; echo MK""RD_3
+total 40
+-rwxr-xr-x  1 root root 10152 2026-12-13 07:36 api_probe
+-rwxr-xr-x  1 root root 10152 2026-12-13 07:36 udp_probe
+MKRD_3
+# 
+# rm -f '/data/home/root/saros/saros-ctrl.b64' '/data/home/root/saros/saros-ctrl'; : > '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_1
+MKRD_1
+# echo 'f0VMRgIBAQAAAAAAAAAAAAMAPgABAAAAMCAAAAAAAABAAAAAAAAAAChBAAAAAAAAAAAAAEAAOAAI' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_2
+MKRD_2
+# echo 'AEAAGgAZAAYAAAAEAAAAQAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAwAEAAAAAAADAAQAAAAAAAAgA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_3
+MKRD_3
+# echo 'AAAAAAAAAwAAAAQAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAXAAAAAAAAABcAAAAAAAAAAQAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_4
+MKRD_4
+# echo 'AAAAAAABAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxAAAAAAAAADEAAAAAAAAAEAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_5
+MKRD_5
+# echo 'AAAAAAEAAAAGAAAAcDwAAAAAAABwTAAAAAAAAHBMAAAAAAAAmAMAAAAAAACgAwAAAAAAAAAQAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_6
+MKRD_6
+# echo 'AAAAAgAAAAYAAAB4PAAAAAAAAHhMAAAAAAAAeEwAAAAAAAAAAgAAAAAAAAACAAAAAAAACAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_7
+MKRD_7
+# echo 'AAAEAAAABAAAABgCAAAAAAAAGAIAAAAAAAAYAgAAAAAAADwAAAAAAAAAPAAAAAAAAAAEAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_8
+MKRD_8
+# echo 'AFDldGQEAAAAsC0AAAAAAACwLQAAAAAAALAtAAAAAAAApAAAAAAAAACkAAAAAAAAAAQAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_9
+MKRD_9
+# echo 'UuV0ZAQAAABwPAAAAAAAAHBMAAAAAAAAcEwAAAAAAACQAwAAAAAAAJADAAAAAAAAAQAAAAAAAAAv' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_10
+MKRD_10
+# echo 'dXNyL2xpYi9sZHFueC02NC5zby4yAAAEAAAAEAAAAAMAAABHTlUA7NO0EWlIRFdlBexsqf7psgQA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_11
+MKRD_11
+# echo 'AAAMAAAAAwAAAFFOWAAAAAAAABAAAAEAAAAAAAAAAwAAAC0AAAABAAAABgAAAADggQAADEAJLQAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_12
+MKRD_12
+# echo 'AC8AAAAxAAAA0GXObbvjknxq06fsuY3xDuvT7w4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNAQAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_13
+MKRD_13
+# echo 'EQAAAAAAAAAAAAAAAAAAAAAAAACiAAAAEgAAAAAAAAAAAAAAAAAAAAAAAACzAQAAEgAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_14
+MKRD_14
+# echo 'AAAAAAAAAAAAAADDAAAAEgAAAAAAAAAAAAAAAAAAAAAAAAAxAQAAEgAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_15
+MKRD_15
+# echo 'AACTAAAAEgAAAAAAAAAAAAAAAAAAAAAAAAANAQAAEgAAAAAAAAAAAAAAAAAAAAAAAACnAQAAEgAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_16
+MKRD_16
+# echo 'AAAAAAAAAAAAAAAAAAAAAABIAAAAEgAAAAAAAAAAAAAAAAAAAAAAAAABAAAAEgAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_17
+MKRD_17
+# echo 'AAAAAAAAAABAAQAAEgAAAAAAAAAAAAAAAAAAAAAAAADfAAAAEgAAAAAAAAAAAAAAAAAAAAAAAADU' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_18
+MKRD_18
+# echo 'AQAAEQAAAAAAAAAAAAAAAAAAAAAAAAAyAAAAEgAAAAAAAAAAAAAAAAAAAAAAAAAiAQAAEgAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_19
+MKRD_19
+# echo 'AAAAAAAAAAAAAAAAAADbAQAAEgAAAAAAAAAAAAAAAAAAAAAAAADJAQAAEgAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_20
+MKRD_20
+# echo 'AAAAAABtAQAAEgAAAAAAAAAAAAAAAAAAAAAAAACvAAAAEgAAAAAAAAAAAAAAAAAAAAAAAACaAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_21
+MKRD_21
+# echo 'EQAAAAAAAAAAAAAAAAAAAAAAAACOAQAAEgAAAAAAAAAAAAAAAAAAAAAAAACbAQAAEgAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_22
+MKRD_22
+# echo 'AAAAAAAAAAAAAAAYAAAAEQAAAAAAAAAAAAAAAAAAAAAAAADrAQAAEgAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_23
+MKRD_23
+# echo 'AABsAQAAEgAAAAAAAAAAAAAAAAAAAAAAAAB0AQAAEgAAAAAAAAAAAAAAAAAAAAAAAAC8AAAAEgAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_24
+MKRD_24
+# echo 'AAAAAAAAAAAAAAAAAAAAAAB1AAAAEgAAAAAAAAAAAAAAAAAAAAAAAAC2AAAAEgAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_25
+MKRD_25
+# echo 'AAAAAAAAAAD3AAAAEgAAAAAAAAAAAAAAAAAAAAAAAAAbAQAAEQAAAAAAAAAAAAAAAAAAAAAAAABn' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_26
+MKRD_26
+# echo 'AAAAEgAAAAAAAAAAAAAAAAAAAAAAAADPAAAAEgAAAAAAAAAAAAAAAAAAAAAAAACFAAAAEgAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_27
+MKRD_27
+# echo 'AAAAAAAAAAAAAAAAAABgAQAAEgAAAAAAAAAAAAAAAAAAAAAAAABTAQAAEgAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_28
+MKRD_28
+# echo 'AAAAAADpAQAAEgAAAAAAAAAAAAAAAAAAAAAAAABZAQAAEgAAAAAAAAAAAAAAAAAAAAAAAAAqAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_29
+MKRD_29
+# echo 'EQAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAEgAAAAAAAAAAAAAAAAAAAAAAAACEAQAAEgAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_30
+MKRD_30
+# echo 'AAAAAAAAAAAAAADYAAAAEgAAAAAAAAAAAAAAAAAAAAAAAABgAAAAEgAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_31
+MKRD_31
+# echo 'AABPAAAAEgAAAAAAAAAAAAAAAAAAAAAAAAA5AAAAIgAAAAAAAAAAAAAAAAAAAAAAAAAoAgAAEAAX' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_32
+MKRD_32
+# echo 'ABBQAAAAAAAAAAAAAAAAAAAhAgAAEAAOAPAQAAAAAAAAAAAAAAAAAADxAAAAEgALAHgOAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_33
+MKRD_33
+# echo 'AAAAAAAAAADrAAAAEgAPADgoAAAAAAAAAAAAAAAAAAAAY2xvY2tfZ2V0dGltZQBzdHJlcnJvcgBf' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_34
+MKRD_34
+# echo 'X3N0YWNrX2Noa19ndWFyZABfU3Rkb3V0AHBlcnJvcgBfX2N4YV9maW5hbGl6ZQBmZmx1c2gAX19z' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_35
+MKRD_35
+# echo 'dGFja19jaGtfZmFpbABzdHJ0b2wAQ29ubmVjdERldGFjaABfX2dldF9lcnJub19wdHIAQ29ubmVj' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_36
+MKRD_36
+# echo 'dEF0dGFjaABzdHJjbXAAX1N0ZGVycgBwdGhyZWFkX3NlbGYAZndyaXRlAGNsb3NlAHNlbmR0bwBf' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_37
+MKRD_37
+# echo 'X2luZXRfcHRvbgByZWN2ZnJvbQBzb2NrZXQAX19pc2Zpbml0ZWYAX2ZpbmkAX2luaXQAcHRocmVh' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_38
+MKRD_38
+# echo 'ZF9nZXRzY2hlZHBhcmFtAHRpbWVyX3NldHRpbWUAb3B0aW5kAF9wcmVpbml0X2FycmF5AENoYW5u' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_39
+MKRD_39
+# echo 'ZWxEZXN0cm95AHRpbWVyX2RlbGV0ZQBlcnJubwBmY250bABnZXRvcHQAX2ZpbmlfYXJyYXkAZnBy' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_40
+MKRD_40
+# echo 'aW50ZgBNc2dSZWNlaXZlUHVsc2UAc2lnYWN0aW9uAHRpbWVyX2NyZWF0ZQBzaWdlbXB0eXNldABf' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_41
+MKRD_41
+# echo 'aW5pdF9hcnJheQBwdGhyZWFkX3NldHNjaGVkcGFyYW0AX2luaXRfbGliYwBvcHRhcmcAQ2hhbm5l' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_42
+MKRD_42
+# echo 'bENyZWF0ZQBhdGV4aXQAbGlic29ja2V0LnNvLjQAbGlibS5zby4zAGxpYmMuc28uNgBsaWJnY2Nf' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_43
+MKRD_43
+# echo 'cy5zby4xAF9idGV4dABfZW5kAAAAAAEAAQABAAIAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQAB' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_44
+MKRD_44
+# echo 'AAEAAQABAAEAAQABAAEAAQACAAEAAQABAAEAAQACAAEAAQABAAEAAQABAAEAAQACAAEAAQABAAEA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_45
+MKRD_45
+# echo 'AQABAAEAAAAAAAAAAQABAPABAAAQAAAAAAAAACTfDwQAAAIA8AEAAAAAAABwTAAAAAAAAAgAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_46
+MKRD_46
+# echo 'AAAAICEAAAAAAACwTwAAAAAAAAgAAAAAAAAA8BAAAAAAAAAAUAAAAAAAAAgAAAAAAAAAAFAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_47
+MKRD_47
+# echo 'AAC4TwAAAAAAAAYAAAABAAAAAAAAAAAAAADATwAAAAAAAAYAAAANAAAAAAAAAAAAAADITwAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_48
+MKRD_48
+# echo 'AAYAAAARAAAAAAAAAAAAAADQTwAAAAAAAAYAAAAUAAAAAAAAAAAAAADYTwAAAAAAAAYAAAAXAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_49
+MKRD_49
+# echo 'AAAAAAAAAADgTwAAAAAAAAYAAAAtAAAAAAAAAAAAAADoTwAAAAAAAAYAAAAYAAAAAAAAAAAAAADw' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_50
+MKRD_50
+# echo 'TwAAAAAAAAYAAAAfAAAAAAAAAAAAAAD4TwAAAAAAAAYAAAAnAAAAAAAAAAAAAACQTgAAAAAAAAcA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_51
+MKRD_51
+# echo 'AAACAAAAAAAAAAAAAACYTgAAAAAAAAcAAAADAAAAAAAAAAAAAACgTgAAAAAAAAcAAAAEAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_52
+MKRD_52
+# echo 'AAAAAACoTgAAAAAAAAcAAAAFAAAAAAAAAAAAAACwTgAAAAAAAAcAAAAGAAAAAAAAAAAAAAC4TgAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_53
+MKRD_53
+# echo 'AAAAAAcAAAAHAAAAAAAAAAAAAADATgAAAAAAAAcAAAAIAAAAAAAAAAAAAADITgAAAAAAAAcAAAAJ' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_54
+MKRD_54
+# echo 'AAAAAAAAAAAAAADQTgAAAAAAAAcAAAAKAAAAAAAAAAAAAADYTgAAAAAAAAcAAAALAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_55
+MKRD_55
+# echo 'AADgTgAAAAAAAAcAAAAMAAAAAAAAAAAAAADoTgAAAAAAAAcAAAAOAAAAAAAAAAAAAADwTgAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_56
+MKRD_56
+# echo 'AAcAAAAPAAAAAAAAAAAAAAD4TgAAAAAAAAcAAAAQAAAAAAAAAAAAAAAATwAAAAAAAAcAAAASAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_57
+MKRD_57
+# echo 'AAAAAAAAAAAITwAAAAAAAAcAAAATAAAAAAAAAAAAAAAQTwAAAAAAAAcAAAAVAAAAAAAAAAAAAAAY' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_58
+MKRD_58
+# echo 'TwAAAAAAAAcAAAAWAAAAAAAAAAAAAAAgTwAAAAAAAAcAAAAZAAAAAAAAAAAAAAAoTwAAAAAAAAcA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_59
+MKRD_59
+# echo 'AAAaAAAAAAAAAAAAAAAwTwAAAAAAAAcAAAAbAAAAAAAAAAAAAAA4TwAAAAAAAAcAAAAcAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_60
+MKRD_60
+# echo 'AAAAAABATwAAAAAAAAcAAAAdAAAAAAAAAAAAAABITwAAAAAAAAcAAAAeAAAAAAAAAAAAAABQTwAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_61
+MKRD_61
+# echo 'AAAAAAcAAAAgAAAAAAAAAAAAAABYTwAAAAAAAAcAAAAhAAAAAAAAAAAAAABgTwAAAAAAAAcAAAAi' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_62
+MKRD_62
+# echo 'AAAAAAAAAAAAAABoTwAAAAAAAAcAAAAjAAAAAAAAAAAAAABwTwAAAAAAAAcAAAAkAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_63
+MKRD_63
+# echo 'AAB4TwAAAAAAAAcAAAAlAAAAAAAAAAAAAACATwAAAAAAAAcAAAAmAAAAAAAAAAAAAACITwAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_64
+MKRD_64
+# echo 'AAcAAAAoAAAAAAAAAAAAAACQTwAAAAAAAAcAAAApAAAAAAAAAAAAAACYTwAAAAAAAAcAAAAqAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_65
+MKRD_65
+# echo 'AAAAAAAAAACgTwAAAAAAAAcAAAArAAAAAAAAAAAAAACoTwAAAAAAAAcAAAAsAAAAAAAAAAAAAABI' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_66
+MKRD_66
+# echo 'g+wISIPECMMAAAAAAAAAAAAAAAAAAAD/Neo/AAD/Jew/AAAPH0AA/yXqPwAAaAAAAADp4P////8l' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_67
+MKRD_67
+# echo '4j8AAGgBAAAA6dD/////Jdo/AABoAgAAAOnA/////yXSPwAAaAMAAADpsP////8lyj8AAGgEAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_68
+MKRD_68
+# echo '6aD/////JcI/AABoBQAAAOmQ/////yW6PwAAaAYAAADpgP////8lsj8AAGgHAAAA6XD/////Jao/' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_69
+MKRD_69
+# echo 'AABoCAAAAOlg/////yWiPwAAaAkAAADpUP////8lmj8AAGgKAAAA6UD/////JZI/AABoCwAAAOkw' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_70
+MKRD_70
+# echo '/////yWKPwAAaAwAAADpIP////8lgj8AAGgNAAAA6RD/////JXo/AABoDgAAAOkA/////yVyPwAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_71
+MKRD_71
+# echo 'aA8AAADp8P7///8laj8AAGgQAAAA6eD+////JWI/AABoEQAAAOnQ/v///yVaPwAAaBIAAADpwP7/' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_72
+MKRD_72
+# echo '//8lUj8AAGgTAAAA6bD+////JUo/AABoFAAAAOmg/v///yVCPwAAaBUAAADpkP7///8lOj8AAGgW' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_73
+MKRD_73
+# echo 'AAAA6YD+////JTI/AABoFwAAAOlw/v///yUqPwAAaBgAAADpYP7///8lIj8AAGgZAAAA6VD+////' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_74
+MKRD_74
+# echo 'JRo/AABoGgAAAOlA/v///yUSPwAAaBsAAADpMP7///8lCj8AAGgcAAAA6SD+////JQI/AABoHQAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_75
+MKRD_75
+# echo 'AOkQ/v///yX6PgAAaB4AAADpAP7///8l8j4AAGgfAAAA6fD9////Jeo+AABoIAAAAOng/f///yXi' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_76
+MKRD_76
+# echo 'PgAAaCEAAADp0P3///8l2j4AAGgiAAAA6cD9////JdI+AABoIwAAAOmw/f///yX6PgAAZpAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_77
+MKRD_77
+# echo 'AAAAAFVIieVBV0yNPYkXAABBVkmJ9kFVQb1QwwAAQVRBifxTSI0dSRcAAEiB7IgLAABIiw2zPgAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_78
+MKRD_78
+# echo 'x4X49P//MgAAAEjHhej0//88AAAASIsBSIlFyDHASMeF8PT//2QAAABmkEyJ+kyJ9kSJ5+gi////' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_79
+MKRD_79
+# echo 'g/j/D4RdAQAAg/hkD4SQAAAAf0aD+EgPhL0AAACD+FAPhfcAAABIiwU1PgAASI2VgPX//779AAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_80
+MKRD_80
+# echo 'SIs46JEQAACFwA+F1AAAAIuFgPX//4mF+PT//+ubDx8Ag/hwD4SPAAAAg/hyD4WxAAAASIsF7z0A' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_81
+MKRD_81
+# echo 'AEiNlYD1//++6AMAAEiLOOhLEAAAhcAPhY4AAABIi4WA9f//SImF8PT//+lQ////SIsFuT0AAEiN' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_82
+MKRD_82
+# echo 'lYD1//++gFEBAEiLOOgVEAAAhcB1XEiLhYD1//9IiYXo9P//6R7///9mDx9EAABIiwWBPQAASIsY' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_83
+MKRD_83
+# echo '6Qn///9mDx+EAAAAAABIiwVpPQAASI2VgPX//77//wAASIs46MUPAACFwHUMRIutgPX//+nV/v//' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_84
+MKRD_84
+# echo 'SIsNTj0AALpcAAAAvgEAAABIjT3NFgAA6Pj8//9BvgIAAABIiw0zPQAASItFyEgrAQ+FqAcAAEiN' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_85
+MKRD_85
+# echo 'ZdhEifBbQVxBXUFeQV9dw0iLBSU9AABEOyB1q0SJ6GYP7+RIid6/AgAAAGbBwAhIjZVE9v//Dyml' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_86
+MKRD_86
+# echo 'QPb//8aFQfb//wJmiYVC9v//6Lz7//9BicaD+AEPhd0DAABIjT1pGgAA6BQSAACFwA+E9wMAAGYP' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_87
+MKRD_87
+# echo '7+1IjQVBDgAASI29MPX//0yNpSD1//9IiYUg9f//DxGtKPX//+hg/P//MdJMiea/AgAAAOhB/f//' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_88
+MKRD_88
+# echo 'hcAPhaMDAAAx0kyJ5r8PAAAA6Cr9//+FwA+FjAMAAEiNlaT2//+5CwAAAEyNpaD2//9Iidfzq4uF' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_89
+MKRD_89
+# echo '+PT//4mFoPb//+j5+v//TInivgEAAACJx+j6+v//hcAPhX8DAABMjaXQ9v//uQwAAADHhQj1////' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_90
+MKRD_90
+# echo '////TInn86vowvr//0yJ4kiNtQj1//+Jx+gh/P//i40I9f//icKFwA+FzQIAAIP5AQ+FxAIAAIuF' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_91
+MKRD_91
+# echo '+PT//zuF0Pb//w+FsgIAADHSvgIAAAC/AgAAAOiF/P//QYnHhcAPiEoDAAAx0onHvgMAAAAxwOga' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_92
+MKRD_92
+# echo '/P//hcAPiBkDAAAMgL4EAAAARIn/icIxwOj/+///hcAPiP4CAAC/ABAAAOj9+v//iYXk9P//hcAP' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_93
+MKRD_93
+# echo 'iBADAACLleT0//9FMcC5AAAAQDH2Mf/oqPv//4mFxPT//4XAD4jWBgAASI2VRPX//zHAuQcAAADH' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_94
+MKRD_94
+# echo 'hUD1//8EAAAASInXSI21QPX//0iNlQz1///zq4uFxPT//78CAAAAiYVI9f//iwVkGAAAiYVY9f//' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_95
+MKRD_95
+# echo '6K36//+FwA+FFAUAALkAypo7MdKLvQz1//8x9kiJyEj3tfD0//8x0kiJhZD0//9I9/ExyUiJlWj1' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_96
+MKRD_96
+# echo '//9IjZVg9f//SImFYPX//2YPb7Vg9f//Dym1cPX//+il+f//hcAPhYIEAABMi6Xo9P//SIuN8PT/' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_97
+MKRD_97
+# echo '/0SJ6kiJ3kSLjfj0//+Jhdj0//8xwEiNPSMVAABNieDo+/n//0iLPWw6AADof/n//0SLldj0//9I' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_98
+MKRD_98
+# echo 'jb2A9f//Mfa5LgAAAEiJvaj0//9EidBIibWg9P//86tIjb2A9v//uQgAAABIx4X49f///////0iJ' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_99
+MKRD_99
+# echo 'vYD0///zq0iNvQD3//+5GAAAAEjHhQD2////////SIm9YPT///OrSIuF8PT//0iJtZj0//9IiZ3Y' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_100
+MKRD_100
+# echo '9P//TA+v4EiNhRD1//9Eia3I9P//RYnVSImFuPT//0iNhWD3//9IiYXQ9P//SI2FaPf//0iJhYj0' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_101
+MKRD_101
+# echo '//9IjYVA9v//SImFsPT//0iNhWD2//9MiaVo9P//SImFUPT//0SJteD0//9Jic5Ii4Vo9P//STnG' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_102
+MKRD_102
+# echo 'D4ONBwAASIu1UPT//4u95PT//zHJuhgAAADoNPn//4PAAQ+EBQEAAESLJWA5AABFheQPhXYDAACA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_103
+MKRD_103
+# echo 'vWT2//8BD4SdAwAASIOF6PX//wHrp0SLhdD2//9Iiz32OAAASI01fxMAADHA6Nj4///psfv//0iL' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_104
+MKRD_104
+# echo 'Pdw4AABIidpIjTXKEgAAMcDou/j//+mO+///SI09gREAAOg6+P//6YP7//9Iiw2uOAAAuioAAAC+' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_105
+MKRD_105
+# echo 'AQAAAEiNPcUSAADoWPj//+lh+///icfoTPn//4uV+PT//0iLPX84AABIjTXQEgAASInBMcDoXvj/' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_106
+MKRD_106
+# echo '/+k3+///SI09TREAAOjd9///RIn/6IX4///pHvv//0iNPSERAADoxPf//+kN+///SI09QREAAOiz' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_107
+MKRD_107
+# echo '9///RIn/6Fv4///p9Pr//+hB+P//gzgED4RlAgAASI09gREAAEiLndj0//9Ei63I9P//TIm12PT/' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_108
+MKRD_108
+# echo '/0SLteD0///ocPf//0yNFZAQAABNidRIi72I9P//McC5DgAAAEiLtbj0//9MiZXI9P//86tIi4XY' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_109
+MKRD_109
+# echo '9P//vwIAAABIiYVg9///6AD3//9Ii42o9P//SIuV0PT//0SJ/0hphRD1//8Aypo7SAOFGPX//8eF' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_110
+MKRD_110
+# echo 'gPf//wIAAABIiYVw9///i4Xw9f//SIu1sPT//4mFfPf//+gUCQAASIuFmPX//4u9DPX//0iDwAFI' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_111
+MKRD_111
+# echo 'iYXY9P//6Kf2//+LvcT0///ojPf//4u95PT//+gx9v//RIn/6Fn3//9IidpMieZIjT10EgAAUIuN' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_112
+MKRD_112
+# echo '+PT//zHATIuN6PT//0yLhfD0//9RRInp6Kz2//9a/7Xg9f//McBMi4349f//SI09jRIAAEyLhdj0' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_113
+MKRD_113
+# echo '//9Ii42I9f//SIuVkPX//0iLtYD1///odPb//4uF8PX//0iNPccSAABQMcD/tcj1//9Mi43A9f//' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_114
+MKRD_114
+# echo 'TIuFuPX//0iLjbD1//9Ii5Wo9f//SIu1oPX//+g29v//TIuF6PX//0iDxCAxwEiLjdD1//9Ii5XY' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_115
+MKRD_115
+# echo '9f//SI099BIAAIu1mPb//+gJ9v//SIuFGPb//0yLlcj0//9IhcAPhbEEAABIiz1jNgAATImV+PT/' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_116
+MKRD_116
+# echo '/+hv9f//SIu1+PT//0yJ5+gw9f//hcAPhOb4//9IjTWxDgAATInnRTH26Bb1//+FwEEPlMbpyfj/' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_117
+MKRD_117
+# echo '/0iNPUoPAADob/X//4u9DPX//+hE9f//i73E9P//6Cn2//+LveT0///ozvT//0SJ/+j29f//6Y/4' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_118
+MKRD_118
+# echo '//9IjT33DgAA6DX1///rz4sF6TUAAIXAD4RI/P//SIud2PT//0SLrcj0//9MibXY9P//TI0lIg4A' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_119
+MKRD_119
+# echo 'AESLteD0//9MjRUiDgAA6ZD9///ocfb//0iLtbj0//+/AgAAAOiw9P//SGmdEPX//wDKmjtIA50Y' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_120
+MKRD_120
+# echo '9f//TYX2D4XDAgAASIG98PT//wDKmjt2CEiDhTD2//8BSImdmPT//0UxwEiNhVD2//9FMdJIiZ1w' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_121
+MKRD_121
+# echo '9P//RInrSImFWPT//0iNhcD3//9FieVFidRIiYWg9P//TImFePT//+tKg70Q9f//D3YrgL1R9v//' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_122
+MKRD_122
+# echo 'AnUii4VE9v//OYVU9v//dRQPt4VC9v//ZjmFUvb//w+EqAEAAEiDhbj1//8BQYPEAUGD/EAPhAkC' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_123
+MKRD_123
+# echo 'AABIi7Wg9P//uYAAAABEif/HhRD1//8QAAAATIuNuPT//0yLhVj0//+6AAgAAOjT9P//SInGSIXA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_124
+MKRD_124
+# echo 'eDtBg/w/D4Vz////SIOFyPX//wHpZv///0iNPXANAADoyPP//4u95PT//+g98///RIn/6GX0///p' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_125
+MKRD_125
+# echo '/vb//0yLhXj0//9FiexBid1Ii51w9P//TImFoPT//+gw9P//TIuFoPT//4sAg/gLdA2D+AR0CEiD' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_126
+MKRD_126
+# echo 'hcD1//8BQfbEAXUMRYXtdAeDhfD1//8BSIu9iPT//zHAuQ4AAABmD2698PX///OruP////9MibVg' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_127
+MKRD_127
+# echo '9///STnASImdcPf//0wPR8CLhZz2//9mQQ9uwGYPYsdmD9aFePf//0WF5A+E2wIAAIXAD4SuAgAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_128
+MKRD_128
+# echo 'SI0VMhEAAEiLvYD0//9IjY2E9///SI21QPf//+hoCgAAicKD+AEPh/ICAABIi4UA9///SIuNqPT/' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_129
+MKRD_129
+# echo '/0SJ/0iLldD0//9Ii7Ww9P//SImFaPf//+jiBAAASIOFkPX//wFIg4WA9f//AUmDxgFIiZ2g9P//' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_130
+MKRD_130
+# echo '6bX5//9Ii5XQ9P//SIu9oPT//+h/BgAAg/j/dFKFwHVBSIOFoPX//wGF23QQSIuFAPf//0g5hWD3' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_131
+MKRD_131
+# echo '//9yG0iLvWD0//9Ii7XQ9P//uRgAAABBvQEAAADzpbsBAAAA6QP+//9Ig4Ww9f//Aen2/f//SIOF' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_132
+MKRD_132
+# echo 'qPX//wHp6f3//0WJ7EyLhXj0//9Bid1Ii51w9P//6Y3+//9Ii4WQ9P//SIuNmPT//0kPr8ZIAchI' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_133
+MKRD_133
+# echo 'OdgPg58AAABIidm+6AMAADHSSCnBSInISPf2SYnASDmFIPb//3MHSImFIPb//0iB+T9CDwB2CEiD' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_134
+MKRD_134
+# echo 'hSj2//8BSWnA6AMAAEiLjZD0//9IOchyCEiDhTD2//8BSIuNoPT//0iJ2EgpyGZID27ADxYFgQ8A' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_135
+MKRD_135
+# echo 'AEg7hQD2//9zB0iJhQD2//9IOYUI9v//cwdIiYUI9v//Zg/UhRD2//8PKYUQ9v//6Z/8//9FMcDr' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_136
+MKRD_136
+# echo 'k0iLndj0//9Ei63I9P//TIm12PT//0yNJVEKAABEi7Xg9P//TI0VPQoAAOmr+f//SIu9CPb//0iL' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_137
+MKRD_137
+# echo 'jTD2//9Ii5Uo9v//SIu1IPb//0iF/w+IogEAAGYP78DySA8qx/IPEB3bDgAASIu9EPb//2YPKNDy' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_138
+MKRD_138
+# echo 'D17TSIX/D4hbAQAAZg/vwPJIDyrHSIXAD4grAQAAZg/vyfJIDyrISIuFAPb///IPXsFmDyjI8g9e' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_139
+MKRD_139
+# echo 'y0iFwA+I6AAAAGYP78DySA8qwEiNPdwNAAC4AwAAAEyJlfj0///yD17D6Jfw//9Mi5X49P//6Zn6' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_140
+MKRD_140
+# echo '//9IjRWEDgAASIu9gPT//0iNtRD3///o0QYAAIXAdUhMibX49f//g72c9v//AA+FIP3//8eFgPf/' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_141
+MKRD_141
+# echo '/wEAAABIi42o9P//RIn/SIuV0PT//0iLtbD0///oMgIAAEiDhYj1//8B6Uv9//9Ig4Xg9f//Aeu1' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_142
+MKRD_142
+# echo 'SIs9ZDAAAEyJ8UiNNYILAAAxwEiLndj0//9Ei63I9P//TIm12PT//0yNJdwIAABEi7Xg9P//6CDw' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_143
+MKRD_143
+# echo '//9MjRXQCAAA6T74//9IiceD4AFmD+/ASNHvSAnH8kgPKsfyD1jA6QP///9IiceD4AFmD+/JSNHv' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_144
+MKRD_144
+# echo 'SAnH8kgPKs/yD1jJ6cD+//9JifiD5wFmD+/ASdHoSQn48kkPKsDyD1jA6ZD+//9JifiD5wFmD+/A' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_145
+MKRD_145
+# echo 'SdHoSQn48kkPKsDyD1jA6Un+//9mLg8fhAAAAAAAZpBJidCLLCRMjWQkCEhjxU2NbMQITInpZi4P' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_146
+MKRD_146
+# echo 'H4QAAAAAAEiDwQhIgzkAdfZIg8EISIPk8EyJ6kyJ5onvSI0dAAAAAEm7By4AAAAAAABMAdtIuFAB' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_147
+MKRD_147
+# echo 'AAAAAAAASIsEA//Q6OXt//9IjTXWKwAASI09zysAAOi67v//SI09iwcAAOi+7///SI01vysAAEiN' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_148
+MKRD_148
+# echo 'PbArAADoi+///0iNNaQrAABIjT2dKwAA6Cju//9IiwXZLgAAxwAAAAAAie9MiepMieYxwEjHxQAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_149
+MKRD_149
+# echo 'AABIuTgBAAAAAAAASIsMC//RicdIuHABAAAAAAAASIsEA//QzA8fgAAAAACAPeEuAAAAdTdIgz2v' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_150
+MKRD_150
+# echo 'LgAAAHQdVUiLPcUuAABIieXone///8YFvi4AAAFdww8fQADGBbEuAAABww8fhAAAAAAAw2YuDx+E' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_151
+MKRD_151
+# echo 'AAAAAAAPH0QAAMcFki4AAAEAAADDDx9EAABVSInlQVdBVkmJ9kFVQYn9QVRJicxTSInTSIPsWEiL' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_152
+MKRD_152
+# echo 'FTQuAABIiwJIiUXIMcD2QyADdQ1IjXsk6CQDAACFwHRYTI19gEiJ30yJ/ughAgAAMclBuRAAAABN' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_153
+MKRD_153
+# echo 'ifC6QAAAAEyJ/kSJ7+j27f//SIP4QHQGSYNEJFABSIsd2y0AAEiLRchIKwN1GkiDxFhbQVxBXUFe' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_154
+MKRD_154
+# echo 'QV9dww8fAEmDRCRYAevW6Kvu//9mZi4PH4QAAAAAAFVIieVBV0mJ/0FWQVVBVEmJ1FNIifNIg+wY' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_155
+MKRD_155
+# echo 'TIsthy0AAEjHRcAAAAAASYtFAEiJRcgxwOiI7f//ugoAAABIjXXATIn/xwAAAAAASYnG6D7u//9B' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_156
+MKRD_156
+# echo 'ixaF0nU3SItNwEiFyXQugDkAdSlIhcB+JEg52H8fSYkEJEiLRchJK0UAdRhIg8QYidBbQVxBXUFe' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_157
+MKRD_157
+# echo 'QV9dw7r/////697oBO7//w8fQABIiwfDZmYuDx+EAAAAAACQSIX/dFtIhfZ0VscGU1JTVEiLB0iN' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_158
+MKRD_158
+# echo 'VhRMjUcoSIlGBEiLRwhIiUYMSI1HEA8fRAAAiwhIg8AESIPCBIlK/ItIFIlKFItILIlKLEk5wHXi' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_159
+MKRD_159
+# echo 'i0dYiUZci0dciUZguGQAAADDuP3////DZi4PH4QAAAAAAEiF/w+EfwAAAEmJ0UiF0nR3SIP+ZHVr' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_160
+MKRD_160
+# echo 'gT9TUlNUSYn4dWxVSI1/BEiNUhBJjXAsSInl6En///9JjXgMSIlC8Og8////SIlC+EmNQBQPH0AA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_161
+MKRD_161
+# echo 'iwhIg8AESIPCBIlK/ItIFIlKFItILIlKLEg5xnXiQYtAXEGJQVhBi0BgQYlBXDHAXcO4/////8O4' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_162
+MKRD_162
+# echo '/f///8O4/v///8NmZi4PH4QAAAAAAJBIhf90U0iF9nROxwZTUkNNSIsHSIlGBEiLRwhIiUYMSItH' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_163
+MKRD_163
+# echo 'EEiJRhSLRxiJRhyLRxyJRiCLRyCJRiQxwA8fRAAAi1QHJIlUBihIg8AESIP4GHXuuEAAAADDuP3/' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_164
+MKRD_164
+# echo '///DZpBIhf90d0iF0nRySIP+QHVmgT9TUkNNSIn5dWdVSI1/BEiJ5ehY/v//SI15DEiJAuhM/v//' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_165
+MKRD_165
+# echo 'SI15FEiJQgjoP/7//0iJQhCLQRyJQhiLQSCJQhyLQSSJQiAxwA8fgAAAAACLdAEoiXQCJEiDwARI' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_166
+MKRD_166
+# echo 'g/gYde4xwF3DuP/////DuP3////DuP7////DDx+EAAAAAABIhf90O1VIieVBVEyNZxhTSIn78w8Q' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_167
+MKRD_167
+# echo 'A+hE6v//hcB0GEiDwwRMOeN16lu4AQAAAEFcXcMPH0QAAFsxwEFcXcOQMcDDZmYuDx+EAAAAAABm' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_168
+MKRD_168
+# echo 'kEiF/3RbVUiJ5UFUTI1nGFNIifvzDxAD6PTp//+FwHQw8w8QQxjo5un//4XAdCLzDxADDy9DGHcY' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_169
+MKRD_169
+# echo 'SIPDBEw543XSW7gBAAAAQVxdww8fRAAAWzHAQVxdw2YPH4QAAAAAADHAw2ZmLg8fhAAAAAAAZpAx' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_170
+MKRD_170
+# echo 'wGYPH0QAAPMPEAwH8w8QBAIPL8F3CvMPEEQCGPMPXcHzDxEEBkiDwARIg/gYddjDZmYuDx+EAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_171
+MKRD_171
+# echo 'AAAPH0AAVUiJ5UFXQVZBVUFUSYnUU0iD7AhIhfYPlMBIhdIPlMII0A+FswAAAEmJ/UiF/w+EpwAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_172
+MKRD_172
+# echo 'AEyJ50mJ9ugR////hcAPhI0AAABMifNNjX4Y8w8QA+gJ6f//hcB0ZUiDwwRJOd916jHAZi4PH4QA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_173
+MKRD_173
+# echo 'AAAAAPNBDxAMBvNBDxAEBA8vwXcL80EPEEQEGPMPXcHzQQ8RRAUASIPABEiD+Bh100iLBdwGAABJ' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_174
+MKRD_174
+# echo 'iUUYMcBIg8QIW0FcQV1BXkFfXcMPH4AAAAAASIPECLj2////W0FcQV1BXkFfXcO48////+vPuPT/' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_175
+MKRD_175
+# echo '///ryGZmLg8fhAAAAAAADx8ASIX/D4QiAQAAVUiJ5UFXQVZBVUFUSYn0U0iD7BhIhfYPhPAAAABI' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_176
+MKRD_176
+# echo 'idNIhdIPhOQAAABJic1IhckPhNgAAACLRxxJif6FwA+E0QAAAEiJ1+gM/v//hcAPhMgAAABJjUQk' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_177
+MKRD_177
+# echo 'GE2J50iJRcjzQQ8QB+j+5///hcB0akmDxwRMOX3IdegxwGYPH0QAAPNBDxAMBPMPEAQDDy/Bdwrz' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_178
+MKRD_178
+# echo 'DxBEAxjzD13B80EPEUQFAEiDwARIg/gYddXzQQ9vVQBBDxEWSYtFEEmJRhAxwEiDxBhbQVxBXUFe' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_179
+MKRD_179
+# echo 'QV9dw2YuDx+EAAAAAADzQQ9vHkEPEV0ASYtGEEmJRRBBi0YYg/j/dAeDwAFBiUYYSIPEGLgBAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_180
+MKRD_180
+# echo 'W0FcQV1BXkFfXcO49P///+uquPX////ro7jz////65y49P///8NmZi4PH4QAAAAAAA8fQAC4IAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_181
+MKRD_181
+# echo 'AMNmLg8fhAAAAAAAuDAAAADDZi4PH4QAAAAAAEiNBUkFAADDSIPsCEiDxAjDAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_182
+MKRD_182
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAADEwLjAuMi4yAHNpZ25hbABmaWx0ZXJfZXJyb3IAZHVyYXRpb24A' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_183
+MKRD_183
+# echo 'SDpwOnI6ZDpQOmgAc2Fyb3MtY3RybDogc2lnYWN0aW9uAHNhcm9zLWN0cmw6IHNvY2tldABzYXJv' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_184
+MKRD_184
+# echo 'cy1jdHJsOiBmY250bChPX05PTkJMT0NLKQBzYXJvcy1jdHJsOiBDaGFubmVsQ3JlYXRlAHNhcm9z' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_185
+MKRD_185
+# echo 'LWN0cmw6IENvbm5lY3RBdHRhY2gAc2Fyb3MtY3RybDogdGltZXJfY3JlYXRlAHNhcm9zLWN0cmw6' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_186
+MKRD_186
+# echo 'IHRpbWVyX3NldHRpbWUAc2Fyb3MtY3RybDogTXNnUmVjZWl2ZVB1bHNlAAAAAAB1c2FnZTogc2Fy' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_187
+MKRD_187
+# echo 'b3MtY3RybCBbLUggaG9zdF0gWy1wIHBvcnRdIFstciByYXRlX2h6IDEuLjEwMDBdIFstZCBkdXJh' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_188
+MKRD_188
+# echo 'dGlvbl9zXSBbLVAgcHJpbyAxLi4yNTNdCgAAAAAAAAAAAAAAAHNhcm9zLWN0cmw6IGludmFsaWQg' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_189
+MKRD_189
+# echo 'SVB2NCBob3N0IGFkZHJlc3MgJyVzJwoAAAAAAHNhcm9zLWN0cmw6IGJ1aWx0LWluIGpvaW50IGxp' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_190
+MKRD_190
+# echo 'bWl0cyBpbnZhbGlkCgAAAAAAAHNhcm9zLWN0cmw6IHB0aHJlYWRfc2V0c2NoZWRwYXJhbShTQ0hF' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_191
+MKRD_191
+# echo 'RF9GSUZPLCAlZCk6ICVzCgAAc2Fyb3MtY3RybDogc2NoZWR1bGluZyBjaGVjayBmYWlsZWQgKHJj' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_192
+MKRD_192
+# echo 'PSVkIHBvbGljeT0lZCBwcmlvPSVkKQoAAHNhcm9zLWN0cmw6IHJ1bm5pbmcgaG9zdD0lcyBwb3J0' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_193
+MKRD_193
+# echo 'PSVkIHJhdGVfaHo9JWxkIGR1cmF0aW9uX3M9JWxkIFNDSEVEX0ZJRk8gcHJpbz0lZAoAAAAAAABz' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_194
+MKRD_194
+# echo 'YXJvcy1jdHJsOiBmaWx0ZXIgZXJyb3IgJWQgYXQgY3ljbGUgJWxsdQoAAAAAAABzYXJvcy1jdHJs' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_195
+MKRD_195
+# echo 'IHN1bW1hcnk6IHN0b3A9JXMgaG9zdD0lcyBwb3J0PSVkIHJhdGVfaHo9JWxkIGR1cmF0aW9uX3M9' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_196
+MKRD_196
+# echo 'JWxkIHByaW89JWQKACAgY3ljbGVzPSVsbHUgYWN0aW9uc19zZW50PSVsbHUgaGVsbG9fc2VudD0l' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_197
+MKRD_197
+# echo 'bGx1IHNodXRkb3duX3NlbnQ9JWxsdSBpbml0X2N5Y2xlPSVsbGQgaW5pdF9yZWplY3RlZD0lbGx1' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_198
+MKRD_198
+# echo 'CgAAICBzdGF0ZXNfcng9JWxsdSBiYWRfc2l6ZT0lbGx1IGJhZF9tYWdpYz0lbGx1IGZvcmVpZ25f' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_199
+MKRD_199
+# echo 'cng9JWxsdSByZWN2X2Vycm9ycz0lbGx1IGRyYWluX2xpbWl0ZWQ9JWxsdSBtaXNzZWRfc3RhdGVf' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_200
+MKRD_200
+# echo 'dG90YWw9JXUKAAAAAAAAAAAgIGZpbHRlcl9yZWplY3RlZD0ldSBub25maW5pdGVfYmxvY2tlZD0l' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_201
+MKRD_201
+# echo 'bGx1IHNlbmRfZXJyb3JzPSVsbHUgd3JvbmdfcHVsc2U9JWxsdQoAACAgdGltaW5nIFtRRU1VIFRD' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_202
+MKRD_202
+# echo 'RyBlbXVsYXRpb24sIGd1ZXN0IENMT0NLX01PTk9UT05JQ106IHBlcmlvZF9tcyBtaW49JS4zZiBt' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_203
+MKRD_203
+# echo 'ZWFuPSUuNGYgbWF4PSUuM2Y7IG92ZXJydW5fbWF4X3VzPSVsbHUgb3ZlcnJ1bnNfZ2VfMW1zPSVs' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_204
+MKRD_204
+# echo 'bHUgbGF0ZV9nZV9wZXJpb2Q9JWxsdQoAAAEA//8AAAAAgIQuQQEAAAAAAAAAAAAAAAEAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_205
+MKRD_205
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAD5vfW/+Wbfv+xR2L9PO9S/PZsvwP63Mr75vfU/+WbfP+xR2D9P' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_206
+MKRD_206
+# echo 'O9Q/YtY1QPlm3z8BGwM7pAAAABMAAADg4P//wAAAADDj///oAAAAQOP//3QBAADA8///AAEAANDz' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_207
+MKRD_207
+# echo '//8UAQAAgPT//0QBAAAg9f//qAEAADD1//+8AQAAoPX//9ABAABA9v//8AEAAKD2//8EAgAAMPf/' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_208
+MKRD_208
+# echo '/ygCAACA9///WAIAAPD3//+IAgAAMPj//5wCAAAg+f//0AIAAGD6//8QAwAAcPr//yQDAACA+v//' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_209
+MKRD_209
+# echo 'OAMAAAAAAAAUAAAAAAAAAAF6UgABeBABGwwHCJABAAAkAAAAHAAAABjg//9QAgAAAA4QRg4YSg8L' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_210
+MKRD_210
+# echo 'dwiAAD8aOyozJCIAAAAAFAAAAEQAAABA4v//CAAAAAAAAAAAAAAAEAAAAFwAAAC48v//CwAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_211
+MKRD_211
+# echo 'AAAsAAAAcAAAALTy//+lAAAAAEEOEIYCQw0GRI8DjgRFjQVFjAZEgwcCfgoMBwhECwAsAAAAoAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_212
+MKRD_212
+# echo 'ADTz//+cAAAAAEEOEIYCQw0GQo8DSY4EjQWMBkSDBwJ8CgwHCEELAAAwAAAA0AAAAMTh//80DwAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_213
+MKRD_213
+# echo 'AEEOEIYCQw0GQo8DSY4ERY0FSIwGRIMHA7MBCgwHCEELAAAAEAAAAAQBAABw8///BAAAAAAAAAAQ' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_214
+MKRD_214
+# echo 'AAAAGAEAAGzz//9mAAAAAAAAABwAAAAsAQAAyPP//5QAAAAAYw4QhgJPDQYCTwwHCEHGEAAAAEwB' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_215
+MKRD_215
+# echo 'AABI9P//XgAAAAAAAAAgAAAAYAEAAJT0//+IAAAAAFwOEIYCRw0GAlIMBwhBxgAAAAAsAAAAhAEA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_216
+MKRD_216
+# echo 'AAD1//9DAAAAAEYOEIYCQw0GQowDRYMEYgoMBwhGC0YMBwhCw8bMAAAsAAAAtAEAACD1//9jAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_217
+MKRD_217
+# echo 'AEYOEIYCQw0GQowDRYMEegoMBwhGC0YMBwhKw8bMAAAQAAAA5AEAAGD1//8xAAAAAAAAADAAAAD4' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_218
+MKRD_218
+# echo 'AQAAjPX//+IAAAAAQQ4QhgJDDQZIjwOOBI0FjAZIgwcCpAoMBwhIC1MKDAcIQQs8AAAALAIAAEj2' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_219
+MKRD_219
+# echo '//8xAQAAAEoOEIYCQw0GSI8DjgSNBYwGSIMHArgKDAcISwt1CgwHCEELVQwHCMPGzM3OzwAAEAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_220
+MKRD_220
+# echo 'AGwCAABI9///BgAAAAAAAAAQAAAAgAIAAET3//8GAAAAAAAAABAAAACUAgAAQPf//wgAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_221
+MKRD_221
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_222
+MKRD_222
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_223
+MKRD_223
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_224
+MKRD_224
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_225
+MKRD_225
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_226
+MKRD_226
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_227
+MKRD_227
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_228
+MKRD_228
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_229
+MKRD_229
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_230
+MKRD_230
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_231
+MKRD_231
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_232
+MKRD_232
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_233
+MKRD_233
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_234
+MKRD_234
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_235
+MKRD_235
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_236
+MKRD_236
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_237
+MKRD_237
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_238
+MKRD_238
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_239
+MKRD_239
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_240
+MKRD_240
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_241
+MKRD_241
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_242
+MKRD_242
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_243
+MKRD_243
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_244
+MKRD_244
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_245
+MKRD_245
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_246
+MKRD_246
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_247
+MKRD_247
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_248
+MKRD_248
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_249
+MKRD_249
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_250
+MKRD_250
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_251
+MKRD_251
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_252
+MKRD_252
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_253
+MKRD_253
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_254
+MKRD_254
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_255
+MKRD_255
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_256
+MKRD_256
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_257
+MKRD_257
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_258
+MKRD_258
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_259
+MKRD_259
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_260
+MKRD_260
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_261
+MKRD_261
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_262
+MKRD_262
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_263
+MKRD_263
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_264
+MKRD_264
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_265
+MKRD_265
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_266
+MKRD_266
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_267
+MKRD_267
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_268
+MKRD_268
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_269
+MKRD_269
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_270
+MKRD_270
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_271
+MKRD_271
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_272
+MKRD_272
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAhAAAAAAAAAQAAAAAAAADwAQAAAAAAAAEAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_273
+MKRD_273
+# echo '/wEAAAAAAAABAAAAAAAAAAkCAAAAAAAAAQAAAAAAAAATAgAAAAAAAAwAAAAAAAAAeA4AAAAAAAAN' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_274
+MKRD_274
+# echo 'AAAAAAAAADgoAAAAAAAAGgAAAAAAAABwTAAAAAAAABwAAAAAAAAACAAAAAAAAAD1/v9vAAAAAFgC' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_275
+MKRD_275
+# echo 'AAAAAAAABQAAAAAAAABABwAAAAAAAAYAAAAAAAAAkAIAAAAAAAAKAAAAAAAAAC0CAAAAAAAACwAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_276
+MKRD_276
+# echo 'AAAAAAAYAAAAAAAAABUAAAAAAAAAAAAAAAAAAAADAAAAAAAAAHhOAAAAAAAAAgAAAAAAAABgAwAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_277
+MKRD_277
+# echo 'AAAAABQAAAAAAAAABwAAAAAAAAAXAAAAAAAAABgLAAAAAAAABwAAAAAAAAD4CQAAAAAAAAgAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_278
+MKRD_278
+# echo 'AAAAIAEAAAAAAAAJAAAAAAAAABgAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAPv//28AAAAAAQAACAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_279
+MKRD_279
+# echo 'AAD+//9vAAAAANgJAAAAAAAA////bwAAAAABAAAAAAAAAPD//28AAAAAbgkAAAAAAAD5//9vAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_280
+MKRD_280
+# echo 'AAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_281
+MKRD_281
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4TAAAAAAAAAAAAAAAAAAAAAAAAAAAAACm' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_282
+MKRD_282
+# echo 'DgAAAAAAALYOAAAAAAAAxg4AAAAAAADWDgAAAAAAAOYOAAAAAAAA9g4AAAAAAAAGDwAAAAAAABYP' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_283
+MKRD_283
+# echo 'AAAAAAAAJg8AAAAAAAA2DwAAAAAAAEYPAAAAAAAAVg8AAAAAAABmDwAAAAAAAHYPAAAAAAAAhg8A' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_284
+MKRD_284
+# echo 'AAAAAACWDwAAAAAAAKYPAAAAAAAAtg8AAAAAAADGDwAAAAAAANYPAAAAAAAA5g8AAAAAAAD2DwAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_285
+MKRD_285
+# echo 'AAAAAAYQAAAAAAAAFhAAAAAAAAAmEAAAAAAAADYQAAAAAAAARhAAAAAAAABWEAAAAAAAAGYQAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_286
+MKRD_286
+# echo 'AAAAdhAAAAAAAACGEAAAAAAAAJYQAAAAAAAAphAAAAAAAAC2EAAAAAAAAMYQAAAAAAAA1hAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_287
+MKRD_287
+# echo 'AADwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_288
+MKRD_288
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAAAR0NDOiAoUU5YOC4wLjAtcmE3ZThkM2Nk' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_289
+MKRD_289
+# echo 'MjI1NWI3YjBmZDdlZDc1YjVmZDcwODJlZGQ4MTNjOWQtMTAwOCkgMTIuMi4wAAAuc2hzdHJ0YWIA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_290
+MKRD_290
+# echo 'LmludGVycAAubm90ZS5nbnUuYnVpbGQtaWQALm5vdGUALmdudS5oYXNoAC5keW5zeW0ALmR5bnN0' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_291
+MKRD_291
+# echo 'cgAuZ251LnZlcnNpb24ALmdudS52ZXJzaW9uX3IALnJlbGEuZHluAC5yZWxhLnBsdAAuaW5pdAAu' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_292
+MKRD_292
+# echo 'cGx0LmdvdAAudGV4dAAuZmluaQAucm9kYXRhAC5laF9mcmFtZV9oZHIALmVoX2ZyYW1lAC5maW5p' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_293
+MKRD_293
+# echo 'X2FycmF5AC5keW5hbWljAC5kYXRhAC5ic3MALmNvbW1lbnQAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_294
+MKRD_294
+# echo 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsAAAABAAAAAgAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_295
+MKRD_295
+# echo 'AAAAAgAAAAAAAAACAAAAAAAAFwAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAATAAAABwAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_296
+MKRD_296
+# echo 'AAIAAAAAAAAAGAIAAAAAAAAYAgAAAAAAACAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_297
+MKRD_297
+# echo 'JgAAAAcAAAACAAAAAAAAADgCAAAAAAAAOAIAAAAAAAAcAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_298
+MKRD_298
+# echo 'AAAAAAAAACwAAAD2//9vAgAAAAAAAABYAgAAAAAAAFgCAAAAAAAAOAAAAAAAAAAFAAAAAAAAAAgA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_299
+MKRD_299
+# echo 'AAAAAAAAAAAAAAAAAAA2AAAACwAAAAIAAAAAAAAAkAIAAAAAAACQAgAAAAAAALAEAAAAAAAABgAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_300
+MKRD_300
+# echo 'AAEAAAAIAAAAAAAAABgAAAAAAAAAPgAAAAMAAAACAAAAAAAAAEAHAAAAAAAAQAcAAAAAAAAtAgAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_301
+MKRD_301
+# echo 'AAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAEYAAAD///9vAgAAAAAAAABuCQAAAAAAAG4JAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_302
+MKRD_302
+# echo 'AAAAZAAAAAAAAAAFAAAAAAAAAAIAAAAAAAAAAgAAAAAAAABTAAAA/v//bwIAAAAAAAAA2AkAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_303
+MKRD_303
+# echo 'AADYCQAAAAAAACAAAAAAAAAABgAAAAEAAAAIAAAAAAAAAAAAAAAAAAAAYgAAAAQAAAACAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_304
+MKRD_304
+# echo 'APgJAAAAAAAA+AkAAAAAAAAgAQAAAAAAAAUAAAAAAAAACAAAAAAAAAAYAAAAAAAAAGwAAAAEAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_305
+MKRD_305
+# echo 'QgAAAAAAAAAYCwAAAAAAABgLAAAAAAAAYAMAAAAAAAAFAAAAFQAAAAgAAAAAAAAAGAAAAAAAAAB2' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_306
+MKRD_306
+# echo 'AAAAAQAAAAYAAAAAAAAAeA4AAAAAAAB4DgAAAAAAAAkAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_307
+MKRD_307
+# echo 'AAAAAAAAcQAAAAEAAAAGAAAAAAAAAJAOAAAAAAAAkA4AAAAAAABQAgAAAAAAAAAAAAAAAAAAEAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_308
+MKRD_308
+# echo 'AAAAAAAQAAAAAAAAAHwAAAABAAAABgAAAAAAAADgEAAAAAAAAOAQAAAAAAAACAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_309
+MKRD_309
+# echo 'AAAAAAgAAAAAAAAACAAAAAAAAACFAAAAAQAAAAYAAAAAAAAA8BAAAAAAAADwEAAAAAAAAEgXAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_310
+MKRD_310
+# echo 'AAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAiwAAAAEAAAAGAAAAAAAAADgoAAAAAAAAOCgAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_311
+MKRD_311
+# echo 'AAAJAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAJEAAAABAAAAAgAAAAAAAABgKAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_312
+MKRD_312
+# echo 'AGAoAAAAAAAAUAUAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAACZAAAAAQAAAAIAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_313
+MKRD_313
+# echo 'sC0AAAAAAACwLQAAAAAAAKQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAApwAAAAEAAAAC' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_314
+MKRD_314
+# echo 'AAAAAAAAAFguAAAAAAAAWC4AAAAAAACoAgAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAALEA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_315
+MKRD_315
+# echo 'AAAPAAAAAwAAAAAAAABwTAAAAAAAAHA8AAAAAAAACAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAACAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_316
+MKRD_316
+# echo 'AAAAAAC9AAAABgAAAAMAAAAAAAAAeEwAAAAAAAB4PAAAAAAAAAACAAAAAAAABgAAAAAAAAAIAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_317
+MKRD_317
+# echo 'AAAAABAAAAAAAAAAgAAAAAEAAAADAAAAAAAAAHhOAAAAAAAAeD4AAAAAAACIAQAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_318
+MKRD_318
+# echo 'AAAACAAAAAAAAAAIAAAAAAAAAMYAAAABAAAAAwAAAAAAAAAAUAAAAAAAAABAAAAAAAAACAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_319
+MKRD_319
+# echo 'AAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAADMAAAACAAAAAMAAAAAAAAACFAAAAAAAAAIQAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_320
+MKRD_320
+# echo 'AAgAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAA0QAAAAEAAAAwAAAAAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_321
+MKRD_321
+# echo 'CEAAAAAAAABGAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAEAAAADAAAAAAAAAAAAAAAA' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_322
+MKRD_322
+# echo 'AAAAAAAAAE5AAAAAAAAA2gAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAA=' >> '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_323
+MKRD_323
+# base64 -d '/data/home/root/saros/saros-ctrl.b64' > '/data/home/root/saros/saros-ctrl'; echo decode_rc=$?; rm -f '/data/home/root/saros/saros-ctrl.b64'; echo MK""RD_324
+decode_rc=0
+MKRD_324
+# chmod 755 '/data/home/root/saros/saros-ctrl'; ls -l '/data/home/root/saros/saros-ctrl'; echo MK""RD_325
+-rwxr-xr-x  1 root root 18344 2026-12-13 10:11 /data/home/root/saros/saros-ctrl
+MKRD_325
+# openssl dgst -sha256 '/data/home/root/saros/saros-ctrl'; echo MK""RD_326
+SHA2-256(/data/home/root/saros/saros-ctrl)= c374eb584812ef97375c6937b3f060754d5aefd2ecae8e817f70ced410b27722
+MKRD_326
+# 
+# /data/home/root/saros/saros-ctrl -h; echo "usage exit=$?"; echo MK""RD_1
+usage: saros-ctrl [-H host] [-p port] [-r rate_hz 1..1000] [-d duration_s] [-P prio 1..253]
+usage exit=2
+MKRD_1
+# 
+# rm -f /data/home/root/saros/i5_run1.out; ( /data/home/root/saros/saros-ctrl -d 60 > /data/home/root/saros/i5_run1.out 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/i5_run1.out ) &; echo MK""RD_1
+ksh: syntax error: `;' unexpected
+# sleep 5; echo "--- pidin (I6 priority check, saros-ctrl running)"; pidin | grep -E "^ +pid|[s]aros-ctrl"; pidin -p saros-ctrl; echo MK""RD_2
+--- pidin (I6 priority check, saros-ctrl running)
+     pid tid name                         prio STATE          Blocked                     
+     pid tid name                         prio STATE          Blocked                     
+MKRD_2
+# n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "waited $n s"; cat /data/home/root/saros/i5_run1.out; echo MK""RD_3
+waited 0 s
+cat: /data/home/root/saros/i5_run1.out: No such file or directory
+MKRD_3
+# 
+# rm -f /data/home/root/saros/i5_run2.out; ( ( /data/home/root/saros/saros-ctrl -d 60 > /data/home/root/saros/i5_run2.out 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/i5_run2.out ) & ); echo "saros-ctrl started in background"; echo MK""RD_1
+saros-ctrl started in background
+MKRD_1
+# sleep 5; echo "--- pidin (I6 priority check, saros-ctrl running)"; pidin | grep -E "^ +pid|[s]aros-ctrl"; pidin -p saros-ctrl; echo MK""RD_2
+--- pidin (I6 priority check, saros-ctrl running)
+     pid tid name                         prio STATE          Blocked                     
+  733186   1 a/home/root/saros/saros-ctrl  10f RECEIVE        1                           
+     pid tid name                         prio STATE          Blocked                     
+  733186   1 a/home/root/saros/saros-ctrl  10f RECEIVE        1                           
+MKRD_2
+# n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "waited $n s"; cat /data/home/root/saros/i5_run2.out; echo MK""RD_3
+waited 50 s
+saros-ctrl: running host=10.0.2.2 port=50000 rate_hz=100 duration_s=60 SCHED_FIFO prio=50
+saros-ctrl summary: stop=duration host=10.0.2.2 port=50000 rate_hz=100 duration_s=60 prio=50
+  cycles=6000 actions_sent=5999 hello_sent=1 shutdown_sent=1 init_cycle=1 init_rejected=0
+  states_rx=5999 bad_size=0 bad_magic=0 foreign_rx=0 recv_errors=0 drain_limited=0 missed_state_total=0
+  filter_rejected=0 nonfinite_blocked=0 send_errors=0 wrong_pulse=0
+  timing [QEMU TCG emulation, guest CLOCK_MONOTONIC]: period_ms min=6.384 mean=10.0105 max=54.616; overrun_max_us=67666 overruns_ge_1ms=1941 late_ge_period=1933
+saros-ctrl exit=0
+MKRD_3
+# 
+# /data/home/root/saros/saros-ctrl -H 999.1.1.1 -d 5; echo "exit=$?"; echo MK""RD_1
+saros-ctrl: invalid IPv4 host address '999.1.1.1'
+exit=2
+MKRD_1
+# /data/home/root/saros/saros-ctrl -H notanip -d 5; echo "exit=$?"; echo MK""RD_2
+saros-ctrl: invalid IPv4 host address 'notanip'
+exit=2
+MKRD_2
+# /data/home/root/saros/saros-ctrl -p 0; echo "exit=$?"; echo MK""RD_3
+usage: saros-ctrl [-H host] [-p port] [-r rate_hz 1..1000] [-d duration_s] [-P prio 1..253]
+exit=2
+MKRD_3
+# /data/home/root/saros/saros-ctrl -r 0; echo "exit=$?"; echo MK""RD_4
+usage: saros-ctrl [-H host] [-p port] [-r rate_hz 1..1000] [-d duration_s] [-P prio 1..253]
+exit=2
+MKRD_4
+# /data/home/root/saros/saros-ctrl -d 5 extra_arg; echo "exit=$?"; echo MK""RD_5
+usage: saros-ctrl [-H host] [-p port] [-r rate_hz 1..1000] [-d duration_s] [-P prio 1..253]
+exit=2
+MKRD_5
+# 
+# /data/home/root/saros/saros-ctrl -d 5; echo "exit=$?"; echo MK""RD_1
+saros-ctrl: running host=10.0.2.2 port=50000 rate_hz=100 duration_s=5 SCHED_FIFO prio=50
+saros-ctrl summary: stop=duration host=10.0.2.2 port=50000 rate_hz=100 duration_s=5 prio=50
+  cycles=500 actions_sent=0 hello_sent=500 shutdown_sent=1 init_cycle=-1 init_rejected=0
+  states_rx=0 bad_size=0 bad_magic=0 foreign_rx=0 recv_errors=0 drain_limited=0 missed_state_total=0
+  filter_rejected=0 nonfinite_blocked=0 send_errors=0 wrong_pulse=0
+  timing [QEMU TCG emulation, guest CLOCK_MONOTONIC]: period_ms min=3.522 mean=9.9993 max=15.977; overrun_max_us=5976 overruns_ge_1ms=1 late_ge_period=0
+exit=0
+MKRD_1
+# 
+# /data/home/root/saros/saros-ctrl -d 5; echo "exit=$?"; echo MK""RD_1
+saros-ctrl: running host=10.0.2.2 port=50000 rate_hz=100 duration_s=5 SCHED_FIFO prio=50
+saros-ctrl summary: stop=duration host=10.0.2.2 port=50000 rate_hz=100 duration_s=5 prio=50
+  cycles=500 actions_sent=0 hello_sent=500 shutdown_sent=1 init_cycle=-1 init_rejected=0
+  states_rx=0 bad_size=166 bad_magic=333 foreign_rx=0 recv_errors=0 drain_limited=0 missed_state_total=0
+  filter_rejected=0 nonfinite_blocked=0 send_errors=0 wrong_pulse=0
+  timing [QEMU TCG emulation, guest CLOCK_MONOTONIC]: period_ms min=9.180 mean=9.9997 max=10.811; overrun_max_us=676 overruns_ge_1ms=0 late_ge_period=0
+exit=0
+MKRD_1
+# 
+# /data/home/root/saros/saros-ctrl -d 10; echo "exit=$?"; echo MK""RD_1
+saros-ctrl: running host=10.0.2.2 port=50000 rate_hz=100 duration_s=10 SCHED_FIFO prio=50
+saros-ctrl summary: stop=duration host=10.0.2.2 port=50000 rate_hz=100 duration_s=10 prio=50
+  cycles=1000 actions_sent=999 hello_sent=1 shutdown_sent=1 init_cycle=1 init_rejected=0
+  states_rx=999 bad_size=0 bad_magic=0 foreign_rx=0 recv_errors=0 drain_limited=0 missed_state_total=0
+  filter_rejected=99 nonfinite_blocked=0 send_errors=0 wrong_pulse=0
+  timing [QEMU TCG emulation, guest CLOCK_MONOTONIC]: period_ms min=6.056 mean=9.9996 max=13.961; overrun_max_us=3643 overruns_ge_1ms=1 late_ge_period=0
+exit=0
+MKRD_1
+# 
+# sync; sync; sleep 2; echo synced; echo MK""RD_1
+synced
+MKRD_1
+# 

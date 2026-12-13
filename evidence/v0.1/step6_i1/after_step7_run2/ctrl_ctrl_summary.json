@@ -1,0 +1,16 @@
+{
+  "cycles": 6000,
+  "hello_sent": 1,
+  "actions_sent": 5999,
+  "states_rx": 5999,
+  "bad_rx": 0,
+  "missed_state_total": 3,
+  "filter_rejected": 0,
+  "filter_init_cycle": 1,
+  "max_overrun_us": 20198,
+  "overruns_ge_1ms": 5,
+  "rate_hz": 100.0,
+  "duration_s": 60.0,
+  "filter_rejected_c": 0,
+  "timing_note": "host Python on WSL2; not QNX; not real-time"
+}

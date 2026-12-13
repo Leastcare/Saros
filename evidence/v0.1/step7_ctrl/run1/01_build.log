@@ -1,0 +1,17 @@
+== 01 build ==
+2026-12-13T09:56:40+00:00
+	12.2.0,gcc_ntox86_64	(default)
+make: Entering directory '/home/agnib/saros/qnx'
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -Werror -o build/qnx/saros-ctrl ctrl/saros_ctrl.c common/saros_wire.c common/saros_clamp.c -lsocket
+/home/agnib/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: /tmp/fileyUrD0i_qcc_415/saros_clamp.o: in function `saros_vec_finite':
+saros_clamp.c:(.text+0x18): undefined reference to `__isfinitef'
+/home/agnib/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: /tmp/fileyUrD0i_qcc_415/saros_clamp.o: in function `saros_limits_valid':
+saros_clamp.c:(.text+0x68): undefined reference to `__isfinitef'
+/home/agnib/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: saros_clamp.c:(.text+0x76): undefined reference to `__isfinitef'
+/home/agnib/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: /tmp/fileyUrD0i_qcc_415/saros_clamp.o: in function `saros_filter_init':
+saros_clamp.c:(.text+0x153): undefined reference to `__isfinitef'
+/home/agnib/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: /tmp/fileyUrD0i_qcc_415/saros_clamp.o: in function `saros_filter_apply':
+saros_clamp.c:(.text+0x25e): undefined reference to `__isfinitef'
+make: *** [Makefile:31: build/qnx/saros-ctrl] Error 1
+make: Leaving directory '/home/agnib/saros/qnx'
+exit code: 2

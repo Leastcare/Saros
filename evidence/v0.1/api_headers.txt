@@ -1,0 +1,92 @@
+# QNX_TARGET=/home/agnib/qnx800/target/qnx
+# include dir: /home/agnib/qnx800/target/qnx/usr/include
+
+## sys/neutrino.h :: /(^|[^_a-zA-Z])(ChannelCreate|ConnectAttach|MsgReceivePulse|ConnectDetach|ChannelDestroy)[[:space:]]*\(/
+sys/neutrino.h:732:extern int ChannelCreate(unsigned __flags);
+sys/neutrino.h:735:extern int ChannelDestroy(int __chid);
+sys/neutrino.h:739:extern int ConnectAttach(_Uint32t __nd, pid_t __pid, int __chid, unsigned __index, int __flags);
+sys/neutrino.h:742:extern int ConnectDetach(int __coid);
+sys/neutrino.h:779:extern int MsgReceivePulse(int __chid, void *__pulse, _Sizet __bytes, struct _msg_info *__info);
+
+## sys/neutrino.h :: /define[[:space:]]+_NTO_SIDE_CHANNEL|define[[:space:]]+_NTO_CHF_PRIVATE|define[[:space:]]+_NTO_CHF_FIXED_PRIORITY/
+sys/neutrino.h:514:#define _NTO_CHF_FIXED_PRIORITY     0x0001u
+sys/neutrino.h:526:#define _NTO_CHF_PRIVATE            0x1000u
+sys/neutrino.h:565:#define _NTO_SIDE_CHANNEL       0x40000000U
+
+## sys/neutrino.h :: /define[[:space:]]+_PULSE_CODE_MINAVAIL|define[[:space:]]+_PULSE_CODE_MAXAVAIL/
+sys/neutrino.h:369:#define _PULSE_CODE_MINAVAIL    0
+sys/neutrino.h:370:#define _PULSE_CODE_MAXAVAIL    127
+
+## sys/neutrino.h :: /struct[[:space:]]+_pulse[[:space:]]*\{/
+sys/neutrino.h:372:struct _pulse {
+
+## sys/siginfo.h :: /define[[:space:]]+SIGEV_PULSE_INIT|define[[:space:]]+SIGEV_PULSE[[:space:]]|define[[:space:]]+SIGEV_PULSE_PRIO_INHERIT/
+sys/siginfo.h:68:#define SIGEV_PULSE         4   /* notify, coid, priority, code, value */
+sys/siginfo.h:170:# define SIGEV_PULSE_INIT(__e, __f, __p, __c, __v)	\
+sys/siginfo.h:275:# define SIGEV_PULSE_PRIO_INHERIT (-1)
+
+## time.h :: /(timer_create|timer_settime|timer_delete|clock_gettime)[[:space:]]*\(/
+time.h:122:extern int clock_gettime(clockid_t __clock_id, struct timespec *__tp);
+time.h:167:extern int timer_create(clockid_t __clock_id, struct sigevent *__evp, timer_t *__timerid);
+time.h:168:extern int timer_delete(timer_t __timerid);
+time.h:171:extern int timer_settime(timer_t __timerid, int __flags, const struct itimerspec *__value, struct itimerspec *__ovalue);
+
+## time.h :: /define[[:space:]]+CLOCK_MONOTONIC/
+time.h:97:# define CLOCK_MONOTONIC            2
+
+## pthread.h :: /(pthread_setschedparam|pthread_getschedparam)[[:space:]]*\(/
+pthread.h:233:extern int pthread_getschedparam(const pthread_t __thr, int *__policy, struct sched_param *__param);
+pthread.h:234:extern int pthread_setschedparam(pthread_t __thr, int __policy, const struct sched_param *__param);
+
+## sched.h :: /define[[:space:]]+SCHED_FIFO|sched_get_priority_(max|min)[[:space:]]*\(|struct[[:space:]]+sched_param/
+sched.h:51:#define SCHED_FIFO      1
+sched.h:125:extern int sched_getparam(pid_t __pid, struct sched_param *__parms);
+sched.h:127:extern int sched_setparam(pid_t __pid, const struct sched_param *__parms);
+sched.h:128:extern int sched_setscheduler(pid_t __pid, int __policy, const struct sched_param *__parms);
+sched.h:131:extern int sched_get_priority_min(int __alg);
+sched.h:132:extern int sched_get_priority_max(int __alg);
+
+## sys/neutrino.h :: /(SchedSet|SchedGet)[[:space:]]*\(/
+sys/neutrino.h:877:extern int SchedGet(pid_t __pid, int __tid, struct sched_param *__param);
+sys/neutrino.h:880:extern int SchedSet(pid_t __pid, int __tid, int __algorithm, const struct sched_param *__param);
+
+## sys/socket.h :: /(^|[^a-z_])(socket|sendto|recvfrom|bind|setsockopt)[[:space:]]*\(/
+sys/socket.h:183: * Creation flags, OR'ed into socket() and socketpair() type argument.
+sys/socket.h:792:int	bind(int, const struct sockaddr *, socklen_t);
+sys/socket.h:804:ssize_t	recvfrom(int, void *, size_t, int, struct sockaddr * __restrict, socklen_t * __restrict);
+sys/socket.h:812:ssize_t	sendto(int, const void *,
+sys/socket.h:820:int	setsockopt(int, int, int, const void *, socklen_t);
+sys/socket.h:823:int	socket(int, int, int);
+
+## sys/socket.h :: /define[[:space:]]+MSG_DONTWAIT|define[[:space:]]+SOCK_DGRAM|define[[:space:]]+AF_INET[[:space:]]/
+sys/socket.h:174:#define	SOCK_DGRAM	2		/* datagram socket */
+sys/socket.h:302:#define	AF_INET		2		/* internetwork: UDP, TCP, etc. */
+sys/socket.h:533:#define	MSG_DONTWAIT	 0x00000080	/* this message should be nonblocking */
+
+## fcntl.h :: /define[[:space:]]+O_NONBLOCK|(^|[^a-z_])fcntl[[:space:]]*\(/
+fcntl.h:55: *  Flag values accessible to both open() and fcntl()
+fcntl.h:75: *  File status flags used for open() and fcntl().
+fcntl.h:78:#define O_NONBLOCK  000200  /*  Non-blocking I/O                */
+fcntl.h:117: * Mask of flags that can be set with fcntl()
+fcntl.h:123: *  fcntl() requests
+fcntl.h:176: *  File descriptor flags used for fcntl()
+fcntl.h:182: *  l_type values for record locking with fcntl()
+fcntl.h:286:extern int fcntl(int __fildes, int __cmd, ...);
+
+## netinet/in.h :: /struct[[:space:]]+sockaddr_in[[:space:]]*\{|define[[:space:]]+IPPROTO_UDP/
+netinet/in.h:53:#define	IPPROTO_UDP		17		/* user datagram protocol */
+netinet/in.h:128:struct sockaddr_in {
+netinet/in.h:273:#define	IPPROTO_UDPLITE		136		/* UDP-Lite */
+
+## arpa/inet.h :: /inet_pton[[:space:]]*\(/
+arpa/inet.h:161:int		 inet_pton(int, const char * __restrict, void * __restrict);
+
+## libsocket in target
+ls: cannot access '/home/agnib/qnx800/target/qnx/x86_64/lib/libsocket.a': No such file or directory
+lrwxrwxrwx 1 agnib agnib      14 Dec 12 18:32 /home/agnib/qnx800/target/qnx/x86_64/lib/libsocket.so -> libsocket.so.4
+-rwxr-xr-x 1 agnib agnib  337472 Dec 12 18:32 /home/agnib/qnx800/target/qnx/x86_64/lib/libsocket.so.4
+-rwxr-xr-x 1 agnib agnib 1440616 Dec 12 18:32 /home/agnib/qnx800/target/qnx/x86_64/lib/libsocket.so.4.sym
+
+## documented priority ceiling for unprivileged threads (procmgr ability)
+141:#define PROCMGR_AID_PRIORITY			33u		/* SR: priority */
+241:	DEFINE_ABILITY( PROCMGR_AID_PRIORITY, "PRIORITY", "priority", (ABLE_ALLOW_ROOT)) \

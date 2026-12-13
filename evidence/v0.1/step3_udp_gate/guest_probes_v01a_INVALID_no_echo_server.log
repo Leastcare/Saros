@@ -1,0 +1,27 @@
+
+### [1] /data/home/root/saros/api_probe 10 200 50
+/data/home/root/saros/api_probe 10 200 50; echo MK""RD_1
+sched: rc=0 policy=1 (SCHED_FIFO=1) priority=50  fifo range [1..253]
+udp: socket ok, O_NONBLOCK set, recvfrom on empty socket returned -1 errno=11 (Resource temporarily unavailable) EWOULDBLOCK=11
+timer: period 10 ms, 200 pulses received, 0 foreign pulses
+timer intervals [QEMU TCG emulation, guest CLOCK_MONOTONIC]: n=199 min=9.028 ms mean=9.999 ms max=10.948 ms total=1.990 s (expected 1.990 s)
+api_probe: OK
+MKRD_1
+
+
+### [2] /data/home/root/saros/udp_probe 10.0.2.2 50009 5 200; echo "negative control exit=$?"
+# /data/home/root/saros/udp_probe 10.0.2.2 50009 5 200; echo "negative control exit=$?"; echo MK""RD_2
+udp_probe: target 10.0.2.2:50009 count 5 timeout 200 ms
+udp_probe: sent 5, echoed_ok 0, timeouts 5, mismatched 0, foreign 0, send_errors 0
+udp_probe: FAIL (pass rule: >= 99% echoed with matching sequence and content)
+negative control exit=3
+MKRD_2
+
+### [3] /data/home/root/saros/udp_probe 10.0.2.2 50001 100 500; echo "udp_probe exit=$?"
+
+# /data/home/root/saros/udp_probe 10.0.2.2 50001 100 500; echo "udp_probe exit=$?"; echo MK""RD_3
+udp_probe: target 10.0.2.2:50001 count 100 timeout 500 ms
+udp_probe: sent 100, echoed_ok 0, timeouts 100, mismatched 0, foreign 0, send_errors 0
+udp_probe: FAIL (pass rule: >= 99% echoed with matching sequence and content)
+udp_probe exit=3
+MKRD_3

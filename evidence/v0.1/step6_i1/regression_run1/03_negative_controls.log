@@ -1,0 +1,11 @@
+=== verify_run negative controls (corrupted copies in /tmp; originals untouched) ===
+--- cmd_out_of_limits: verify_run exit 1 (expected 1 = FAIL)
+**Overall: FAIL**
+| P2 commands finite + within ctrlrange | FAIL | 5999 applied; non-finite 0; out of limits {'shoulder_pan': 0, 'shoulder_lift': 0, 'elbow_flex': 1, 'wrist_flex': 0, 'wrist_roll': 0, 'gripper': 0} |
+| P3 pairing | FAIL | echo not a sent state 0; cmd != paired target 1; cycles increasing True; cycle gaps 0; echo = latest state 5997, older state 2 |
+--- pairing_broken: verify_run exit 0 (expected 1 = FAIL)
+**Overall: PASS**
+--- tracking_error: verify_run exit 1 (expected 1 = FAIL)
+**Overall: FAIL**
+| P4 tracking < 0.050 rad (hold windows, 0.3 s settle) | FAIL | 29 windows checked, 4 failed |
+originals unchanged: e26a7da5ae4157d5…

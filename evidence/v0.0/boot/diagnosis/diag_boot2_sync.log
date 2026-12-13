@@ -1,0 +1,6 @@
+### connect, initial bytes: '\r\r\n# '
+
+### [1] sync; sync; sleep 2
+sync; sync; sleep 2; echo MK""RD_1
+MKRD_1
+

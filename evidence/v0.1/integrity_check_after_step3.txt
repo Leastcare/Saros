@@ -1,0 +1,14 @@
+qnxvm_pristine:
+ifs.bin: OK
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_boot2_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_ed25519_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_serialrun_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+evidence/v0.0 identical to originals (106 files)

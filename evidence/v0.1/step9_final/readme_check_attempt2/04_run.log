@@ -1,0 +1,202 @@
++ cd /home/agnib/saros
++ T=step9_readme
++ make -C qnx clean test
+make: Entering directory '/home/agnib/saros/qnx'
+rm -rf build/host build/qnx
+mkdir -p build/host
+gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -o build/host/test_wire tests/test_wire.c common/saros_wire.c -lm
+gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -o build/host/wire_dump tools/wire_dump.c common/saros_wire.c
+gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -o build/host/test_clamp tests/test_clamp.c common/saros_clamp.c -lm
+gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -fPIC -shared -o build/host/libsaros_clamp.so common/saros_clamp.c -lm
+./build/host/test_wire
+test_wire: 2502 checks, 0 failures
+./build/host/test_clamp
+test_clamp: 161 checks, 0 failures
+make: Leaving directory '/home/agnib/saros/qnx'
++ cd host
++ /home/agnib/saros-venv/bin/python -m pytest -q -p no:cacheprovider tests
+..................................                                       [100%]
+34 passed in 4.30s
++ bash scripts/run_i1.sh step9_readme
+sim_server pid 506 listening; starting fake_ctrl 2026-12-13T11:30:50+00:00
+fake_ctrl exit code: 0
+sim_server exit code: 0
+sim_server: {"model": "/home/agnib/saros/third_party/so101/scene.xml", "timestep": 0.005, "physics_steps_per_command": 2, "episode_steps": 1460, "mujoco": "4.1.0", "bind": "127.0.0.1:50000"}
+sim_server: done {"rx_total": 6001, "bad_size": 0, "bad_magic": 0, "hello": 1, "stale": 0, "applied": 5999, "shutdown": 1, "states_sent": 6000, "foreign_src": 0, "model": "/home/agnib/saros/third_party/so101/scene.xml", "timestep": 0.005, "physics_steps_per_command": 2, "episode_steps": 1460, "mujoco": "4.1.0", "bind": "127.0.0.1:50000", "final_sim_step": 5999, "final_sim_time_s": 59.99000000001224}
+sim_server exit code: 0
+fake_ctrl: done {"cycles": 6000, "hello_sent": 1, "actions_sent": 5999, "states_rx": 5999, "bad_rx": 0, "missed_state_total": 0, "filter_rejected": 0, "filter_init_cycle": 1, "max_overrun_us": 1591, "overruns_ge_1ms": 20, "rate_hz": 100.0, "duration_s": 60.0, "filter_rejected_c": 0, "timing_note": "host Python on WSL2; not QNX; not real-time"}
+fake_ctrl exit code: 0
+# SAROS run verification: I1 host-only step9_readme (fake_ctrl, 100 Hz, 60 s)
+
+**Overall: PASS**
+
+| Check | Result | Details |
+|---|---|---|
+| P1 packets | PASS | sim bad_size 0, bad_magic 0, foreign 0, stale 0; ctrl bad_rx 0 |
+| P2 commands finite + within ctrlrange | PASS | 5999 applied; non-finite 0; out of limits {'shoulder_pan': 0, 'shoulder_lift': 0, 'elbow_flex': 0, 'wrist_flex': 0, 'wrist_roll': 0, 'gripper': 0} |
+| P3 pairing | PASS | echo not a sent state 0; cmd != paired target 0; cycles increasing True; cycle gaps 0; echo decreasing 0; echo refers to future 0; sim vs ctrl echo mismatch 0 (missing 0); echo = latest state 5999, older state 0 |
+| P4 tracking < 0.050 rad (hold windows, 0.3 s settle) | PASS | 29 windows checked, 0 failed |
+| P5 movement >= 50 % of scripted range | PASS | see table |
+| P6 filter rejections = 0 | PASS | 0 (C counter 0) |
+
+## Per-joint tracking (hold windows after settle) and movement
+
+| Joint | samples | max err (rad) | mean err | p99 err | tracking | max err during motion (info) | scripted range | observed range | fraction | movement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| shoulder_pan | 1450 | 0.00000 | 0.00000 | 0.00000 | PASS | 0.0044 | [-0.800, 0.600] | [-0.8000, 0.6000] | 1.000 | PASS |
+| shoulder_lift | 1450 | 0.00057 | 0.00038 | 0.00057 | PASS | 0.0022 | [-0.900, 0.000] | [-0.8998, 0.0008] | 1.001 | PASS |
+| elbow_flex | 1450 | 0.00048 | 0.00047 | 0.00048 | PASS | 0.0032 | [0.000, 0.900] | [0.0004, 0.9005] | 1.000 | PASS |
+| wrist_flex | 1450 | 0.00013 | 0.00012 | 0.00013 | PASS | 0.0019 | [0.000, 0.700] | [0.0001, 0.7001] | 1.000 | PASS |
+| wrist_roll | 1450 | 0.00001 | 0.00000 | 0.00001 | PASS | 0.0046 | [-0.800, 0.800] | [-0.8000, 0.8000] | 1.000 | PASS |
+| gripper | 1450 | 0.00000 | 0.00000 | 0.00000 | PASS | 0.0045 | [0.000, 1.200] | [-0.0000, 1.2000] | 1.000 | PASS |
+
+## Timing (report only; source: host Python on WSL2; not QNX; not real-time)
+
+cycles 6000; period ms min 9.076 / mean 10.0000 / max 11.258 / stdev 0.1403; overrun max 1591 us; overruns >= 1 ms: 20; missed states 0; sim steps 5999 (59.99 s sim time, 5 episodes started)
+
+
+verify_run exit code: 0
++ source /home/agnib/qnx800/qnxsdp-env.sh
+++ test /home/agnib/qnx800/qnxsdp-env.sh = ''
+++ SCRIPT_SOURCE=/home/agnib/qnx800/qnxsdp-env.sh
+++ test /home/agnib/qnx800/qnxsdp-env.sh = evidence/v0.1/step9_final/readme_check_attempt2/01_blocks_run.sh
++++ uname -s
+++ HOST_OS=Linux
++++ dirname /home/agnib/qnx800/qnxsdp-env.sh
+++ SCRIPT_DIR=/home/agnib/qnx800
++++ cd /home/agnib/qnx800
++++ pwd
+++ QNX_BASE=/home/agnib/qnx800
+++ case "$HOST_OS" in
+++ QNX_HOST=/home/agnib/qnx800/host/linux/x86_64
+++ QNX_TARGET=/home/agnib/qnx800/target/qnx
+++ QNX_CONFIGURATION_EXCLUSIVE=/home/agnib/.qnx
+++ QNX_CONFIGURATION=/home/agnib/.qnx
+++ MAKEFLAGS=-I/home/agnib/qnx800/target/qnx/usr/include
+++ PATH='/home/agnib/qnx800/host/linux/x86_64/usr/bin:/home/agnib/qnx800/host/common/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files/Common Files/Oracle/Java/javapath:/mnt/c/windows/system32:/mnt/c/windows:/mnt/c/windows/System32/Wbem:/mnt/c/windows/System32/WindowsPowerShell/v1.0/:/mnt/c/windows/System32/OpenSSH/:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files (x86)/dotnet/:/mnt/c/php-8.2.6:/mnt/c/msys64/mingw64/bin:/mnt/c/MinGW/bin:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Users/agnib/OneDrive/Documents/Assassin'\''s Creed III/yt-dlp.exe:/mnt/c/Program Files/yt-dlp/:/mnt/c/Users/agnib/:/mnt/c/Users/agnib/OneDrive/Documents/Assassin'\''s Creed III/ffmpeg-7.1-essentials_build/bin:/mnt/c/MinGW/bin:/mnt/c/Program Files/dotnet/:/mnt/c/Users/agnib/OneDrive/Documents/Face fusion/ffmpeg-8.0-full_build/ffmpeg-8.0-full_build/bin/ffmpeg.exe:/mnt/c/Users/agnib/OneDrive/Documents/Face fusion/ffmpeg-8.0-full_build/ffmpeg-8.0-full_build/bin:/mnt/c/Program Files/Git/cmd:/mnt/c/ProgramData/chocolatey/bin:/mnt/c/Program Files/Microsoft SQL Server/170/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/Client SDK/ODBC/170/Tools/Binn/:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR:/mnt/c/Program Files/nodejs/:/mnt/c/Program Files/WSL/:/mnt/c/Users/agnib/AppData/Local/Programs/Python/Python311/Scripts/:/mnt/c/Users/agnib/AppData/Local/Programs/Python/Python311/:/mnt/c/Users/agnib/AppData/Local/Programs/Python/Python313/Scripts/:/mnt/c/Users/agnib/AppData/Local/Programs/Python/Python313/:/mnt/c/Users/agnib/AppData/Local/Programs/Python/Launcher/:/mnt/c/msys64/ucrt64/bin:/mnt/c/Users/agnib/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/agnib/AppData/Local/spicetify:/mnt/c/Users/agnib/AppData/Local/GitHubDesktop/bin:/mnt/c/Users/agnib/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/agnib/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/Users/agnib/AppData/Roaming/Python/Python39/Scripts:/mnt/c/Users/agnib/AppData/Local/Programs/Ollama:/mnt/c/Users/agnib/.dotnet/tools:/mnt/c/Users/agnib/AppData/Local/Programs/Kiro/bin:/mnt/c/Users/agnib/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim:/mnt/c/Users/agnib/AppData/Local/Programs/DockerDesktop/resources/bin:/mnt/c/Users/agnib/AppData/Roaming/npm'
+++ PYTHONDONTWRITEBYTECODE=1
+++ unset PYTHONPATH
+++ export QNX_TARGET QNX_HOST QNX_CONFIGURATION QNX_CONFIGURATION_EXCLUSIVE MAKEFLAGS PATH PYTHONDONTWRITEBYTECODE
+++ '[' -f /home/agnib/qnx800/license-env.sh ']'
+++ echo QNX_HOST=/home/agnib/qnx800/host/linux/x86_64
+QNX_HOST=/home/agnib/qnx800/host/linux/x86_64
+++ echo QNX_TARGET=/home/agnib/qnx800/target/qnx
+QNX_TARGET=/home/agnib/qnx800/target/qnx
+++ echo MAKEFLAGS=-I/home/agnib/qnx800/target/qnx/usr/include
+MAKEFLAGS=-I/home/agnib/qnx800/target/qnx/usr/include
++ make -C qnx ctrl-qnx
+make: Entering directory '/home/agnib/saros/qnx'
+mkdir -p build/qnx
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -Werror -o build/qnx/saros-ctrl ctrl/saros_ctrl.c common/saros_wire.c common/saros_clamp.c -lsocket -lm
+make: Leaving directory '/home/agnib/saros/qnx'
++ mkdir -p qnx/build/upload
++ ntox86_64-strip -o qnx/build/upload/saros-ctrl qnx/build/qnx/saros-ctrl
++ sha256sum qnx/build/qnx/saros-ctrl qnx/build/upload/saros-ctrl
+d1328d388c365acc56b75122ec62679cd7d18f8189abecb72bbdcc09443d0da4  qnx/build/qnx/saros-ctrl
+99c695e6dc116327475f07a50c084916e973bcf65c0873073e214f64efbf2355  qnx/build/upload/saros-ctrl
++ timeout 600 bash -c 'until grep -q '\''Startup complete'\'' runs/console_step9_readme.log 2>/dev/null; do sleep 5; done'
++ nohup bash scripts/vm_boot.sh /home/agnib/qnxvm_v01 step9_readme
++ printf 'mkdir -p /data/home/root/saros\n'
++ python3 tools/qnx_serial.py run --sock runs/serial_step9_readme.sock --log runs/mkdir_step9_readme.log
+### [1] mkdir -p /data/home/root/saros
+mkdir -p /data/home/root/saros; echo MK""RD_1
+MKRD_1
++ python3 tools/qnx_serial.py put --sock runs/serial_step9_readme.sock --log runs/put_step9_readme.log qnx/build/upload/saros-ctrl /data/home/root/saros/saros-ctrl-v01
+  sent 0/322 lines
+  sent 100/322 lines
+  sent 200/322 lines
+  sent 300/322 lines
+put /data/home/root/saros/saros-ctrl-v01: host 99c695e6dc116327475f07a50c084916e973bcf65c0873073e214f64efbf2355 guest 99c695e6dc116327475f07a50c084916e973bcf65c0873073e214f64efbf2355 -> MATCH
++ mkdir -p runs/step9_readme
++ SIM=595
++ cd host
++ exec /home/agnib/saros-venv/bin/python -m saros.sim_server --port 50000 --duration 120 --idle-timeout 40 --out ../runs/step9_readme/sim
++ ss -lun
++ grep -q '127.0.0.1:50000 '
++ sleep 0.2
++ ss -lun
++ grep -q '127.0.0.1:50000 '
++ sleep 0.2
++ ss -lun
++ grep -q '127.0.0.1:50000 '
++ sleep 0.2
++ ss -lun
++ grep -q '127.0.0.1:50000 '
++ printf '@120 /data/home/root/saros/saros-ctrl-v01 -d 60; echo "saros-ctrl exit=$?"\n'
++ python3 tools/qnx_serial.py run --sock runs/serial_step9_readme.sock --log runs/step9_readme/guest_console.log
+### [1] /data/home/root/saros/saros-ctrl-v01 -d 60; echo "saros-ctrl exit=$?"
+/data/home/root/saros/saros-ctrl-v01 -d 60; echo "saros-ctrl exit=$?"; echo MK""RD_1
+saros-ctrl: running host=10.0.2.2 port=50000 rate_hz=100 duration_s=60 SCHED_FIFO prio=50 (start-up current prio 50)
+saros-ctrl summary: stop=duration host=10.0.2.2 port=50000 rate_hz=100 duration_s=60 prio=50
+  cycles=6000 actions_sent=5999 hello_sent=1 shutdown_sent=1 init_cycle=1 init_rejected=0
+  states_rx=5999 bad_size=0 bad_magic=0 foreign_rx=0 recv_errors=0 drain_limited=0 missed_state_total=3
+  filter_rejected=0 nonfinite_blocked=0 send_errors=0 wrong_pulse=0
+  priority: policy=SCHED_FIFO expected=50 checks_passed=6000 first_pulse_current=50 current_min=50 current_max=50
+  timing [QEMU TCG emulation, guest CLOCK_MONOTONIC]: period_ms min=3.994 mean=10.0024 max=22.784; overrun_max_us=14407 overruns_ge_1ms=155 late_ge_period=144
+saros-ctrl exit=0
+MKRD_1
++ wait 595
++ cd host
++ /home/agnib/saros-venv/bin/python -m saros.qnx_run_adapter --sim ../runs/step9_readme/sim --guest-summary ../runs/step9_readme/guest_console.log --out ../runs/step9_readme/ctrl
+# Guest-summary vs simulator cross-check
+
+| Check | guest | expected | result |
+|---|---|---|---|
+| guest actions_sent == sim applied | 5999 | 5999 | PASS |
+| guest hello_sent == sim hello | 1 | 1 | PASS |
+| guest shutdown_sent == sim shutdown | 1 | 1 | PASS |
+| guest states_rx in [sim states_sent - 1, sim states_sent] | True | True | PASS |
+| guest bad_size + bad_magic + foreign_rx == 0 | 0 | 0 | PASS |
+| guest send_errors == 0 | 0 | 0 | PASS |
+| guest nonfinite_blocked == 0 | 0 | 0 | PASS |
+| guest recv_errors == 0 | 0 | 0 | PASS |
+| guest wrong_pulse == 0 | 0 | 0 | PASS |
+| guest stop reason == duration | duration | duration | PASS |
+
+**Overall: PASS**
+
+Guest timing (QEMU TCG emulation, guest CLOCK_MONOTONIC): period_ms min=3.994 mean=10.0024 max=22.784; overrun_max_us=14407; overruns_ge_1ms=155; late_ge_period=144
+
+Note: derived from SRCM packets received by the simulator (not an independent guest log); timing = QEMU TCG emulation, guest CLOCK_MONOTONIC t_cycle_ns
+
++ cd host
++ /home/agnib/saros-venv/bin/python -m saros.verify_run --sim ../runs/step9_readme/sim --ctrl ../runs/step9_readme/ctrl --label 'QNX saros-ctrl in QEMU (TCG) vs MuJoCo SO-101, 100 Hz, 60 s, step9_readme' --out ../runs/step9_readme/verify_report
+# SAROS run verification: QNX saros-ctrl in QEMU (TCG) vs MuJoCo SO-101, 100 Hz, 60 s, step9_readme
+
+**Overall: PASS**
+
+| Check | Result | Details |
+|---|---|---|
+| P1 packets | PASS | sim bad_size 0, bad_magic 0, foreign 0, stale 0; ctrl bad_rx 0 |
+| P2 commands finite + within ctrlrange | PASS | 5999 applied; non-finite 0; out of limits {'shoulder_pan': 0, 'shoulder_lift': 0, 'elbow_flex': 0, 'wrist_flex': 0, 'wrist_roll': 0, 'gripper': 0} |
+| P3 pairing | PASS | echo not a sent state 0; cmd != paired target 0; cycles increasing True; cycle gaps 0; echo decreasing 0; echo refers to future 0; sim vs ctrl echo mismatch 0 (missing 0); echo = latest state 5996, older state 3 |
+| P4 tracking < 0.050 rad (hold windows, 0.3 s settle) | PASS | 29 windows checked, 0 failed |
+| P5 movement >= 50 % of scripted range | PASS | see table |
+| P6 filter rejections = 0 | PASS | 0 (C counter 0) |
+
+## Per-joint tracking (hold windows after settle) and movement
+
+| Joint | samples | max err (rad) | mean err | p99 err | tracking | max err during motion (info) | scripted range | observed range | fraction | movement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| shoulder_pan | 1450 | 0.00000 | 0.00000 | 0.00000 | PASS | 0.0044 | [-0.800, 0.600] | [-0.8000, 0.6000] | 1.000 | PASS |
+| shoulder_lift | 1450 | 0.00057 | 0.00038 | 0.00057 | PASS | 0.0047 | [-0.900, 0.000] | [-0.8998, 0.0008] | 1.001 | PASS |
+| elbow_flex | 1450 | 0.00048 | 0.00047 | 0.00048 | PASS | 0.0032 | [0.000, 0.900] | [0.0004, 0.9005] | 1.000 | PASS |
+| wrist_flex | 1450 | 0.00013 | 0.00012 | 0.00013 | PASS | 0.0019 | [0.000, 0.700] | [0.0001, 0.7001] | 1.000 | PASS |
+| wrist_roll | 1450 | 0.00001 | 0.00000 | 0.00001 | PASS | 0.0046 | [-0.800, 0.800] | [-0.8000, 0.8000] | 1.000 | PASS |
+| gripper | 1450 | 0.00000 | 0.00000 | 0.00000 | PASS | 0.0121 | [0.000, 1.200] | [-0.0000, 1.2000] | 1.000 | PASS |
+
+**Controller log source:** derived from SRCM packets received by the simulator (not an independent guest log); timing = QEMU TCG emulation, guest CLOCK_MONOTONIC t_cycle_ns. The P3 sub-check 'sim vs ctrl echo mismatch' is therefore not independent for this run; see the guest-summary cross-check.
+
+## Timing (report only; source: QEMU TCG emulation, guest CLOCK_MONOTONIC)
+
+cycles 5999; period ms min 3.994 / mean 10.0024 / max 22.784 / stdev 0.2987; overrun max 14407 us; overruns >= 1 ms: 155; missed states 3; sim steps 5999 (59.99 s sim time, 5 episodes started)
+
+
++ printf 'sync; sync; sleep 2; echo synced\n'
++ python3 tools/qnx_serial.py run --sock runs/serial_step9_readme.sock --log runs/sync_step9_readme.log
+### [1] sync; sync; sleep 2; echo synced
+sync; sync; sleep 2; echo synced; echo MK""RD_1
+synced
+MKRD_1
+++ cat runs/qemu_step9_readme.pid
++ kill -TERM 569

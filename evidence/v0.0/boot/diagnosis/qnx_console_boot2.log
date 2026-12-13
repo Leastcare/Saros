@@ -1,0 +1,387 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:21
+Startup complete
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+# uname -a; id; echo MK""RD_1
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+uid=0(root) gid=0(root) groups=0(root)
+MKRD_1
+# pidin arg | grep -E "sshd|qconn|dumper|io-sock|slog2|ksh"; echo MK""RD_2
+   57351 ksh ksh 
+  159756 dumper -U 30:30 -d /data/var/dumper -M 1000 -D cores 
+  163853 io-sock -m phy -m pci -m usb -d vtnet_pci 
+  253966 qconn 
+  598032 grep -E sshd|qconn|dumper|io-sock|slog2|ksh 
+MKRD_2
+# ls -l /system/bin/sshd /system/bin/ssh-keygen /system/bin/sshd-session /system/bin/sshd-auth /system/etc/ssh; echo MK""RD_3
+-r-xr-xr-x  1 root root  667576 2026-12-12 18:32 /system/bin/ssh-keygen
+-r-xr-xr-x  1 root root  695384 2026-12-12 18:32 /system/bin/sshd
+-r-xr-xr-x  1 root root 1114312 2026-12-12 18:32 /system/bin/sshd-auth
+-r-xr-xr-x  1 root root 1155144 2026-12-12 18:32 /system/bin/sshd-session
+
+/system/etc/ssh:
+total 2
+-r--r--r--  1 root root 728 2026-12-13 05:09 sshd_config
+MKRD_3
+# cat /system/etc/ssh/sshd_config; echo MK""RD_4
+Protocol 2
+HostKey /data/var/ssh/ssh_host_rsa_key
+HostKey /data/var/ssh/ssh_host_ed25519_key
+Ciphers aes128-ctr,aes192-ctr,aes256-ctr
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
+KexAlgorithms curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256
+AuthorizedKeysFile	.ssh/authorized_keys
+UsePAM yes
+# Disallow sshd's password checking though passwords might still be allowed
+# via pam.
+PasswordAuthentication no
+PermitUserEnvironment yes
+PidFile none
+Subsystem sftp /system/bin/sftp-server
+SshdSessionPath /system/bin/sshd-session
+SshdAuthPath /system/bin/sshd-auth
+MKRD_4
+# ls -l /data/var/ssh; echo MK""RD_5
+total 6
+-r--------  1 root root  387 2026-12-13 05:09 ssh_host_ed25519_key
+-r--------  1 root root 2578 2026-12-13 05:09 ssh_host_rsa_key
+MKRD_5
+# ls -ld /data/var/dumper /data/var/dumper/cores; echo MK""RD_6
+ls: /data/var/dumper/cores: No such file or directory
+drwx------  2 30 30 4096 2026-12-13 05:24 /data/var/dumper
+MKRD_6
+# ls -l /data/var/dumper/cores; echo MK""RD_7
+ls: /data/var/dumper/cores: No such file or directory
+MKRD_7
+# ls -l /system/etc/pam /system/etc/pam/pam.conf /system/lib/dll/pam; echo MK""RD_8
+ls: /system/etc/pam/pam.conf: No such file or directory
+/system/etc/pam:
+total 0
+-r--r--r--  1 root root 115 2026-12-13 05:09 login
+-r--r--r--  1 root root 114 2026-12-13 05:09 passwd
+-r--r--r--  1 root root 115 2026-12-13 05:09 sshd
+-r--r--r--  1 root root 153 2026-12-13 05:09 su
+
+/system/lib/dll/pam:
+total 212
+-r-xr-xr-x  1 root root  7376 2026-12-12 18:32 pam_deny.so
+-r-xr-xr-x  1 root root  8328 2026-12-12 18:32 pam_echo.so
+-r-xr-xr-x  1 root root 17144 2026-12-12 18:32 pam_exec.so
+-r-xr-xr-x  1 root root  8392 2026-12-12 18:32 pam_group.so
+-r-xr-xr-x  1 root root  7352 2026-12-12 18:32 pam_permit.so
+-r-xr-xr-x  1 root root 44568 2026-12-12 18:32 pam_qnx.so
+-r-xr-xr-x  1 root root  7528 2026-12-12 18:32 pam_rootok.so
+-r-xr-xr-x  1 root root  7816 2026-12-12 18:32 pam_self.so
+MKRD_8
+# slog2info 2>&1 | tail -70; echo MK""RD_9
+Dec 13 05:26:01.166              io_usb_otg.282642           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 163853 usbdi_client 29b47601d0 
+Dec 13 05:26:01.168                 io_sock.163853          main_buffer     33  iousb0: IOUSB rw connect failed
+Dec 13 05:26:01.168              io_usb_otg.282642           io-usb-otg     12  usbdi_client_disconnect(102)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b47601d0
+Dec 13 05:26:01.168              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_disconnect(118)[tid:8]: usbdi_client 0x29b47601d0, 29b470f870
+Dec 13 05:26:01.169                 io_sock.163853          main_buffer     33  device_attach: iousb0 attach returned 6
+Dec 13 05:26:02.177              io_usb_otg.282642           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b4762e30
+Dec 13 05:26:02.177              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Dec 13 05:26:02.178              io_usb_otg.282642           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 163853 usbdi_client 29b4762e30 
+Dec 13 05:26:02.180              io_usb_otg.282642           io-usb-otg     12  usbdi_client_disconnect(102)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b4762e30
+Dec 13 05:26:02.180              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_disconnect(118)[tid:8]: usbdi_client 0x29b4762e30, 29b4708860
+Dec 13 05:26:02.182                 io_sock.163853          main_buffer     33  iousb0: <io-usb-otg> on QNX
+Dec 13 05:26:02.184              io_usb_otg.282642           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b4752c50
+Dec 13 05:26:02.184              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Dec 13 05:26:02.185              io_usb_otg.282642           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 163853 usbdi_client 29b4752c50 
+Dec 13 05:26:02.189                 io_sock.163853          main_buffer     33  iousb0: IOUSB rw connect failed
+Dec 13 05:26:02.189              io_usb_otg.282642           io-usb-otg     12  usbdi_client_disconnect(102)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b4752c50
+Dec 13 05:26:02.189              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_disconnect(118)[tid:8]: usbdi_client 0x29b4752c50, 29b470f870
+Dec 13 05:26:02.191                 io_sock.163853          main_buffer     33  device_attach: iousb0 attach returned 6
+Dec 13 05:26:03.197              io_usb_otg.282642           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b47558b0
+Dec 13 05:26:03.197              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Dec 13 05:26:03.198              io_usb_otg.282642           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 163853 usbdi_client 29b47558b0 
+Dec 13 05:26:03.198              io_usb_otg.282642           io-usb-otg     12  usbdi_client_disconnect(102)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b47558b0
+Dec 13 05:26:03.198              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_disconnect(118)[tid:8]: usbdi_client 0x29b47558b0, 29b4708860
+Dec 13 05:26:03.200                 io_sock.163853          main_buffer     33  iousb0: <io-usb-otg> on QNX
+Dec 13 05:26:03.200              io_usb_otg.282642           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b475d5e0
+Dec 13 05:26:03.200              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Dec 13 05:26:03.201              io_usb_otg.282642           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 163853 usbdi_client 29b475d5e0 
+Dec 13 05:26:03.203                 io_sock.163853          main_buffer     33  iousb0: IOUSB rw connect failed
+Dec 13 05:26:03.203              io_usb_otg.282642           io-usb-otg     12  usbdi_client_disconnect(102)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b475d5e0
+Dec 13 05:26:03.203              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_disconnect(118)[tid:8]: usbdi_client 0x29b475d5e0, 29b470f870
+Dec 13 05:26:03.204                 io_sock.163853          main_buffer     33  device_attach: iousb0 attach returned 6
+Dec 13 05:26:04.210              io_usb_otg.282642           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b47601d0
+Dec 13 05:26:04.210              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Dec 13 05:26:04.211              io_usb_otg.282642           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 163853 usbdi_client 29b47601d0 
+Dec 13 05:26:04.212              io_usb_otg.282642           io-usb-otg     12  usbdi_client_disconnect(102)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b47601d0
+Dec 13 05:26:04.212              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_disconnect(118)[tid:8]: usbdi_client 0x29b47601d0, 29b4708860
+Dec 13 05:26:04.213                 io_sock.163853          main_buffer     33  iousb0: <io-usb-otg> on QNX
+Dec 13 05:26:04.214              io_usb_otg.282642           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b4762e30
+Dec 13 05:26:04.214              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Dec 13 05:26:04.214              io_usb_otg.282642           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 163853 usbdi_client 29b4762e30 
+Dec 13 05:26:04.217                 io_sock.163853          main_buffer     33  iousb0: IOUSB rw connect failed
+Dec 13 05:26:04.218              io_usb_otg.282642           io-usb-otg     12  usbdi_client_disconnect(102)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b4762e30
+Dec 13 05:26:04.218              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_disconnect(118)[tid:8]: usbdi_client 0x29b4762e30, 29b470f870
+Dec 13 05:26:04.219                 io_sock.163853          main_buffer     33  device_attach: iousb0 attach returned 6
+Dec 13 05:26:05.224              io_usb_otg.282642           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b4752c50
+Dec 13 05:26:05.224              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Dec 13 05:26:05.225              io_usb_otg.282642           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 163853 usbdi_client 29b4752c50 
+Dec 13 05:26:05.226              io_usb_otg.282642           io-usb-otg     12  usbdi_client_disconnect(102)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b4752c50
+Dec 13 05:26:05.226              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_disconnect(118)[tid:8]: usbdi_client 0x29b4752c50, 29b4708860
+Dec 13 05:26:05.227                 io_sock.163853          main_buffer     33  iousb0: <io-usb-otg> on QNX
+Dec 13 05:26:05.228              io_usb_otg.282642           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b47558b0
+Dec 13 05:26:05.228              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Dec 13 05:26:05.229              io_usb_otg.282642           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 163853 usbdi_client 29b47558b0 
+Dec 13 05:26:05.231                 io_sock.163853          main_buffer     33  iousb0: IOUSB rw connect failed
+Dec 13 05:26:05.231              io_usb_otg.282642           io-usb-otg     12  usbdi_client_disconnect(102)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b47558b0
+Dec 13 05:26:05.231              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_disconnect(118)[tid:8]: usbdi_client 0x29b47558b0, 29b470f870
+Dec 13 05:26:05.233                 io_sock.163853          main_buffer     33  device_attach: iousb0 attach returned 6
+Dec 13 05:26:06.235              io_usb_otg.282642           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b475d5e0
+Dec 13 05:26:06.235              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Dec 13 05:26:06.236              io_usb_otg.282642           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 163853 usbdi_client 29b475d5e0 
+Dec 13 05:26:06.237              io_usb_otg.282642           io-usb-otg     12  usbdi_client_disconnect(102)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b475d5e0
+Dec 13 05:26:06.237              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_disconnect(118)[tid:8]: usbdi_client 0x29b475d5e0, 29b4708860
+Dec 13 05:26:06.238                 io_sock.163853          main_buffer     33  iousb0: <io-usb-otg> on QNX
+Dec 13 05:26:06.238              io_usb_otg.282642           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b47601d0
+Dec 13 05:26:06.238              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Dec 13 05:26:06.238              io_usb_otg.282642           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 163853 usbdi_client 29b47601d0 
+Dec 13 05:26:06.241                 io_sock.163853          main_buffer     33  iousb0: IOUSB rw connect failed
+Dec 13 05:26:06.241              io_usb_otg.282642           io-usb-otg     12  usbdi_client_disconnect(102)[tid:8]: pid 163853 proc=io-sock 163853 usbdi_client 29b47601d0
+Dec 13 05:26:06.241              io_usb_otg.282642           io-usb-otg     12  usbdi_sci1xx_disconnect(118)[tid:8]: usbdi_client 0x29b47601d0, 29b470f870
+Dec 13 05:26:06.245                 io_sock.163853          main_buffer     33  device_attach: iousb0 attach returned 6
+MKRD_9
+# sshd -t -f /system/etc/ssh/sshd_config; echo MK""RD_10
+Memory fault (core dumped) 
+MKRD_10
+# ls -l /usr/libexec /system/libexec; echo MK""RD_11
+ls: /usr/libexec: No such file or directory
+ls: /system/libexec: No such file or directory
+MKRD_11
+# 
+# ls -la /data/var/dumper; echo MK""RD_1
+total 15416
+drwx------   2 30   30      4096 2026-12-13 05:26 .
+drwxr-xr-x  10 root root    4096 2026-12-13 05:09 ..
+-rw-r-----   1 root 30   7884800 2026-12-13 05:26 sshd.core
+MKRD_1
+# slog2info 2>&1 | grep -i -E "dumper|sshd|sigsegv|signal|fault|core|terminated|abnormal" | grep -v -E "io_usb_otg|iousb0" | tail -30; echo MK""RD_2
+Dec 13 05:24:50.278                  random.131081              qcrypto*     0  qcrypto: default tag: 'random'
+Dec 13 05:24:54.318                  dhcpcd.221199                 slog      0  <30>Dec 13 05:24:54 dhcpcd[225297-1]: vtnet0: adding default route via fe80::2
+Dec 13 05:24:59.170                  dhcpcd.221199                 slog      0  <30>Dec 13 05:24:59 dhcpcd[225297-1]: vtnet0: adding default route via 10.0.2.2
+MKRD_2
+# sshd -h 2>&1 | head -5; echo "sshd -h rc=$?"; echo MK""RD_3
+sshd: option requires an argument -- h
+OpenSSH_10.4p1, OpenSSL 3.0.22 25 Aug 2026
+usage: sshd [-46DdeGiqTtV] [-C connection_spec] [-c host_cert_file]
+            [-E log_file] [-f config_file] [-g login_grace_time]
+            [-h host_key_file] [-o option] [-p port] [-u len]
+sshd -h rc=0
+MKRD_3
+# ssh-keygen -y -f /data/var/ssh/ssh_host_ed25519_key 2>&1 | cut -c1-60; echo MK""RD_4
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILRGgcPnYvwyILCtReRqnBS8
+MKRD_4
+# sshd -t -f /dev/null; echo "sshd -t -f /dev/null rc=$?"; echo MK""RD_5
+sshd: no hostkeys available -- exiting.
+sshd -t -f /dev/null rc=1
+MKRD_5
+# ldd /system/bin/sshd 2>&1 | head -20; echo MK""RD_6
+	libsecpol.so.1 => /proc/boot/libsecpol.so.1 (0x281884a000)
+	libpam.so.2 => /system/lib/libpam.so.2 (0x2818851000)
+	libsocket.so.4 => /proc/boot/libsocket.so.4 (0x281885f000)
+	libregex.so.1 => /proc/boot/libregex.so.1 (0x28188ae000)
+	libcrypto.so.3 => /proc/boot/libcrypto.so.3 (0x28188c1000)
+	libz.so.2 => /proc/boot/libz.so.2 (0x2818d30000)
+	libc.so.6 => /proc/boot/libc.so.6 (0x2818d4c000)
+	libgcc_s.so.1 => /proc/boot/libgcc_s.so.1 (0x2818dff000)
+MKRD_6
+# LD_DEBUG=libs sshd -t -f /system/etc/ssh/sshd_config 2>&1 | tail -40; echo MK""RD_7
+libs: load_object: attempt load of libc.so.6
+libs: find_file:2180: name=libc.so.6 libpath=/proc/boot:/system/lib:/system/lib/dll rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libc.so.6 path=/proc/boot:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libc.so.6
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libc.so.6: file opened
+libs: searchpath:2139:/proc/boot/libc.so.6: success
+libs: libc.so.6: found; real path:/proc/boot/libc.so.6
+libs: load_elf: Shared library base: 0x373a756000
+libs: load_elf: libc.so.6 relro segment is now lazy mapping; 373a7fd000-373a801000
+libs: load_elf: loaded lib at addr 373a756000(text) 373a7fd3b0(data)
+libs: object libc.so.6 loaded; real soname: libc.so.6 loaded from: /proc/boot/libc.so.6
+libs: load_object: attempt load of libgcc_s.so.1
+libs: find_file:2180: name=libgcc_s.so.1 libpath=/proc/boot:/system/lib:/system/lib/dll rpath=NULL runpath=NULL
+libs: searchpath:2161: name=libgcc_s.so.1 path=/proc/boot:/system/lib:/system/lib/dll
+libs: searchpath:2133: trying /proc/boot/libgcc_s.so.1
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libgcc_s.so.1: file opened
+libs: searchpath:2139:/proc/boot/libgcc_s.so.1: success
+libs: libgcc_s.so.1: found; real path:/proc/boot/libgcc_s.so.1
+libs: load_elf: Shared library base: 0x373a809000
+libs: load_elf: libgcc_s.so.1 relro segment is now lazy mapping; 373a825000-373a826000
+libs: load_elf: loaded lib at addr 373a809000(text) 373a825c70(data)
+libs: object libgcc_s.so.1 loaded; real soname: libgcc_s.so.1 loaded from: /proc/boot/libgcc_s.so.1
+
+libs: init: libgcc_s.so.1 obj->refcount: 1
+libs: init: libc.so.6 obj->refcount: 1
+libs: init: ldqnx-64.so.2 obj->refcount: 0
+libs: init: libz.so.2 obj->refcount: 1
+libs: init: libcrypto.so.3 obj->refcount: 1
+libs: init: libregex.so.1 obj->refcount: 1
+libs: init: libsocket.so.4 obj->refcount: 1
+libs: init: libpam.so.2 obj->refcount: 1
+libs: init: libsecpol.so.1 obj->refcount: 1
+libs: dlopen("/proc/boot/libcrypto.so.3",2)
+Mode: NOW 
+
+libs: Neither RTLD_GROUP nor RTLD_WORLD specified, assuming RTLD_GROUP | RTLD_WORLD
+libs: load_object: attempt load of /proc/boot/libcrypto.so.3
+libs: find_file:2180: name=/proc/boot/libcrypto.so.3 libpath=/proc/boot:/system/lib:/system/lib/dll rpath=NULL runpath=NULL
+libs: ldd:sopen_elf_and_verify:2095:/proc/boot/libcrypto.so.3: file opened
+libs: /proc/boot/libcrypto.so.3: found; real path:/proc/boot/libcrypto.so.3
+Memory fault (core dumped) 
+MKRD_7
+# (sshd -D -e -f /system/etc/ssh/sshd_config > /dev/shmem/sshd_manual.log 2>&1 &); sleep 4; echo "--- sshd_manual.log ---"; cat /dev/shmem/sshd_manual.log; echo "--- sshd running? ---"; pidin arg | grep sshd; echo MK""RD_8
+--- sshd_manual.log ---
+sshd requires execution with an absolute path
+--- sshd running? ---
+  843792 grep sshd 
+MKRD_8
+# ls -la /data/var/dumper; echo MK""RD_9
+total 15416
+drwx------   2 30   30      4096 2026-12-13 05:27 .
+drwxr-xr-x  10 root root    4096 2026-12-13 05:09 ..
+-rw-r-----   1 root 30   7884800 2026-12-13 05:27 sshd.core
+MKRD_9
+# ls -la /dev/shmem; echo MK""RD_10
+total 0
+dr-xr-xr-x  2 root root  0 2026-12-13 05:27 pci
+dr-xr-xr-x  2 root root  0 2026-12-13 05:27 slogger2
+-rw-r--r--  2 root root 47 2026-12-13 05:27 sshd_manual.log
+MKRD_10
+# 
+# (/system/bin/sshd -D -e -f /system/etc/ssh/sshd_config > /dev/shmem/sshd_manual2.log 2>&1 &); sleep 5; echo "--- sshd_manual2.log ---"; cat /dev/shmem/sshd_manual2.log; echo "--- sshd running? ---"; pidin arg | grep sshd; echo MK""RD_1
+--- sshd_manual2.log ---
+--- sshd running? ---
+  905232 grep sshd 
+MKRD_1
+# /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config 2>&1 | tail -40; echo MK""RD_2
+debug1: sshd version OpenSSH_10.4, OpenSSL 3.0.22 25 Aug 2026
+debug3: Running on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+debug3: Started with: /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config
+debug2: load_server_config: filename /system/etc/ssh/sshd_config
+debug2: load_server_config: done config len = 729
+debug2: parse_server_config_depth: config /system/etc/ssh/sshd_config len 729
+debug3: /system/etc/ssh/sshd_config:1 setting Protocol 2
+debug2: /system/etc/ssh/sshd_config line 1: Deprecated option Protocol
+debug3: /system/etc/ssh/sshd_config:2 setting HostKey /data/var/ssh/ssh_host_rsa_key
+debug3: /system/etc/ssh/sshd_config:3 setting HostKey /data/var/ssh/ssh_host_ed25519_key
+debug3: /system/etc/ssh/sshd_config:4 setting Ciphers aes128-ctr,aes192-ctr,aes256-ctr
+debug3: /system/etc/ssh/sshd_config:5 setting MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
+debug3: /system/etc/ssh/sshd_config:6 setting KexAlgorithms curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256
+debug3: kex names ok: [curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256]
+debug3: /system/etc/ssh/sshd_config:7 setting AuthorizedKeysFile .ssh/authorized_keys
+debug3: /system/etc/ssh/sshd_config:8 setting UsePAM yes
+debug3: /system/etc/ssh/sshd_config:11 setting PasswordAuthentication no
+debug3: /system/etc/ssh/sshd_config:12 setting PermitUserEnvironment yes
+debug3: /system/etc/ssh/sshd_config:13 setting PidFile none
+debug3: /system/etc/ssh/sshd_config:14 setting Subsystem sftp /system/bin/sftp-server
+debug3: /system/etc/ssh/sshd_config:15 setting SshdSessionPath /system/bin/sshd-session
+debug3: /system/etc/ssh/sshd_config:16 setting SshdAuthPath /system/bin/sshd-auth
+Memory fault (core dumped) 
+MKRD_2
+# LD_DEBUG=libs /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config > /dev/shmem/ld3.log 2>&1; wc -l /dev/shmem/ld3.log; grep -n -E "^debug|^sshd|dlopen|Memory" /dev/shmem/ld3.log | tail -30; echo MK""RD_3
+132 /dev/shmem/ld3.log
+102:libs: dlopen("/proc/boot/libcrypto.so.3",2)
+110:debug1: sshd version OpenSSH_10.4, OpenSSL 3.0.22 25 Aug 2026
+111:debug3: Running on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+112:debug3: Started with: /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config
+113:debug2: load_server_config: filename /system/etc/ssh/sshd_config
+114:debug2: load_server_config: done config len = 729
+115:debug2: parse_server_config_depth: config /system/etc/ssh/sshd_config len 729
+116:debug3: /system/etc/ssh/sshd_config:1 setting Protocol 2
+117:debug2: /system/etc/ssh/sshd_config line 1: Deprecated option Protocol
+118:debug3: /system/etc/ssh/sshd_config:2 setting HostKey /data/var/ssh/ssh_host_rsa_key
+119:debug3: /system/etc/ssh/sshd_config:3 setting HostKey /data/var/ssh/ssh_host_ed25519_key
+120:debug3: /system/etc/ssh/sshd_config:4 setting Ciphers aes128-ctr,aes192-ctr,aes256-ctr
+121:debug3: /system/etc/ssh/sshd_config:5 setting MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
+122:debug3: /system/etc/ssh/sshd_config:6 setting KexAlgorithms curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256
+123:debug3: kex names ok: [curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256]
+124:debug3: /system/etc/ssh/sshd_config:7 setting AuthorizedKeysFile .ssh/authorized_keys
+125:debug3: /system/etc/ssh/sshd_config:8 setting UsePAM yes
+126:debug3: /system/etc/ssh/sshd_config:11 setting PasswordAuthentication no
+127:debug3: /system/etc/ssh/sshd_config:12 setting PermitUserEnvironment yes
+128:debug3: /system/etc/ssh/sshd_config:13 setting PidFile none
+129:debug3: /system/etc/ssh/sshd_config:14 setting Subsystem sftp /system/bin/sftp-server
+130:debug3: /system/etc/ssh/sshd_config:15 setting SshdSessionPath /system/bin/sshd-session
+131:debug3: /system/etc/ssh/sshd_config:16 setting SshdAuthPath /system/bin/sshd-auth
+132:Memory fault (core dumped) 
+MKRD_3
+# grep -n -B6 'dlopen("/proc/boot/libcrypto' /dev/shmem/ld3.log | tail -30; echo MK""RD_4
+96-libs: init: libz.so.2 obj->refcount: 1
+97-libs: init: libcrypto.so.3 obj->refcount: 1
+98-libs: init: libregex.so.1 obj->refcount: 1
+99-libs: init: libsocket.so.4 obj->refcount: 1
+100-libs: init: libpam.so.2 obj->refcount: 1
+101-libs: init: libsecpol.so.1 obj->refcount: 1
+102:libs: dlopen("/proc/boot/libcrypto.so.3",2)
+MKRD_4
+# ls -la /data/var/dumper; echo MK""RD_5
+total 15416
+drwx------   2 30   30      4096 2026-12-13 05:28 .
+drwxr-xr-x  10 root root    4096 2026-12-13 05:09 ..
+-rw-r-----   1 root 30   7884800 2026-12-13 05:28 sshd.core
+MKRD_5
+# 
+# ssh-keygen -l -f /data/var/ssh/ssh_host_rsa_key 2>&1 | cut -c1-100; echo "rsa -l rc=$?"; echo MK""RD_1
+3072 SHA256:T1PjGWa/vghnt49vJVoYDFSdH3UggSn7qiEW+1t/qjI  (RSA)
+rsa -l rc=0
+MKRD_1
+# ssh-keygen -y -f /data/var/ssh/ssh_host_rsa_key 2>&1 | cut -c1-60; echo MK""RD_2
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj/SEQlvM3IqKUMa2wFmI0
+MKRD_2
+# /system/bin/sshd -ddd -t -f /dev/null -h /data/var/ssh/ssh_host_ed25519_key 2>&1 | tail -12; echo MK""RD_3
+debug1: sshd version OpenSSH_10.4, OpenSSL 3.0.22 25 Aug 2026
+debug3: Running on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+debug3: Started with: /system/bin/sshd -ddd -t -f /dev/null -h /data/var/ssh/ssh_host_ed25519_key
+debug2: load_server_config: filename /dev/null
+debug2: load_server_config: done config len = 1
+debug2: parse_server_config_depth: config /dev/null len 1
+debug1: private host key #0: ssh-ed25519 SHA256:9swABYEW8SYqkT0vX4mP6Ty1VKkAbdo3KgzKCtX5u94
+debug3: pack_config: d config len 1
+debug3: pack_config: done
+MKRD_3
+# /system/bin/sshd -ddd -t -f /dev/null -h /data/var/ssh/ssh_host_rsa_key 2>&1 | tail -12; echo MK""RD_4
+debug1: sshd version OpenSSH_10.4, OpenSSL 3.0.22 25 Aug 2026
+debug3: Running on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+debug3: Started with: /system/bin/sshd -ddd -t -f /dev/null -h /data/var/ssh/ssh_host_rsa_key
+debug2: load_server_config: filename /dev/null
+debug2: load_server_config: done config len = 1
+debug2: parse_server_config_depth: config /dev/null len 1
+Memory fault (core dumped) 
+MKRD_4
+# /system/bin/sshd -ddd -t -f /dev/null -o UsePAM=yes -h /data/var/ssh/ssh_host_ed25519_key 2>&1 | tail -12; echo MK""RD_5
+debug1: sshd version OpenSSH_10.4, OpenSSL 3.0.22 25 Aug 2026
+debug3: Running on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+debug3: Started with: /system/bin/sshd -ddd -t -f /dev/null -o UsePAM=yes -h /data/var/ssh/ssh_host_ed25519_key
+debug2: load_server_config: filename /dev/null
+debug2: load_server_config: done config len = 1
+debug2: parse_server_config_depth: config /dev/null len 1
+debug1: private host key #0: ssh-ed25519 SHA256:9swABYEW8SYqkT0vX4mP6Ty1VKkAbdo3KgzKCtX5u94
+debug3: pack_config: d config len 1
+debug3: pack_config: done
+MKRD_5
+# 

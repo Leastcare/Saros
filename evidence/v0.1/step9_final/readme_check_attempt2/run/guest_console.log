@@ -1,0 +1,12 @@
+
+### [1] /data/home/root/saros/saros-ctrl-v01 -d 60; echo "saros-ctrl exit=$?"
+/data/home/root/saros/saros-ctrl-v01 -d 60; echo "saros-ctrl exit=$?"; echo MK""RD_1
+saros-ctrl: running host=10.0.2.2 port=50000 rate_hz=100 duration_s=60 SCHED_FIFO prio=50 (start-up current prio 50)
+saros-ctrl summary: stop=duration host=10.0.2.2 port=50000 rate_hz=100 duration_s=60 prio=50
+  cycles=6000 actions_sent=5999 hello_sent=1 shutdown_sent=1 init_cycle=1 init_rejected=0
+  states_rx=5999 bad_size=0 bad_magic=0 foreign_rx=0 recv_errors=0 drain_limited=0 missed_state_total=3
+  filter_rejected=0 nonfinite_blocked=0 send_errors=0 wrong_pulse=0
+  priority: policy=SCHED_FIFO expected=50 checks_passed=6000 first_pulse_current=50 current_min=50 current_max=50
+  timing [QEMU TCG emulation, guest CLOCK_MONOTONIC]: period_ms min=3.994 mean=10.0024 max=22.784; overrun_max_us=14407 overruns_ge_1ms=155 late_ge_period=144
+saros-ctrl exit=0
+MKRD_1

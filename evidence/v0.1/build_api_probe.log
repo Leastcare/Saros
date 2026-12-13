@@ -1,0 +1,4 @@
+$ qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -Werror -o qnx/build/api_probe qnx/tools/api_probe.c -lsocket
+qnx/build/api_probe: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=99d01e3c1022399c0e85569196dfb2d7, with debug_info, not stripped
+74a58ba51df032b174f3639c75e12bdff0da764f1cc67a2cad5944f3910e5ee9  qnx/build/api_probe
+exit code: 0

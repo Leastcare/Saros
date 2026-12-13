@@ -1,0 +1,26 @@
+=== qnx/build/qnx/saros-ctrl
+qnx/build/qnx/saros-ctrl: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=31f32ab7bde73c0e1068ee8d7b46f3d4, with debug_info, not stripped
+d1328d388c365acc56b75122ec62679cd7d18f8189abecb72bbdcc09443d0da4  qnx/build/qnx/saros-ctrl
+size 23784 bytes
+      [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsocket.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+forbidden APIs: 0
+TEST-ONLY banner string present: 0
+=== qnx/build/qnx/saros-ctrl-faultprio
+qnx/build/qnx/saros-ctrl-faultprio: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=5250f965604d678824631f551faa20e6, with debug_info, not stripped
+12832e7fdcca8ada7495b679b038bc0f91e460f5b8dfde407c148fefd4122040  qnx/build/qnx/saros-ctrl-faultprio
+size 23808 bytes
+      [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsocket.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+forbidden APIs: 0
+TEST-ONLY banner string present: 1
+=== new priority strings in the normal build
+saros-ctrl: start-up scheduling check failed: policy=%d assigned=%d current=%d (expected SCHED_FIFO %d)
+saros-ctrl: PRIORITY CHECK FAILED after pulse at cycle %llu: policy=%d assigned=%d current=%d (expected SCHED_FIFO %d)
+  priority: policy=SCHED_FIFO expected=%d checks_passed=%llu first_pulse_current=%d current_min=%d current_max=%d

@@ -1,0 +1,119 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:21
+Startup complete
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+# uname -a; echo MK""RD_1
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+MKRD_1
+# mount | grep -E "system|data"; echo MK""RD_2
+/dev/hd0t179 on /data type qnx6 
+/dev/hd0t178 on /system type qnx6 
+MKRD_2
+# which sed grep cp cat sync chmod; echo MK""RD_3
+/system/bin/sed
+/proc/boot/grep
+/system/bin/cp
+/proc/boot/cat
+/system/bin/sync
+/proc/boot/chmod
+MKRD_3
+# grep -n -i hostkey /system/etc/ssh/sshd_config; echo MK""RD_4
+2:HostKey /data/var/ssh/ssh_host_rsa_key
+3:HostKey /data/var/ssh/ssh_host_ed25519_key
+MKRD_4
+# ls -l /system/etc/ssh; echo MK""RD_5
+total 2
+-r--r--r--  1 root root 728 2026-12-13 05:09 sshd_config
+MKRD_5
+# ls -l /data/home/root/.ssh /data/home/root; echo MK""RD_6
+/data/home/root:
+total 0
+
+/data/home/root/.ssh:
+total 0
+-rw-r--r--  1 root root 94 2026-12-13 05:09 authorized_keys
+-rw-------  1 root root 39 2026-12-13 05:09 environment
+MKRD_6
+# touch /system/etc/ssh/.wtest; echo "system write test rc=$?"; ls -la /system/etc/ssh; echo MK""RD_7
+system write test rc=0
+total 18
+dr-xr-xr-x  2 root root 4096 2026-12-13 05:43 .
+drwxr-xr-x  7 root root 4096 2026-12-13 05:09 ..
+-rw-r--r--  1 root root    0 2026-12-13 05:43 .wtest
+-r--r--r--  1 root root  728 2026-12-13 05:09 sshd_config
+MKRD_7
+# rm -f /system/etc/ssh/.wtest; echo "cleanup rc=$?"; echo MK""RD_8
+cleanup rc=0
+MKRD_8
+# 
+# cp /system/etc/ssh/sshd_config /system/etc/ssh/sshd_config.orig; echo "backup rc=$?"; ls -l /system/etc/ssh; echo MK""RD_1
+backup rc=0
+total 4
+-r--r--r--  1 root root 728 2026-12-13 05:09 sshd_config
+-r--r--r--  1 root root 728 2026-12-13 05:44 sshd_config.orig
+MKRD_1
+# grep -v "ssh_host_rsa_key" /system/etc/ssh/sshd_config.orig > /dev/shmem/sshd_config.new; echo "filter rc=$?"; wc -l /system/etc/ssh/sshd_config.orig /dev/shmem/sshd_config.new; echo MK""RD_2
+filter rc=0
+     16 /system/etc/ssh/sshd_config.orig
+     15 /dev/shmem/sshd_config.new
+     31 total
+MKRD_2
+# cat /dev/shmem/sshd_config.new > /system/etc/ssh/sshd_config; echo "write rc=$?"; echo MK""RD_3
+write rc=0
+MKRD_3
+# chmod 444 /system/etc/ssh/sshd_config; ls -l /system/etc/ssh; echo MK""RD_4
+total 4
+-r--r--r--  1 root root 689 2026-12-13 05:44 sshd_config
+-r--r--r--  1 root root 728 2026-12-13 05:44 sshd_config.orig
+MKRD_4
+# diff /system/etc/ssh/sshd_config.orig /system/etc/ssh/sshd_config; echo "diff rc=$?"; echo MK""RD_5
+--- /system/etc/ssh/sshd_config.orig	2026-12-13 05:44:13.000000000 +0000
++++ /system/etc/ssh/sshd_config	2026-12-13 05:44:13.000000000 +0000
+@@ -1,5 +1,4 @@
+ Protocol 2
+-HostKey /data/var/ssh/ssh_host_rsa_key
+ HostKey /data/var/ssh/ssh_host_ed25519_key
+ Ciphers aes128-ctr,aes192-ctr,aes256-ctr
+ MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
+diff rc=1
+MKRD_5
+# grep -n -i hostkey /system/etc/ssh/sshd_config; echo MK""RD_6
+2:HostKey /data/var/ssh/ssh_host_ed25519_key
+MKRD_6
+# /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config 2>&1 | tail -8; echo "sshd -t finished"; echo MK""RD_7
+debug3: /system/etc/ssh/sshd_config:11 setting PermitUserEnvironment yes
+debug3: /system/etc/ssh/sshd_config:12 setting PidFile none
+debug3: /system/etc/ssh/sshd_config:13 setting Subsystem sftp /system/bin/sftp-server
+debug3: /system/etc/ssh/sshd_config:14 setting SshdSessionPath /system/bin/sshd-session
+debug3: /system/etc/ssh/sshd_config:15 setting SshdAuthPath /system/bin/sshd-auth
+debug1: private host key #0: ssh-ed25519 SHA256:9swABYEW8SYqkT0vX4mP6Ty1VKkAbdo3KgzKCtX5u94
+debug3: pack_config: d config len 690
+debug3: pack_config: done
+sshd -t finished
+MKRD_7
+# sync; sync; sleep 2; echo synced; echo MK""RD_8
+synced
+MKRD_8
+# 

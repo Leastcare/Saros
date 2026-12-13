@@ -1,0 +1,17 @@
+# build outputs
+qnx/build/
+*.o
+*.so
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.venv/
+# never commit VM images or core dumps
+*.core
+*.vmdk
+disk-qemu*
+ifs.bin
+# local run artefacts (copy what matters into evidence/)
+runs/

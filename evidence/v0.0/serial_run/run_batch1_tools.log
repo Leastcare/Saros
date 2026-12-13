@@ -1,0 +1,38 @@
+### connect, initial bytes: '\r\r\n# '
+
+### [1] uname -a
+uname -a; echo MK""RD_1
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+MKRD_1
+
+
+### [2] which base64 uudecode openssl sha256sum cksum sha256 toybox 2>&1
+# which base64 uudecode openssl sha256sum cksum sha256 toybox 2>&1; echo MK""RD_2
+/system/bin/base64
+/system/bin/uudecode
+/system/bin/openssl
+/system/bin/cksum
+/proc/boot/toybox
+MKRD_2
+
+
+### [3] toybox 2>&1 | tr ' ' '\n' | grep -E "base64|sha|uudecode|md5" | tr '\n' ' '; echo
+# toybox 2>&1 | tr ' ' '\n' | grep -E "base64|sha|uudecode|md5" | tr '\n' ' '; echo; echo MK""RD_3
+base64 md5sum sha1sum uudecode 
+MKRD_3
+
+### [4] ls -ld /data/home/root /dev/shmem /tmp 2>&1
+
+# ls -ld /data/home/root /dev/shmem /tmp 2>&1; echo MK""RD_4
+drwx--x---+ 3 root root 4096 2026-12-13 05:09 /data/home/root
+drwxrwxrwt  2 root root    0 2026-12-13 05:51 /dev/shmem
+lrwxrwxrwx  1 root root   13 2026-12-13 05:09 /tmp -> /data/var/tmp
+MKRD_4
+
+### [5] mount | grep -E "shmem|data"
+
+# mount | grep -E "shmem|data"; echo MK""RD_5
+/dev/hd0t179 on /data type qnx6 
+/dev/shmem on /dev/shmem type shmem 
+MKRD_5
+

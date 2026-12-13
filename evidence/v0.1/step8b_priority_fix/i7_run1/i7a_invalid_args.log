@@ -1,0 +1,35 @@
+
+### [1] /data/home/root/saros/saros-ctrl-v2 -H 999.1.1.1 -d 5; echo "exit=$?"
+/data/home/root/saros/saros-ctrl-v2 -H 999.1.1.1 -d 5; echo "exit=$?"; echo MK""RD_1
+saros-ctrl: invalid IPv4 host address '999.1.1.1'
+exit=2
+MKRD_1
+
+### [2] /data/home/root/saros/saros-ctrl-v2 -H notanip -d 5; echo "exit=$?"
+
+# /data/home/root/saros/saros-ctrl-v2 -H notanip -d 5; echo "exit=$?"; echo MK""RD_2
+saros-ctrl: invalid IPv4 host address 'notanip'
+exit=2
+MKRD_2
+
+### [3] /data/home/root/saros/saros-ctrl-v2 -p 0; echo "exit=$?"
+
+# /data/home/root/saros/saros-ctrl-v2 -p 0; echo "exit=$?"; echo MK""RD_3
+usage: saros-ctrl [-H host] [-p port] [-r rate_hz 1..1000] [-d duration_s] [-P prio 1..253]
+exit=2
+MKRD_3
+
+### [4] /data/home/root/saros/saros-ctrl-v2 -r 0; echo "exit=$?"
+
+# /data/home/root/saros/saros-ctrl-v2 -r 0; echo "exit=$?"; echo MK""RD_4
+usage: saros-ctrl [-H host] [-p port] [-r rate_hz 1..1000] [-d duration_s] [-P prio 1..253]
+exit=2
+MKRD_4
+
+### [5] /data/home/root/saros/saros-ctrl-v2 -d 5 extra_arg; echo "exit=$?"
+
+# /data/home/root/saros/saros-ctrl-v2 -d 5 extra_arg; echo "exit=$?"; echo MK""RD_5
+usage: saros-ctrl [-H host] [-p port] [-r rate_hz 1..1000] [-d duration_s] [-P prio 1..253]
+exit=2
+MKRD_5
+

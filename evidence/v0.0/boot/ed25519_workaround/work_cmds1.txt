@@ -1,0 +1,8 @@
+uname -a
+mount | grep -E "system|data"
+which sed grep cp cat sync chmod
+grep -n -i hostkey /system/etc/ssh/sshd_config
+ls -l /system/etc/ssh
+ls -l /data/home/root/.ssh /data/home/root
+touch /system/etc/ssh/.wtest; echo "system write test rc=$?"; ls -la /system/etc/ssh
+rm -f /system/etc/ssh/.wtest; echo "cleanup rc=$?"

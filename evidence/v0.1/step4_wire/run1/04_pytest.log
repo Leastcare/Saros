@@ -1,0 +1,209 @@
+== U1 + U2 + U3: pytest ==
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/agnib/saros-venv/bin/python
+hypothesis profile 'default'
+rootdir: /home/agnib/saros/host
+plugins: hypothesis-6.173.2
+collecting ... collected 16 items
+
+tests/test_wire_props.py::test_sizes_and_formats PASSED
+tests/test_wire_props.py::test_offsets PASSED
+tests/test_wire_props.py::test_u1_state_roundtrip PASSED
+tests/test_wire_props.py::test_u1_command_roundtrip PASSED
+tests/test_wire_props.py::test_u1_state_bytes_roundtrip FAILED
+tests/test_wire_props.py::test_u1_command_bytes_roundtrip FAILED
+tests/test_wire_props.py::test_u2_state_bad_magic PASSED
+tests/test_wire_props.py::test_u2_command_bad_magic PASSED
+tests/test_wire_props.py::test_u2_state_bad_size PASSED
+tests/test_wire_props.py::test_u2_command_bad_size PASSED
+tests/test_wire_props.py::test_u2_swapped_magic PASSED
+tests/test_wire_xlang.py::test_u3_state_encode_c_equals_python FAILED
+tests/test_wire_xlang.py::test_u3_command_encode_c_equals_python FAILED
+tests/test_wire_xlang.py::test_u3_python_bytes_decoded_by_c U3 decode: 1002 SRST + 1002 SRCM Python-encoded packets decoded identically by C
+PASSED
+tests/test_wire_xlang.py::test_u3_arbitrary_bytes_same_decode FAILED
+tests/test_wire_xlang.py::test_u3_rejection_codes_match FAILED
+
+=================================== FAILURES ===================================
+________________________ test_u1_state_bytes_roundtrip _________________________
+
+    @settings(max_examples=N)
+>   @given(st.binary(min_size=96, max_size=96))
+                   ^^^
+
+tests/test_wire_props.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x81\x7f\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+
+    @settings(max_examples=N)
+    @given(st.binary(min_size=96, max_size=96))
+    def test_u1_state_bytes_roundtrip(body):
+        b = b"SRST" + body
+>       assert wire.encode_state(wire.decode_state(b)) == b
+E       AssertionError: assert b'SRST\x00\x0...0\x00\x00\x00' == b'SRST\x00\x0...0\x00\x00\x00'
+E         
+E         At index 86 diff: b'\xc1' != b'\x81'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (b'SRST\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+E            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+E            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'...
+E         
+E         ...Full output truncated, use '-vv' to show
+E       Failing test case: test_u1_state_bytes_roundtrip(
+E           body=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x81\x7f\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00',
+E       )
+
+tests/test_wire_props.py:72: AssertionError
+_______________________ test_u1_command_bytes_roundtrip ________________________
+
+    @settings(max_examples=N)
+>   @given(st.binary(min_size=60, max_size=60))
+                   ^^^
+
+tests/test_wire_props.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x80\x7f'
+
+    @settings(max_examples=N)
+    @given(st.binary(min_size=60, max_size=60))
+    def test_u1_command_bytes_roundtrip(body):
+        b = b"SRCM" + body
+>       assert wire.encode_command(wire.decode_command(b)) == b
+E       AssertionError: assert b'SRCM\x00\x0...0\x01\xc0\x7f' == b'SRCM\x00\x0...0\x01\x80\x7f'
+E         
+E         At index 62 diff: b'\xc0' != b'\x80'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (b'SRCM\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+E            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+E            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'...
+E         
+E         ...Full output truncated, use '-vv' to show
+E       Failing test case: test_u1_command_bytes_roundtrip(
+E           body=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x80\x7f',
+E       )
+
+tests/test_wire_props.py:79: AssertionError
+_____________________ test_u3_state_encode_c_equals_python _____________________
+
+    def test_u3_state_encode_c_equals_python():
+        cases = state_cases()
+        lines = ["ES %d %d %s %d %d" % (s, t, " ".join("%08x" % x for x in fb), ep, fl) for s, t, fb, ep, fl in cases]
+        out = run_c(lines)
+        mism = 0
+        for c, hexout in zip(cases, out):
+            py = py_state_bytes(c)
+            # also through the high-level API where values are not NaN (NaN != NaN breaks dataclass equality only)
+            assert bytes.fromhex(hexout) == py
+            st = wire.decode_state(py)
+>           assert wire.encode_state(st) == py
+E           AssertionError: assert b'SRSTs\xbd\x...c\xae\xcc\xf7' == b'SRSTs\xbd\x...c\xae\xcc\xf7'
+E             
+E             At index 62 diff: b'\xe5' != b'\xa5'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               (b'SRSTs\xbd\xa2H\xe3\xef\xc3Z\xd2\xc29I\x95\xf6\xe5\xe0O\xc6Ox\x9a^\x89v'
+E                b'f4\xec\x97\xf05F\x05\x82\x94\x995T\xa1\xb3\x97\x00\x00\x00\x00-w\xcf\xe0'
+E             -  b'\x00\x00\x80\xbf\x04\xe9\xfd\x83\xa5\xa5\xa5\x7f\x00\x00\x00\x00'...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests/test_wire_xlang.py:89: AssertionError
+____________________ test_u3_command_encode_c_equals_python ____________________
+
+    def test_u3_command_encode_c_equals_python():
+        cases = cmd_cases()
+        lines = ["EC %d %d %d %d %d %d %s" % (cy, es, tc, ov, mi, fl, " ".join("%08x" % x for x in fb)) for cy, es, tc, ov, mi, fl, fb in cases]
+        out = run_c(lines)
+        for c, hexout in zip(cases, out):
+            py = py_cmd_bytes(c)
+            assert bytes.fromhex(hexout) == py
+>           assert wire.encode_command(wire.decode_command(py)) == py
+E           AssertionError: assert b'SRCM\x961\x...x7f\x18cj\x92' == b'SRCM\x961\x...x7f\x18cj\x92'
+E             
+E             At index 58 diff: b'\xe5' != b'\xa5'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               (b'SRCM\x961\x8f\x17r\xe5\x00N\xc2\x83\x97W`\xf1\x80\x12Fo\xa9\xe1>\x08\xb9\t'
+E                b't\xbb\x12=\r\xa6=*z \x8e\xf5\x1f\xaa\xd6\x14\xa8[\xf8\x8d\x00\x00\xc0\x7f'
+E             -  b'\x00\x00\x00\x80\xa5\xa5\xa5\x7f\x18cj\x92')...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests/test_wire_xlang.py:102: AssertionError
+_____________________ test_u3_arbitrary_bytes_same_decode ______________________
+
+    def test_u3_arbitrary_bytes_same_decode():
+        r = random.Random(SEED + 2)
+        st_pk = [b"SRST" + bytes(r.getrandbits(8) for _ in range(96)) for _ in range(300)]
+        cm_pk = [b"SRCM" + bytes(r.getrandbits(8) for _ in range(60)) for _ in range(300)]
+        out = run_c(["DS " + p.hex() for p in st_pk] + ["DC " + p.hex() for p in cm_pk])
+        for p, o in zip(st_pk, out[:300]):
+            s = wire.decode_state(p)
+            exp = "OK %d %d %s %d %d" % (s.sim_step, s.sim_time_ns,
+                                         " ".join("%08x" % bits(x) for x in s.q + s.qd + s.target), s.episode_id, s.flags)
+            # float bit patterns through Python struct are preserved for NaN payloads? compare to raw bytes instead
+            raw = " ".join("%08x" % struct.unpack_from("<I", p, 20 + 4 * i)[0] for i in range(18))
+            assert o.split()[3:21] == raw.split()
+            assert o.split()[:3] == exp.split()[:3] and o.split()[21:] == exp.split()[21:]
+        for p, o in zip(cm_pk, out[300:]):
+            c = wire.decode_command(p)
+            raw = " ".join("%08x" % struct.unpack_from("<I", p, 40 + 4 * i)[0] for i in range(6))
+            head = "OK %d %d %d %d %d %d" % (c.cycle, c.echo_sim_step, c.t_cycle_ns, c.loop_overrun_us, c.missed_state_total, c.flags)
+            assert o == head + " " + raw
+>           assert wire.encode_command(c) == p
+E           AssertionError: assert b'SRCM\x14_)-...\x1d\x9c\x18[' == b'SRCM\x14_)-...\x1d\x9c\x18['
+E             
+E             At index 54 diff: b'\xda' != b'\x9a'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               (b'SRCM\x14_)-\x1f\xc7\xbb\xff\x93\x7fC5\xce\xaa\x14\xdbO@\xf0r|$*8\xe6\xf0cO'
+E             -  b'\xfa\xc2G^l\x9bQ1\x18`A\\\\\xf3\x98\x94\x94\xd2\x96\xb11\xfb\x9a\xff\xdek4e'
+E             ?                                                                  ^...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests/test_wire_xlang.py:137: AssertionError
+________________________ test_u3_rejection_codes_match _________________________
+
+    def test_u3_rejection_codes_match():
+        good_s = py_state_bytes(state_cases()[5])
+        good_c = py_cmd_bytes(cmd_cases()[5])
+        lines, expect = [], []
+        for n in (0, 1, 4, 63, 65, 99, 101, 128):
+            lines.append("DS " + (good_s + b"\0" * 40)[:n].hex())
+            expect.append("ERR -1")
+            lines.append("DC " + (good_c + b"\0" * 80)[:n].hex())
+            expect.append("ERR -1")
+        for m in (b"SRCM", b"srst", b"\0\0\0\0", b"DRST"):
+            lines.append("DS " + (m + good_s[4:]).hex())
+            expect.append("ERR -2")
+        for m in (b"SRST", b"srcm", b"\xff\xff\xff\xff", b"DRCM"):
+            lines.append("DC " + (m + good_c[4:]).hex())
+            expect.append("ERR -2")
+        out = run_c(lines)
+>       assert out == expect
+E       AssertionError: assert ['BADLINE', '...'ERR -1', ...] == ['ERR -1', 'E...'ERR -1', ...]
+E         
+E         At index 0 diff: 'BADLINE' != 'ERR -1'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         -     'ERR -1',
+E         -     'ERR -1',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_wire_xlang.py:157: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_wire_props.py::test_u1_state_bytes_roundtrip - AssertionErr...
+FAILED tests/test_wire_props.py::test_u1_command_bytes_roundtrip - AssertionE...
+FAILED tests/test_wire_xlang.py::test_u3_state_encode_c_equals_python - Asser...
+FAILED tests/test_wire_xlang.py::test_u3_command_encode_c_equals_python - Ass...
+FAILED tests/test_wire_xlang.py::test_u3_arbitrary_bytes_same_decode - Assert...
+FAILED tests/test_wire_xlang.py::test_u3_rejection_codes_match - AssertionErr...
+========================= 6 failed, 10 passed in 2.71s =========================
+exit code: 1

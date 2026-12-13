@@ -1,0 +1,4 @@
+README sha256 at check time: 728eb77847e8459efd9298f8a65514d9af50863a5e26b0489ea7a0cba6afb67c
+blocks: 6; started 2026-12-13T11:28:22+00:00
+blocks exit code: 126; finished 2026-12-13T11:28:29+00:00
+qemu processes after check: 0

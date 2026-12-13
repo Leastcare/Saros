@@ -1,0 +1,4 @@
+# date: 2026-12-13T05:46:31+00:00
+# command: ssh -p 2222 -i /home/agnib/.ssh/id_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/home/agnib/logs/known_hosts_qnx root@127.0.0.1 uname -a
+# ssh exit code: 255
+# stdout:

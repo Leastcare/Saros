@@ -1,0 +1,5 @@
+(/system/bin/sshd -D -e -f /system/etc/ssh/sshd_config > /dev/shmem/sshd_manual2.log 2>&1 &); sleep 5; echo "--- sshd_manual2.log ---"; cat /dev/shmem/sshd_manual2.log; echo "--- sshd running? ---"; pidin arg | grep sshd
+@40 /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config 2>&1 | tail -40
+@60 LD_DEBUG=libs /system/bin/sshd -ddd -t -f /system/etc/ssh/sshd_config > /dev/shmem/ld3.log 2>&1; wc -l /dev/shmem/ld3.log; grep -n -E "^debug|^sshd|dlopen|Memory" /dev/shmem/ld3.log | tail -30
+@30 grep -n -B6 'dlopen("/proc/boot/libcrypto' /dev/shmem/ld3.log | tail -30
+ls -la /data/var/dumper

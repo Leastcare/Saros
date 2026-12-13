@@ -1,0 +1,51 @@
+### connect, initial bytes: '\r\r\n# '
+
+### [1] base64 -d /data/home/root/hello.b64 > /data/home/root/hello; echo "base64 -d rc=$?"
+base64 -d /data/home/root/hello.b64 > /data/home/root/hello; echo "base64 -d rc=$?"; echo MK""RD_1
+base64 -d rc=0
+MKRD_1
+
+### [2] ls -l /data/home/root/hello
+
+# ls -l /data/home/root/hello; echo MK""RD_2
+-rw-r--r--  1 root root 9176 2026-12-13 05:52 /data/home/root/hello
+MKRD_2
+
+
+### [3] openssl dgst -sha256 /data/home/root/hello; echo "openssl rc=$?"
+# openssl dgst -sha256 /data/home/root/hello; echo "openssl rc=$?"; echo MK""RD_3
+SHA2-256(/data/home/root/hello)= 095ee69618ffab158e7c4c7ae260f1c3cb08dcd900048708b1c78d2babf26d51
+openssl rc=0
+MKRD_3
+
+### [4] sha1sum /data/home/root/hello
+
+# sha1sum /data/home/root/hello; echo MK""RD_4
+ffc52c4ad0416efcaf9410c0f79774607f95b32f  /data/home/root/hello
+MKRD_4
+
+
+### [5] md5sum /data/home/root/hello
+# md5sum /data/home/root/hello; echo MK""RD_5
+5c98e990eb37a3af6ee607ce1b26de12  /data/home/root/hello
+MKRD_5
+
+
+### [6] chmod 755 /data/home/root/hello; ls -l /data/home/root/hello
+# chmod 755 /data/home/root/hello; ls -l /data/home/root/hello; echo MK""RD_6
+-rwxr-xr-x  1 root root 9176 2026-12-13 05:52 /data/home/root/hello
+MKRD_6
+
+
+### [7] /data/home/root/hello; echo "hello exit code=$?"
+# /data/home/root/hello; echo "hello exit code=$?"; echo MK""RD_7
+Hello from QNX!
+hello exit code=0
+MKRD_7
+
+
+### [8] uname -a
+# uname -a; echo MK""RD_8
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+MKRD_8
+

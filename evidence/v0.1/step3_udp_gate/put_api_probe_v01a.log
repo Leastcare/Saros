@@ -1,0 +1,29 @@
+# put qnx/build/upload/api_probe -> /data/home/root/saros/api_probe, 10152 bytes, sha256 5335aa83c59c77bf4f67e14b1891b34f4715acef22d0f1b493d161213389ee48, 179 base64 lines
+
+### [1] rm -f '/data/home/root/saros/api_probe.b64' '/data/home/root/saros/api_probe'; : > '/data/home/root/saros/api_probe.b64'
+rm -f '/data/home/root/saros/api_probe.b64' '/data/home/root/saros/api_probe'; : > '/data/home/root/saros/api_probe.b64'; echo MK""RD_1
+MKRD_1
+
+# upload lines sent: 179, console timeouts: 0
+
+### [181] base64 -d '/data/home/root/saros/api_probe.b64' > '/data/home/root/saros/api_probe'; echo decode_rc=$?; rm -f '/data/home/root/saros/api_probe.b64'
+
+# base64 -d '/data/home/root/saros/api_probe.b64' > '/data/home/root/saros/api_probe'; echo decode_rc=$?; rm -f '/data/home/root/saros/api_probe.b64'; echo MK""RD_181
+decode_rc=0
+MKRD_181
+
+
+### [182] chmod 755 '/data/home/root/saros/api_probe'; ls -l '/data/home/root/saros/api_probe'
+# chmod 755 '/data/home/root/saros/api_probe'; ls -l '/data/home/root/saros/api_probe'; echo MK""RD_182
+-rwxr-xr-x  1 root root 10152 2026-12-13 07:36 /data/home/root/saros/api_probe
+MKRD_182
+
+### [183] openssl dgst -sha256 '/data/home/root/saros/api_probe'
+
+# openssl dgst -sha256 '/data/home/root/saros/api_probe'; echo MK""RD_183
+SHA2-256(/data/home/root/saros/api_probe)= 5335aa83c59c77bf4f67e14b1891b34f4715acef22d0f1b493d161213389ee48
+MKRD_183
+
+# host sha256  5335aa83c59c77bf4f67e14b1891b34f4715acef22d0f1b493d161213389ee48
+# guest sha256 5335aa83c59c77bf4f67e14b1891b34f4715acef22d0f1b493d161213389ee48
+# RESULT MATCH

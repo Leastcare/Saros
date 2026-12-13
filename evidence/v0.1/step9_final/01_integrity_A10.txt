@@ -1,0 +1,52 @@
+# SAROS v0.1 final integrity audit (A10), 2026-12-13T11:41:36+00:00
+## 1. VM images
+OK    qnxvm_pristine: all files match its SHA256SUMS (3 files)
+OK    qnxvm_boot2_preserved: all files match its SHA256SUMS (2 files)
+OK    qnxvm_ed25519_preserved: all files match its SHA256SUMS (2 files)
+OK    qnxvm_serialrun_preserved: all files match its SHA256SUMS (2 files)
+OK    qnxvm_pristine hashes == evidence/v0.0/boot/pristine_image_SHA256SUMS.txt
+OK    qnxvm_boot2_preserved hashes == evidence/v0.0/boot/diagnosis/boot2_preserved_disk_SHA256SUMS.txt
+OK    qnxvm_ed25519_preserved hashes == evidence/v0.0/boot/ed25519_workaround/ed25519_preserved_disk_SHA256SUMS.txt
+OK    qnxvm_serialrun_preserved hashes == evidence/v0.0/serial_run/serialrun_preserved_disk_SHA256SUMS.txt
+INFO  ifs.bin sha256 aa9d9bbd5f4b88d5b58cafad0bb1050e3fcc751a181598f2f58e839a2fcbfbe5 (v0.0 build: aa9d9bbd...fbe5)
+INFO  working copy ~/qnxvm_v01 (booted in steps 2-9 by design, not protected): disk-qemu disk-qemu.vmdk ifs.bin 
+## 2. Windows originals and copied documents
+OK    evidence/v0.0 identical to Windows originals (106 files)
+OK    docs/context: 15 copied files identical to Windows Context/ (PROGRESS_CONTEXT.md excluded: maintained copy)
+OK    docs/context_root_legacy: 13 files identical to Windows root *.md
+OK    docs/spec: 3 files identical to Windows .kiro/specs/demo-recorder/
+OK    Windows original PROGRESS_CONTEXT.md unchanged (frozen sha256 38bc6b79...ccf4a)
+OK    no C:\Users\agnib\.wslconfig (none existed before; not created)
+## 3. Vendored SO-101 model
+OK    staging clone HEAD = 526cc497b73413ecd990200b926be9357c6e6b26
+OK    third_party/so101 file set == upstream (26 files)
+OK    third_party/so101: every file byte-identical to upstream blob @ 526cc497
+## 4. Historical evidence (repo)
+OK    no tracked evidence file modified since step 8b staging (INDEX.md excluded: it is updated in step 9)
+OK    no tracked evidence file deleted (323 tracked)
+INFO  evidence/v0.1/INDEX.md modified in working tree: no
+OK    step6 I1 run1 data == recorded hashes
+OK    step8 I5 run2 data == recorded hashes
+OK    failed and superseded runs still present (step4 run1/run2, step7 run1, step8 i5_run1, step8b deploy_attempt1, step9 readme_check attempt 1): checked by the dir list above
+## 5. Code, scripts, packet formats
+OK    no tracked code/script/licence file modified since step 8b staging
+INFO  new untracked files: scripts/step9_integrity.sh scripts/step9_readme_check.sh scripts/step9_venv_check.sh 
+INFO  new untracked evidence files: step9_final 34, step6_i1/step9_readme 12
+OK    packet format sizes SRST/SRCM = 100 64 bytes
+OK    wire.py format strings unchanged
+INFO  bf90471b04485739...  qnx/common/saros_wire.h (staged blob 586412e2fe23)
+INFO  87a3f46cb043ff21...  qnx/common/saros_wire.c (staged blob dfe32fac2d98)
+INFO  63e8cbeaa6438193...  host/saros/wire.py (staged blob 501161a2cfa7)
+INFO  80e08b0ebc2b5b6a...  qnx/common/saros_limits.h (staged blob e4cf3c4c3968)
+INFO  76b57380aa7ce6d6...  qnx/common/saros_clamp.h (staged blob f1303d476bcc)
+INFO  f34a2a966f19dab8...  qnx/common/saros_clamp.c (staged blob 0d262b1467ca)
+INFO  01b59d18baa494fc...  host/saros/limits.py (staged blob 1a75cc28975b)
+INFO  e89ebf1b142a6c98...  qnx/ctrl/saros_ctrl.c (staged blob 0c8b4697ee52)
+## 6. README checked blocks unchanged since they were run
+OK    README checked blocks == blocks run in readme_check_attempt2
+## 7. Processes
+OK    no QEMU running
+OK    UDP 50000 free
+## 8. Git
+INFO  commits: 0; user.name: (not set); user.email: (not set)
+## Summary: 28 OK, 0 FAIL

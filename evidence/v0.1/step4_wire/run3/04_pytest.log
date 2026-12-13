@@ -1,0 +1,35 @@
+== U1 + U2 + U3: pytest ==
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/agnib/saros-venv/bin/python
+hypothesis profile 'default'
+rootdir: /home/agnib/saros/host
+plugins: hypothesis-6.173.2
+collecting ... collected 19 items
+
+tests/test_wire_props.py::test_sizes_and_formats PASSED
+tests/test_wire_props.py::test_offsets PASSED
+tests/test_wire_props.py::test_u1_state_roundtrip PASSED
+tests/test_wire_props.py::test_u1_command_roundtrip PASSED
+tests/test_wire_props.py::test_u1_state_bytes_roundtrip PASSED
+tests/test_wire_props.py::test_u1_command_bytes_roundtrip PASSED
+tests/test_wire_props.py::test_snan_strategy_is_signaling PASSED
+tests/test_wire_props.py::test_u1_snan_state_python_sets_only_quiet_bit PASSED
+tests/test_wire_props.py::test_u1_snan_command_python_sets_only_quiet_bit PASSED
+tests/test_wire_props.py::test_u2_state_bad_magic PASSED
+tests/test_wire_props.py::test_u2_command_bad_magic PASSED
+tests/test_wire_props.py::test_u2_state_bad_size PASSED
+tests/test_wire_props.py::test_u2_command_bad_size PASSED
+tests/test_wire_props.py::test_u2_swapped_magic PASSED
+tests/test_wire_xlang.py::test_u3_state_encode_c_equals_python U3 SRST encode: 1002 cases, C bytes == Python bytes for all; Python API re-encode bit-exact for 749 (253 cases with a signaling NaN excluded from re-encode only)
+PASSED
+tests/test_wire_xlang.py::test_u3_command_encode_c_equals_python U3 SRCM encode: 1002 cases, C bytes == Python bytes for all; Python API re-encode bit-exact for 897 (105 cases with a signaling NaN excluded from re-encode only)
+PASSED
+tests/test_wire_xlang.py::test_u3_python_bytes_decoded_by_c U3 decode: 1002 SRST + 1002 SRCM Python-encoded packets decoded identically by C
+PASSED
+tests/test_wire_xlang.py::test_u3_arbitrary_bytes_same_decode U3 arbitrary bytes: 300 SRST + 300 SRCM random packets decoded identically by C and Python
+PASSED
+tests/test_wire_xlang.py::test_u3_rejection_codes_match U3 rejection: 24 bad packets rejected by C (expected codes) and Python (WireError)
+PASSED
+
+============================== 19 passed in 1.89s ==============================
+exit code: 0

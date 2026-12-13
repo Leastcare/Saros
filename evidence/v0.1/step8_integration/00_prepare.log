@@ -1,0 +1,13 @@
+2026-12-13T10:10:15+00:00
+saros-ctrl (built) sha256: e34267b91ce4cf6550602a109e7b27ae63d189cfcf02ee025f06ed40c1bf1e8b (step 7: e34267b91ce4cf65...bf1e8b)
+upload copy (stripped) sha256: c374eb584812ef97375c6937b3f060754d5aefd2ecae8e817f70ced410b27722, 18344 bytes
+qnx/build/upload/saros-ctrl: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=ecd3b411694844576505ec6ca9fee9b2, stripped
+pristine:
+ifs.bin: OK
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_v01 present: disk-qemu disk-qemu.vmdk ifs.bin 
+no qemu running
+UDP 50000-50009 free
+TCP 2222 free
+no v01b artefacts

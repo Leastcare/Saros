@@ -1,0 +1,29 @@
+# put qnx/build/upload/udp_probe -> /data/home/root/saros/udp_probe, 10152 bytes, sha256 3f4a0cf2a972a465a699a678f58b83e2daabefce68ec39acaba801cbfbb10ee1, 179 base64 lines
+
+### [1] rm -f '/data/home/root/saros/udp_probe.b64' '/data/home/root/saros/udp_probe'; : > '/data/home/root/saros/udp_probe.b64'
+rm -f '/data/home/root/saros/udp_probe.b64' '/data/home/root/saros/udp_probe'; : > '/data/home/root/saros/udp_probe.b64'; echo MK""RD_1
+MKRD_1
+
+# upload lines sent: 179, console timeouts: 0
+
+### [181] base64 -d '/data/home/root/saros/udp_probe.b64' > '/data/home/root/saros/udp_probe'; echo decode_rc=$?; rm -f '/data/home/root/saros/udp_probe.b64'
+
+# base64 -d '/data/home/root/saros/udp_probe.b64' > '/data/home/root/saros/udp_probe'; echo decode_rc=$?; rm -f '/data/home/root/saros/udp_probe.b64'; echo MK""RD_181
+decode_rc=0
+MKRD_181
+
+
+### [182] chmod 755 '/data/home/root/saros/udp_probe'; ls -l '/data/home/root/saros/udp_probe'
+# chmod 755 '/data/home/root/saros/udp_probe'; ls -l '/data/home/root/saros/udp_probe'; echo MK""RD_182
+-rwxr-xr-x  1 root root 10152 2026-12-13 07:36 /data/home/root/saros/udp_probe
+MKRD_182
+
+### [183] openssl dgst -sha256 '/data/home/root/saros/udp_probe'
+
+# openssl dgst -sha256 '/data/home/root/saros/udp_probe'; echo MK""RD_183
+SHA2-256(/data/home/root/saros/udp_probe)= 3f4a0cf2a972a465a699a678f58b83e2daabefce68ec39acaba801cbfbb10ee1
+MKRD_183
+
+# host sha256  3f4a0cf2a972a465a699a678f58b83e2daabefce68ec39acaba801cbfbb10ee1
+# guest sha256 3f4a0cf2a972a465a699a678f58b83e2daabefce68ec39acaba801cbfbb10ee1
+# RESULT MATCH

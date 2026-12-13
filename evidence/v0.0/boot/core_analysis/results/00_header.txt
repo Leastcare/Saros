@@ -1,0 +1,4 @@
+﻿# Core analysis summary, generated 2026-12-13T06:22:34+00:00
+# gdb: GNU gdb (qnx800-sdp805-6-ga15c31-dev) 14.2
+# sshd, sshd-session, sshd-auth in the guest are bit-identical to SDP target copies (see guest_bin_vs_sdp.txt)
+

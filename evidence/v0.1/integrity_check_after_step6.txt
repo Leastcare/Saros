@@ -1,0 +1,19 @@
+# integrity check after step 6, 2026-12-13T09:38:46+00:00
+qnxvm_pristine:
+ifs.bin: OK
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_boot2_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_ed25519_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+qnxvm_serialrun_preserved:
+disk-qemu: OK
+disk-qemu.vmdk: OK
+evidence/v0.0 identical to Windows originals (106 files)
+Windows original PROGRESS_CONTEXT.md sha256 38bc6b7926051f52b02dff5c09dcc4d8d58f322ceab916d7bcdb7e74597ccf4a (frozen: 38bc6b79…ccf4a)
+third_party/so101 still identical to upstream 526cc497
+earlier evidence dirs present: 6/6
+no QEMU running: 0 processes; port 50000 listeners: 0
