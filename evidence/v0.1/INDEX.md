@@ -4,7 +4,7 @@ Labels: [T] tested on this machine, [V] verified in installed headers/docs, [R] 
 
 | Step | Status | Evidence |
 |---|---|---|
-| 1. Repo `~/saros`, docs and v0.0 evidence **copied** (originals untouched, byte-identical), Apache-2.0 LICENSE, README/NOTICE, git init | Done [T]. **Not committed:** no git identity configured | `integrity_check_after_step3.txt` |
+| 1. Repo `~/saros`, docs and v0.0 evidence **copied** (originals untouched, byte-identical), Apache-2.0 LICENSE, README/NOTICE, git init | Done [T]. ~~**Not committed:** no git identity configured~~ Committed 13 Dec ~20:04 IST (see "Repository checkpoint" below) | `integrity_check_after_step3.txt` |
 | 2. QNX API verification against SDP 8.0 headers + qcc build + guest run | Done [V][T][R] | `api_verification.md`, `api_headers.txt`, `build_api_probe.log` |
 | 3. Guest → host UDP gate | **PASS** [T]: 100/100 echoed | `step3_udp_gate/RESULT.md` |
 | 4. Wire format SRST (100 B) / SRCM (64 B), C + Python; tests U1, U2, U3, U7 | **Done [T]**: run3 C 2502/2502, pytest 19/19, qcc compile OK. run1/run2 failures kept and explained | `step4_wire/RESULT.md`, `step4_wire/run1..run3/` |
@@ -30,5 +30,18 @@ Labels: [T] tested on this machine, [V] verified in installed headers/docs, [R] 
 Standing limitations: the QNX-run controller log is packet-derived and labelled non-independent, so two-sided P3 is not claimed as independently verified for QNX runs. All timing is QEMU TCG emulation and varies from run to run. SSH is unresolved.
 
 *Superseded by the table above (step 9):* Acceptance criteria status (plan section 9): A1–A9 met (~~A8 not met~~ met after the step 8b priority fix). A10, A11 not yet done. The QNX-run controller log is packet-derived and labelled non-independent.
+
+## Repository checkpoint (added 13 Dec 2026, ~20:15 IST)
+
+| Item | Value |
+|---|---|
+| First commit | `33db2de2b0c8e66c8bebe978fccab7b0e729545c`, "Initial SAROS v0.1: QNX robotic control and integration evidence", 13 Dec 2026 14:34:59 UTC (~20:04 IST). 522 files, all mode 100644; its tree equals the audited staged index (mode, blob and path for every entry) |
+| Follow-up commit | Docs only (this file and `docs/context/PROGRESS_CONTEXT.md`): "docs: record initial v0.1 commit and repository setup" |
+| Branch | `main` |
+| Remote | `origin` = `https://github.com/Leastcare/Saros.git`. **Not pushed yet** |
+| Git identity | Agnibha Paul `<245373298+Leastcare@users.noreply.github.com>`, configured **repo-local only** (`git config --local`); global git config not set or changed |
+| Before the commit | Staging audit found no private keys, tokens, credentials, ELF binaries, VM images or core dumps. 139 copied files (`evidence/v0.0` 106, `docs/` 33) restaged from 100755 to 100644 with contents and blob ids unchanged. Integrity re-check: `evidence/v0.0` and copied docs byte-identical to the Windows originals; VM image, SO-101 and run-data hashes OK |
+
+The step 9 integrity audit and manifest describe the tree before these commits. Their "no commit yet" baseline statements remain correct for that time and are left unchanged.
 
 ~~Acceptance criteria status (plan section 9): A1, A2, A3, A4, A5, **A6, A7, A9** met. **A8 not met** (priority 10 instead of 50 at run time). A10, A11 not yet done.~~ (superseded by step 8b)

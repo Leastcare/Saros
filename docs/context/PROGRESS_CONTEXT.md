@@ -26,18 +26,18 @@
 ## 1. Current state (overwrite to keep current)
 | Item | State |
 |---|---|
-| Last updated | 13 Dec 2026, ~17:20 IST (step 9), by Kiro (SAROS chat). **This repo copy (`~/saros/docs/context/PROGRESS_CONTEXT.md`) is the maintained one from 13 Dec ~13:40 IST; the Windows original `C:\QNX HACKATHON\Context\PROGRESS_CONTEXT.md` is frozen as of ~12:00 IST** |
+| Last updated | ~~13 Dec 2026, ~17:20 IST (step 9)~~ 13 Dec 2026, ~20:15 IST (git checkpoint), by Kiro (SAROS chat). **This repo copy (`~/saros/docs/context/PROGRESS_CONTEXT.md`) is the maintained one from 13 Dec ~13:40 IST; the Windows original `C:\QNX HACKATHON\Context\PROGRESS_CONTEXT.md` is frozen as of ~12:00 IST** |
 | Project name | **SAROS** (QNX-based real-time robotic control and synchronized data recording; "Every Cycle. Every Action. Accounted For."). Formerly "Demo Recorder" |
-| Current milestone | **v0.1 (Phase 1) done: steps 1–9; A1–A11 met** (`evidence/v0.1/INDEX.md`). QNX saros-ctrl (priority-fixed) in QEMU drove the MuJoCo SO-101 for 60 s at 100 Hz at SCHED_FIFO 50 (pidin 50f, 6000/6000 in-process checks): verify_run PASS on all six joints, error paths PASS. Step 9: final integrity audit 28 OK / 0 FAIL; the README build/run procedure was run end to end from the README (attempt 2) and passed. QNX-run controller log is packet-derived (non-independent). Not committed. v0.0 achieved for boot and execution; SSH unresolved. Phase 2 not started |
+| Current milestone | **v0.1 (Phase 1) done: steps 1–9; A1–A11 met** (`evidence/v0.1/INDEX.md`). QNX saros-ctrl (priority-fixed) in QEMU drove the MuJoCo SO-101 for 60 s at 100 Hz at SCHED_FIFO 50 (pidin 50f, 6000/6000 in-process checks): verify_run PASS on all six joints, error paths PASS. Step 9: final integrity audit 28 OK / 0 FAIL; the README build/run procedure was run end to end from the README (attempt 2) and passed. QNX-run controller log is packet-derived (non-independent). ~~Not committed.~~ **Committed** 13 Dec ~20:04 IST as `33db2de2b0c8e66c8bebe978fccab7b0e729545c` (branch `main`); not pushed. v0.0 achieved for boot and execution; SSH unresolved. Phase 2 not started |
 | Deadline | 16 Dec 2026 00:30 IST (15 Dec 2:00 PM ET); internal freeze 15 Dec 18:00 IST |
 | QNX licence | Non-commercial QNX SDP 8.0 licence deployed (user-confirmed) |
 | QNX SDP 8.0 | Installed at `/home/agnib/qnx800` in WSL distro `Ubuntu-24.04` |
 | WSL2 Ubuntu | `Ubuntu-24.04` (24.04.5) used for the project. Default distro `Ubuntu` is 26.04.1 and is not used or modified |
 | QEMU QNX image | Built with `mkqnximage`; pristine copy `~/qnxvm_pristine/` (SHA256SUMS). Boots under QEMU 8.2.2 TCG `--cpu max` |
 | Guest access | **Serial console** on a host-local Unix socket works. **SSH does not work** (sshd SIGSEGV; root cause identified as a QEMU 8.2.2 TCG bug, fix not applied) |
-| Repository | Local git repo `~/saros` (WSL `Ubuntu-24.04`, branch `main`). **Nothing committed** (git identity pending). GitHub repo not created |
+| Repository | Local git repo `~/saros` (WSL `Ubuntu-24.04`, branch `main`). ~~**Nothing committed** (git identity pending). GitHub repo not created~~ **First commit `33db2de2b0c8e66c8bebe978fccab7b0e729545c`** (13 Dec ~20:04 IST, 522 files, "Initial SAROS v0.1: QNX robotic control and integration evidence"), followed by a docs-only commit recording it. Git identity **Agnibha Paul** `<245373298+Leastcare@users.noreply.github.com>`, configured **repo-local only** (`git config --local`; global config not set). Remote `origin` = `https://github.com/Leastcare/Saros.git`. **Not pushed yet** (push needs user approval and GitHub authentication) |
 | Code written | `qnx/common/saros_wire.{h,c}`, `saros_limits.h`, `saros_clamp.{h,c}`; **`qnx/ctrl/saros_ctrl.c`** (~~built, not yet run~~ run in QNX in steps 8, 8b and 9); `host/saros/qnx_run_adapter.py`, `tools/fault_server.py`; `host/saros/{wire,limits,demos,sim_server,fake_ctrl,verify_run}.py`; probes `qnx/tools/{api_probe,udp_probe,wire_dump}.c`; tests; `tools/qnx_serial.py`, `tools/udp_echo.py`; `scripts/` (incl. `run_i1.sh`, `step7_build.sh`); SO-101 vendored in `third_party/so101/` |
-| Blockers | None. SSH unavailable: guest access via serial console (`tools/qnx_serial.py`). Git identity needed before the first commit |
+| Blockers | None. SSH unavailable: guest access via serial console (`tools/qnx_serial.py`). ~~Git identity needed before the first commit~~ Resolved 13 Dec (local identity, first commit). Push pending: approval + GitHub authentication |
 
 ## 2. Milestone tracker
 | Milestone | Status | Date | Evidence / notes |
@@ -70,7 +70,7 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ❌ failed/blocke
 | Python / MuJoCo / LeRobot versions | Python 3.12.3; venv `~/saros-venv`: pytest 9.2.0, hypothesis 6.173.2, ~~MuJoCo not installed~~ **mujoco 4.1.0** (+ mujoco-core/studio/studio-wasm 4.1.0, glfw 2.11.1, pyopengl 3.1.10, websockets 17.4), numpy 2.5.5 (`host/requirements.txt`); LeRobot not installed |
 | SO-101 model | `third_party/so101/` = MuJoCo Menagerie `robotstudio_so101` @ `526cc497b73413ecd990200b926be9357c6e6b26`, unmodified, Apache-2.0 (upstream SO-ARM100 also Apache-2.0). Timestep 0.005 s (2 steps per 10 ms cycle), implicitfast, 6 position actuators kp 998.22 kv 2.731 forcerange ±2.94; ctrlrange = `02_ARCHITECTURE.md` table; no keyframes |
 | Working VM copy (v0.1) | `~/qnxvm_v01` (copy of pristine, 13 Dec); probes in its `/data/home/root/saros/` |
-| GitHub repo URL | ? (not created) |
+| GitHub repo URL | ~~? (not created)~~ `https://github.com/Leastcare/Saros.git` (configured as `origin` 13 Dec; nothing pushed yet) |
 
 ## 4. Decisions (append; newest at bottom)
 | Date (IST) | Decision | Why | By |
@@ -113,6 +113,9 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ❌ failed/blocke
 | 13 Dec ~16:55 | README runnable blocks are marked `<!-- readme-check -->` and executed verbatim by `scripts/step9_readme_check.sh` (only the run tag substituted); the final integrity audit checks the blocks did not change afterwards | "No untested claims in the README" | Kiro (within approved scope) |
 | 13 Dec ~17:00 | README calls scripts with `bash scripts/…`; script file modes (644) **not** changed | Matches how every step ran them; smallest change (found by README check attempt 1) | Kiro (within approved scope) |
 | 13 Dec ~17:00 | Step 9 integrity baseline = the git index staged at the end of step 8b (`git diff`, working tree vs index); evidence manifest of 369 files written | No commit exists yet | Kiro (within approved scope) |
+| 13 Dec ~19:50 | Copied `evidence/v0.0` (106) and `docs/` (33) files staged as 100644 instead of 100755 (`chmod 644` + `git add`); contents and blob ids unchanged | Executable bits came from `/mnt/c` (mode 777), not intended | user |
+| 13 Dec ~20:00 | Git identity **Agnibha Paul** `<245373298+Leastcare@users.noreply.github.com>`, **repo-local only**; remote `origin` = `https://github.com/Leastcare/Saros.git`; branch `main` | User approval; global git config left untouched | user |
+| 13 Dec ~20:04 | First commit `33db2de2b0c8e66c8bebe978fccab7b0e729545c` ("Initial SAROS v0.1: QNX robotic control and integration evidence"); commits are never amended; no force-push; push only after approval | v0.1 checkpoint | user |
 
 ## 5. Tried (append; include failures, they matter most)
 | Date (IST) | What was tried | Command / file | Result | Next |
@@ -231,13 +234,12 @@ The QNX-run controller log is packet-derived (not independent), so two-sided P3 
 - Apply the `--cpu max,-avx2` SSH fix later, or stay on serial console for the whole project? (13 Dec)
 - ~~Repo location: scaffold inside `C:\QNX HACKATHON` or a separate `c:\qnx-demo-recorder\`? (13 Dec)~~ Answered: `~/saros` in WSL (see Decisions)
 - ~~Does guest→host UDP to 10.0.2.2 work under QEMU user networking (research task R5)? (13 Dec)~~ Answered: yes, 100/100 (see Tried)
-- Git identity (name, email; repo-local or global) for the first commit? (13 Dec)
+- ~~Git identity (name, email; repo-local or global) for the first commit? (13 Dec)~~ Answered 13 Dec: Agnibha Paul, noreply email, repo-local (see Decisions)
 - ~~Should `saros-ctrl` reject non-finite (NaN/inf) targets before clamping? (13 Dec, step 5/7)~~ Answered: yes, whole-vector rejection with hold (see Decisions)
 
 ## 9. Next steps (overwrite at end of each session)
-1. **User reviews the step 9 results** (`evidence/v0.1/step9_final/RESULT.md`). Phase 1 (v0.1) is complete.
-2. User provides the git identity (name, email; repo-local or global) → first commit of the staged tree (nothing committed yet; no push).
-3. Phase 2 (v0.2 recorder) planning only after explicit approval.
+1. **User approves the push** of `main` (first commit `33db2de2…` + docs commit) to `origin` `https://github.com/Leastcare/Saros.git`, after GitHub authentication is set up. No force-push.
+2. Phase 2 (v0.2 recorder) planning only after explicit approval.
 
 ## 10. Session log (append; one entry per session)
 | Date / time (IST) | Agent / person | What was done | Files changed |
@@ -245,6 +247,7 @@ The QNX-run controller log is packet-derived (not independent), so two-sided P3 
 | 11–12 Dec | Kiro (research chat) | Rules verified, competitors analysed, idea chosen, context pack written | `docs/context/*` |
 | 12 Dec ~21:00 – 13 Dec ~12:00 | Kiro (setup chat) + user | Spec written (requirements, design, tasks). WSL 24.04 verified; host deps, `libsecret-1-0`, Software Center and SDP 8.0 installed (user). Image built, guest booted under QEMU TCG. sshd crash diagnosed (QEMU 8.2.2 `VINSERTx128` bug), fix not applied. Hello World run in guest over the serial console with hash verification. v0.0 achieved for boot and execution; SSH unresolved | `.kiro/specs/demo-recorder/*`, `evidence/v0.0/**`, `Context/PROGRESS_CONTEXT.md`; WSL: `~/qnxvm*`, `~/coreanalysis/`, `~/logs/` |
 | 13 Dec ~12:15 – ~13:40 | Kiro (SAROS chat) + user | Phase 1 plan approved (SAROS name). Steps 1–4: repo `~/saros` with byte-identical copies; QNX API verification (headers, qcc, guest run); UDP gate PASS (100/100); wire format SRST 100 B / SRCM 64 B in C and Python, C↔Python byte-compatible; tests U1, U2, U3, U7 pass (run3). Not committed | `~/saros/**` (new), `docs/context/PROGRESS_CONTEXT.md` (this copy); WSL: `~/qnxvm_v01`, `~/saros-venv` |
+| 13 Dec ~19:30 – ~20:15 | Kiro (SAROS chat) + user | Git checkpoint: read-only staging audit (522 files; no private keys, tokens, credentials, ELF binaries, VM images or core dumps; `.gitignore`/`.gitattributes` working); 139 copied files restaged 100755 → 100644 (contents and blob ids unchanged; integrity re-check OK); repo-local identity Agnibha Paul; `origin` added; **first commit `33db2de2b0c8e66c8bebe978fccab7b0e729545c`** (522 files, tree == staged index); this docs-only commit records it. Not pushed | `docs/context/PROGRESS_CONTEXT.md`, `evidence/v0.1/INDEX.md` (docs commit); file modes of `evidence/v0.0/**`, `docs/{context,context_root_legacy,spec}/**` (first commit); `.git/config` (local) |
 | 13 Dec ~16:50 – ~17:20 | Kiro (SAROS chat) + user | Step 9: fresh-venv install check (exact pins, pytest 34/34); README "Build and run" section with checked blocks; README check attempt 1 failed (scripts called without `bash`, README fixed), attempt 2 passed end to end incl. QNX run (P1–P6 PASS, priority 6000/6000, hashes reproduced; TCG max period 22.784 ms, 3 missed states); final integrity audit 28 OK / 0 FAIL; INDEX acceptance table (A1–A11 met); this file updated (state, results, decisions, tried, known issues). Not committed | `README.md`, `scripts/step9_{venv_check,readme_check,integrity}.sh`, `evidence/v0.1/step9_final/**`, `evidence/v0.1/step6_i1/step9_readme/`, `evidence/v0.1/INDEX.md`, this file |
 | 13 Dec ~16:05 – ~16:30 | Kiro (SAROS chat) + user | Step 8b: docs/headers verified; saros-ctrl priority fix + per-pulse `sched_curpriority` check + exit 3; TEST-ONLY negative-control build; -Werror build; regression C + pytest 34/34 + I1; deploy attempt 1 not performed (binary removed by `make clean`), attempt 2 SHA-256 MATCH ×2; I5 PASS with pidin 50f ×3 and 6000/6000 checks; I7 PASS; negative control exit 3. Not committed | `qnx/ctrl/saros_ctrl.c`, `qnx/Makefile`, `scripts/{fix_prio_*,step8b_*}.sh`, `evidence/v0.1/step8b_priority_fix/**`, `evidence/v0.1/step6_i1/after_step8b_run1/` |
 | 13 Dec ~15:38 – ~15:55 | Kiro (SAROS chat) + user | Step 8: deployed saros-ctrl (SHA-256 match); I5 run1 harness failure, run2 PASS (all six joints, exact pairing, foreign_rx 0); cross-check v1 FAIL (my expectation) → v2 PASS; I6 pidin 10f → root cause SIGEV_PULSE_PRIO_INHERIT (defect, unfixed); I7 error paths PASS incl. NaN/Inf. New `qnx_run_adapter.py`, `fault_server.py`; verify_run prints the controller-log source note. Not committed | `host/saros/{qnx_run_adapter,verify_run}.py`, `tools/fault_server.py`, `scripts/step8_*.sh`, `evidence/v0.1/step8_integration/**` |
