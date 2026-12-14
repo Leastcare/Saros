@@ -15,7 +15,7 @@ SAROS runs a fixed-rate robot controller on **QNX 8.0** (in QEMU x86_64). The co
 | v0.0 | QNX 8.0 boots in QEMU; qcc Hello World runs in the guest | **Achieved for boot and program execution.** SSH unresolved; the serial console is used instead. See `evidence/v0.0/INDEX.md` |
 | v0.1 | MuJoCo SO-101 ↔ QNX `saros-ctrl` over UDP; scripted trajectory | **Done (Phase 1, steps 1–9).** Not yet committed. See `evidence/v0.1/INDEX.md` |
 | v0.2 | QNX recorder (shared-memory ring + pulses) | **Implemented and tested in the QNX guest** (branch `phase2-recorder`, not yet committed). See `evidence/v0.2/INDEX.md` |
-| v0.3 | LeRobot export, quality records, filter | Not started |
+| v0.3 | LeRobot export, quality records, filter | **Implemented and tested** (branch `phase3-dataset`, not yet committed). See `evidence/v0.3/INDEX.md` |
 | v0.4 | Comparison against a Linux/Python recorder under load | Not started |
 | v0.5 | Documentation, codelab, video | Not started |
 
@@ -185,6 +185,29 @@ Tested in the QNX 8.0 guest at 100 Hz for 60 s [QEMU TCG emulation]:
 Details, failed attempts and limitations are in `evidence/v0.2/INDEX.md`.
 
 Start the recorder first, then the controller. The exact guest commands of the verified run are in `evidence/v0.2/step4_integration/run2/guest_cmds.txt`, and the host side is `scripts/p2_run.sh`.
+
+## Dataset export and quality (v0.3)
+
+`host/saros/quality.py` writes one quality JSON per simulator episode. Each report covers frames, missing records, CRC integrity, pairing, non-finite values, joint limits, timestamps and completeness, with an ACCEPT/REJECT status and reasons. Thresholds are configurable, and rejected episodes are kept.
+
+`host/saros/export_lerobot.py` writes accepted and rejected episodes as separate LeRobot datasets using LeRobot 0.7.1's own writer (format v3.0). A corrupt or incomplete recording produces no dataset. `host/saros/validate_lerobot.py` loads the result with LeRobot's `LeRobotDataset` and compares every frame with the recording.
+
+Results:
+- **QNX run 2:** 4 episodes accepted (5840 frames). The last, partial episode is rejected as incomplete.
+- **Stalled-recorder run:** the episode with 240 dropped records is rejected.
+- **Loaded back with LeRobot:** all values match the recording bit-exactly, and repeated exports are byte-identical.
+
+Compatibility was tested only with lerobot 0.7.1, loading from a local directory. Commands and results are in `evidence/v0.3/INDEX.md`.
+
+```bash
+python3 -m venv ~/lerobot-venv
+~/lerobot-venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+~/lerobot-venv/bin/pip install 'lerobot[dataset]==0.7.1'
+~/lerobot-venv/bin/pip install --force-reinstall --no-deps torchvision --index-url https://download.pytorch.org/whl/cpu
+cd ~/saros && PYTHONPATH=host ~/lerobot-venv/bin/python -m saros.export_lerobot --rec <rec.bin> --out <new_dir>
+PYTHONPATH=host ~/lerobot-venv/bin/python -m saros.validate_lerobot --export <new_dir> --which accepted --out <report.json>
+```
+These are the install commands that were run (`evidence/v0.3/step1_lerobot/`). The third line replaces the PyPI torchvision that the second line installs, which does not work with the CPU torch.
 
 ## Known limitations
 

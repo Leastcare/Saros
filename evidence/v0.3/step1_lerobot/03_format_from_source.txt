@@ -1,0 +1,85 @@
+# lerobot package: /home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot
+__init__.py
+__pycache__
+aggregate.py
+card_template.md
+compute_stats.py
+dataset_metadata.py
+dataset_reader.py
+dataset_tools.py
+dataset_writer.py
+depth_utils.py
+factory.py
+feature_utils.py
+image_writer.py
+io_utils.py
+lance_backend.py
+lance_utils.py
+language.py
+language_render.py
+lerobot_dataset.py
+multi_dataset.py
+pipeline_features.py
+pyav_utils.py
+recipe.py
+sampler.py
+scores.py
+storage.py
+streaming_dataset.py
+streaming_sidecar.py
+utils.py
+video_utils.py
+######## constants / paths
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/compute_stats.py:31:DEFAULT_QUANTILES = [0.01, 0.10, 0.50, 0.90, 0.99]
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/dataset_metadata.py:66:CODEBASE_VERSION = "v3.0"
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/recipe.py:34:DEFAULT_BINDINGS = {
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/storage.py:35:DEFAULT_STORAGE_FORMAT = "lerobot"
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/streaming_dataset.py:70:DEFAULT_STREAMING_SEED = 42
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/streaming_sidecar.py:36:DEFAULT_SIDECAR_CACHE = HF_LEROBOT_HOME / "streaming-sidecars"
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:97:DEFAULT_CHUNK_SIZE = 1000  # Max number of files per chunk
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:98:DEFAULT_DATA_FILE_SIZE_IN_MB = 100  # Max size per file
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:99:DEFAULT_VIDEO_FILE_SIZE_IN_MB = 200  # Max size per file
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:101:INFO_PATH = "meta/info.json"
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:102:STATS_PATH = "meta/stats.json"
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:104:EPISODES_DIR = "meta/episodes"
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:105:DATA_DIR = "data"
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:106:VIDEO_DIR = "videos"
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:180:DEFAULT_TASKS_PATH = "meta/tasks.parquet"
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:181:DEFAULT_EPISODES_PATH = EPISODES_DIR + "/" + CHUNK_FILE_PATTERN + ".parquet"
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:182:DEFAULT_DATA_PATH = DATA_DIR + "/" + CHUNK_FILE_PATTERN + ".parquet"
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:183:DEFAULT_VIDEO_PATH = VIDEO_DIR + "/{video_key}/" + CHUNK_FILE_PATTERN + ".mp4"
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:184:DEFAULT_IMAGE_PATH = "images/{image_key}/episode-{episode_index:06d}/" + IMAGE_FILE_PATTERN
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:185:DEFAULT_DEPTH_PATH = "images/{image_key}/episode-{episode_index:06d}/" + DEPTH_FILE_PATTERN
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/video_utils.py:292:DEFAULT_DECODER_CACHE_SIZE = 100
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/utils/constants.py:111:DEFAULT_FEATURES = {
+######## DEFAULT_FEATURES
+######## info.json creation (create_empty_dataset_info)
+######## load functions
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/feature_utils.py:41:def get_hf_features_from_features(features: dict) -> datasets.Features:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/feature_utils.py:174:def check_delta_timestamps(
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/feature_utils.py:235:def validate_frame(frame: dict, features: dict) -> None:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/feature_utils.py:260:def validate_features_presence(actual_features: set[str], expected_features: set[str]) -> str:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/feature_utils.py:284:def validate_feature_dtype_and_shape(
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/feature_utils.py:314:def validate_feature_numpy_array(
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/feature_utils.py:344:def validate_feature_image_or_video(
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/feature_utils.py:374:def validate_feature_string(name: str, value: object) -> str:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/feature_utils.py:389:def validate_feature_language(name: str, value) -> str:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/io_utils.py:121:def write_info(info: DatasetInfo, local_dir: Path) -> None:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/io_utils.py:125:def load_info(local_dir: Path) -> DatasetInfo:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/io_utils.py:138:def write_stats(stats: dict, local_dir: Path) -> None:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/io_utils.py:162:def load_stats(local_dir: Path) -> dict[str, dict[str, np.ndarray]] | None:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/io_utils.py:179:def write_tasks(tasks: pandas.DataFrame, local_dir: Path) -> None:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/io_utils.py:185:def load_tasks(local_dir: Path) -> pandas.DataFrame:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/io_utils.py:191:def write_episodes(episodes: Dataset, local_dir: Path) -> None:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/io_utils.py:213:def load_episodes(local_dir: Path) -> datasets.Dataset:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/io_utils.py:267:def hf_transform_to_torch(items_dict: dict[str, list[Any]]) -> dict[str, list[torch.Tensor | str]]:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/utils.py:389:def check_version_compatibility(
+######## load_episodes / load_tasks bodies
+######## LeRobotDataset __init__ signature
+2:52-    def __init__(
+4:54-        repo_id: str,
+5:55-        root: str | Path | None = None,
+6:56-        episodes: list[int] | None = None,
+10:60-        tolerance_s: float = 1e-4,
+11:61-        revision: str | None = None,
+13:63-        download_videos: bool = True,

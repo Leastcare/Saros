@@ -1,0 +1,53 @@
+{
+  "schema": "saros.export_manifest/1",
+  "source_file": "/home/agnib/saros/evidence/v0.3/step3_export/run1/inputs/rec_run2_bitflip.bin",
+  "source_file_sha256": "ec3fc53ef5566dece3a794b1d41ab9ec12ded1ade6b6fdaec82296ee9c011c62",
+  "lerobot_version": "0.7.1",
+  "fps": 100,
+  "task": "SO-101 scripted 7-waypoint joint-space trajectory (SAROS demo, MuJoCo simulation)",
+  "robot_type": "so101_sim",
+  "thresholds": {
+    "max_missing_records": 0,
+    "max_missing_fraction": 0.0,
+    "max_bad_crc_records": 0,
+    "max_pairing_errors": 0,
+    "max_nonfinite_values": 0,
+    "max_action_limit_violations": 0,
+    "max_obs_q_limit_violations": 0,
+    "max_timestamp_order_errors": 0,
+    "require_complete_episode": true,
+    "min_frames": 1,
+    "max_period_outliers": null
+  },
+  "file_gate_ok": false,
+  "file_gate_errors": [
+    "file CRC-32 mismatch"
+  ],
+  "feature_units": {
+    "observation.state": "rad (SO-101 joint positions, float32 as sent in SRST)",
+    "observation.velocity": "rad/s (joint velocities, float32 as sent in SRST)",
+    "action": "rad (position targets after the QNX command filter/clamp, float32 as sent in SRCM)",
+    "saros.obs_target": "rad (host-scripted target in the observation packet)",
+    "saros.seq": "count (recorder producer sequence number; gaps = dropped records)",
+    "saros.cycle": "count (controller cycle)",
+    "saros.echo_sim_step": "count (simulator step of the observation; pairing key)",
+    "saros.t_cycle_ns": "ns (guest CLOCK_MONOTONIC at cycle start; QEMU TCG emulation for QEMU runs)",
+    "saros.obs_sim_time_ns": "ns (simulator time of the observation)",
+    "saros.loop_overrun_us": "us (cycle lateness vs ideal schedule)",
+    "saros.missed_state_total": "count (cumulative cycles without a new state)",
+    "saros.filter_rc": "0 = target accepted (clamped), 1 = non-finite target rejected, last command held",
+    "saros.record_crc_ok": "1 = record CRC-32 valid, 0 = invalid (only in rejected datasets)",
+    "timestamp": "s, nominal frame_index / fps (filled by LeRobot); measured times are saros.t_cycle_ns"
+  },
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "accepted": [],
+  "rejected": [],
+  "status": "RECORDING_REJECTED"
+}

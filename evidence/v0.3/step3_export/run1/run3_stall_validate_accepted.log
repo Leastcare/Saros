@@ -1,0 +1,7 @@
+V1_load      PASS  {'codebase_version': 'v3.0', 'fps': 100, 'robot_type': 'so101_sim'}
+V2_schema    PASS  {'saros_features': 13, 'mismatched': [], 'missing_default_features': []}
+V3_counts    PASS  {'num_episodes': 3, 'num_frames': 4380, 'manifest_episodes': 3, 'manifest_frames': 4380}
+V4_values    PASS  {'frames': 4380, 'unmatched_seq': 0, 'float_fields_not_bit_exact': {'observation.state': 0, 'observation.velocity': 0, 'action': 0, 'saros.obs_target': 0}, 'int_fields_mismatch': {'saros.cycle': 0, 'saros.echo_sim_step': 0, 'saros.t_cycle_ns': 0, 'saros.obs_sim_time_ns': 0, 'saros.loop_overrun_us': 0, 'saros.missed_state_total': 0, 'saros.filter_rc': 0}, 'record_crc_flag_mismatch': 0}
+V5_indices   PASS  {'episode_index_ok': True, 'frame_index_ok': True, 'index_ok': True, 'timestamp_max_err_s': 4.5776367230132564e-07, 'sim_episode_mapping_ok': True}
+V6_pairing   PASS  {'frames_filter_rc0': 4380, 'action_ne_clamped_target': 0}
+Overall: PASS
