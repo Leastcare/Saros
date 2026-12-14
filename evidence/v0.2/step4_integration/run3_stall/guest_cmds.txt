@@ -1,0 +1,7 @@
+rm -f /data/home/root/saros/rec_run3_stall.bin /data/home/root/saros/rec_run3_stall.out /data/home/root/saros/ctrl_run3_stall.out; ls /dev/shmem
+( ( /data/home/root/saros/saros-rec -n /saros_run3_stall -o /data/home/root/saros/rec_run3_stall.bin -c 64 -P 20 -t 20 -w 60 -i 10 > /data/home/root/saros/rec_run3_stall.out 2>&1; echo "saros-rec exit=$?" >> /data/home/root/saros/rec_run3_stall.out ) & ); sleep 2; cat /data/home/root/saros/rec_run3_stall.out; ls -l /dev/shmem
+( ( /data/home/root/saros/saros-ctrl-v02 -d 60 -R /saros_run3_stall > /data/home/root/saros/ctrl_run3_stall.out 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/ctrl_run3_stall.out ) & ); echo "saros-ctrl-v02 started"
+@30 sleep 5; echo "--- pidin sample 1 (~5 s)"; pidin | grep -E "^ +pid|[s]aros-(ctrl|rec)"
+@40 sleep 15; RP=$(pidin -f an | awk '/saros-rec/{print $1; exit}'); echo "stalling recorder pid $RP"; kill -STOP $RP; sleep 3; kill -CONT $RP; echo resumed
+@40 sleep 10; echo "--- pidin sample 2"; pidin | grep -E "^ +pid|[s]aros-(ctrl|rec)"
+@150 n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "ctrl waited $n s"; cat /data/home/root/saros/ctrl_run3_stall.out

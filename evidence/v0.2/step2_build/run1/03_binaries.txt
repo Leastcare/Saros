@@ -1,0 +1,34 @@
+=== qnx/build/qnx/saros-ctrl
+qnx/build/qnx/saros-ctrl: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=c8e8660eb483d2ffe654be4bbb0875ca, with debug_info, not stripped
+91b9b4868c279c2c2351b615cc3be7aaa60f07f9945dde5de141a198f4c4d094  qnx/build/qnx/saros-ctrl
+size 28688 bytes
+      [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsocket.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+undefined dynamic symbols:
+ChannelCreate ChannelDestroy ConnectAttach ConnectDetach MsgReceivePulse MsgSendPulse _Stderr _Stdout __cxa_finalize __get_errno_ptr __inet_pton@libsocket.so.4 __isfinitef __stack_chk_fail __stack_chk_guard _fini_array _init_array _init_libc _preinit_array atexit clock_gettime close errno exit fcntl fflush fprintf fstat fwrite getopt memset mmap munmap optarg optind perror printf pthread_getschedparam pthread_self pthread_setschedparam recvfrom@libsocket.so.4 sendto@libsocket.so.4 shm_open sigaction sigemptyset socket@libsocket.so.4 strcmp strerror strtol timer_create timer_delete timer_settime 
+forbidden (Linux-only) APIs: 0
+=== qnx/build/qnx/saros-rec
+qnx/build/qnx/saros-rec: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=f7743de47b0bf0da56ff6683dbec640e, with debug_info, not stripped
+c59834b136acc874892dc57bdc71f1bb9e7acffe2ee535862dfae090cb27112c  qnx/build/qnx/saros-rec
+size 23680 bytes
+      [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+undefined dynamic symbols:
+ChannelCreate ChannelDestroy ConnectAttach ConnectDetach MsgReceivePulse _Stderr _Stdout __cxa_finalize __get_errno_ptr __stack_chk_fail __stack_chk_guard _fini_array _init_array _init_libc _preinit_array atexit clock_gettime close errno exit fclose fflush fileno fopen fprintf fsync ftruncate fwrite getopt getpid memset mmap munmap optarg optind perror printf pthread_getschedparam pthread_self pthread_setschedparam setvbuf shm_open shm_unlink sigaction sigemptyset strcmp strerror strtol timer_create timer_delete timer_settime 
+forbidden (Linux-only) APIs: 0
+=== qnx/build/qnx/saros-ctrl-faultprio
+qnx/build/qnx/saros-ctrl-faultprio: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=8df810f25839a14ffbeac9f10c4b5e94, with debug_info, not stripped
+3b87a734ac132d79e0758ed29229eaebadff8805afd0891e99f7f88069d82db9  qnx/build/qnx/saros-ctrl-faultprio
+size 28712 bytes
+      [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsocket.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+undefined dynamic symbols:
+ChannelCreate ChannelDestroy ConnectAttach ConnectDetach MsgReceivePulse MsgSendPulse _Stderr _Stdout __cxa_finalize __get_errno_ptr __inet_pton@libsocket.so.4 __isfinitef __stack_chk_fail __stack_chk_guard _fini_array _init_array _init_libc _preinit_array atexit clock_gettime close errno exit fcntl fflush fprintf fstat fwrite getopt memset mmap munmap optarg optind perror printf pthread_getschedparam pthread_self pthread_setschedparam puts recvfrom@libsocket.so.4 sendto@libsocket.so.4 shm_open sigaction sigemptyset socket@libsocket.so.4 strcmp strerror strtol timer_create timer_delete timer_settime 
+forbidden (Linux-only) APIs: 0

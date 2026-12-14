@@ -1,0 +1,63 @@
+
+### [1] rm -f /data/home/root/saros/rec_run3_stall.bin /data/home/root/saros/rec_run3_stall.out /data/home/root/saros/ctrl_run3_stall.out; ls /dev/shmem
+rm -f /data/home/root/saros/rec_run3_stall.bin /data/home/root/saros/rec_run3_stall.out /data/home/root/saros/ctrl_run3_stall.out; ls /dev/shmem; echo MK""RD_1
+pci  slogger2
+MKRD_1
+
+
+### [2] ( ( /data/home/root/saros/saros-rec -n /saros_run3_stall -o /data/home/root/saros/rec_run3_stall.bin -c 64 -P 20 -t 20 -w 60 -i 10 > /data/home/root/saros/rec_run3_stall.out 2>&1; echo "saros-rec exit=$?" >> /data/home/root/saros/rec_run3_stall.out ) & ); sleep 2; cat /data/home/root/saros/rec_run3_stall.out; ls -l /dev/shmem
+# ( ( /data/home/root/saros/saros-rec -n /saros_run3_stall -o /data/home/root/saros/rec_run3_stall.bin -c 64 -P 20 -t 20 -w 60 -i 10 > /data/home/root/saros/rec_run3_stall.out 2>&1; echo "saros-rec exit=$?" >> /data/home/root/saros/rec_run3_stall.out ) & ); sleep 2; cat /data/home/root/saros/rec_run3_stall.out; ls -l /dev/shmem; echo MK""RD_2
+saros-rec: ready shm=/saros_run3_stall bytes=11008 capacity=64 record=168 pid=1904659 chid=1 SCHED_FIFO prio=20 poll_ms=20 out=/data/home/root/saros/rec_run3_stall.bin
+total 0
+dr-xr-xr-x  2 root root     0 2026-12-14 05:49 pci
+nrw-------  3 root root 11008 2026-12-14 05:49 saros_run3_stall
+dr-xr-xr-x  2 root root     0 2026-12-14 05:49 slogger2
+MKRD_2
+
+
+### [3] ( ( /data/home/root/saros/saros-ctrl-v02 -d 60 -R /saros_run3_stall > /data/home/root/saros/ctrl_run3_stall.out 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/ctrl_run3_stall.out ) & ); echo "saros-ctrl-v02 started"
+# ( ( /data/home/root/saros/saros-ctrl-v02 -d 60 -R /saros_run3_stall > /data/home/root/saros/ctrl_run3_stall.out 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/ctrl_run3_stall.out ) & ); echo "saros-ctrl-v02 started"; echo MK""RD_3
+saros-ctrl-v02 started
+MKRD_3
+
+### [4] sleep 5; echo "--- pidin sample 1 (~5 s)"; pidin | grep -E "^ +pid|[s]aros-(ctrl|rec)"
+
+# sleep 5; echo "--- pidin sample 1 (~5 s)"; pidin | grep -E "^ +pid|[s]aros-(ctrl|rec)"; echo MK""RD_4
+--- pidin sample 1 (~5 s)
+     pid tid name                         prio STATE          Blocked                     
+ 1904659   1 ta/home/root/saros/saros-rec  20f RECEIVE        1                           
+ 1937410   1 me/root/saros/saros-ctrl-v02  50f RUNNING        1                           
+MKRD_4
+
+### [5] sleep 15; RP=$(pidin -f an | awk '/saros-rec/{print $1; exit}'); echo "stalling recorder pid $RP"; kill -STOP $RP; sleep 3; kill -CONT $RP; echo resumed
+
+# sleep 15; RP=$(pidin -f an | awk '/saros-rec/{print $1; exit}'); echo "stalling recorder pid $RP"; kill -STOP $RP; sleep 3; kill -CONT $RP; echo resumed; echo MK""RD_5
+stalling recorder pid 1904659
+resumed
+MKRD_5
+
+### [6] sleep 10; echo "--- pidin sample 2"; pidin | grep -E "^ +pid|[s]aros-(ctrl|rec)"
+
+# sleep 10; echo "--- pidin sample 2"; pidin | grep -E "^ +pid|[s]aros-(ctrl|rec)"; echo MK""RD_6
+--- pidin sample 2
+     pid tid name                         prio STATE          Blocked                     
+ 1904659   1 ta/home/root/saros/saros-rec  20f RECEIVE        1                           
+ 1937410   1 me/root/saros/saros-ctrl-v02  50f RECEIVE        1                           
+MKRD_6
+
+
+### [7] n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "ctrl waited $n s"; cat /data/home/root/saros/ctrl_run3_stall.out
+# n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "ctrl waited $n s"; cat /data/home/root/saros/ctrl_run3_stall.out; echo MK""RD_7
+ctrl waited 24 s
+saros-ctrl: running host=10.0.2.2 port=50000 rate_hz=100 duration_s=60 SCHED_FIFO prio=50 (start-up current prio 50)
+saros-ctrl summary: stop=duration host=10.0.2.2 port=50000 rate_hz=100 duration_s=60 prio=50
+  cycles=6000 actions_sent=5999 hello_sent=1 shutdown_sent=1 init_cycle=1 init_rejected=0
+  states_rx=5999 bad_size=0 bad_magic=0 foreign_rx=0 recv_errors=0 drain_limited=0 missed_state_total=4
+  filter_rejected=0 nonfinite_blocked=0 send_errors=0 wrong_pulse=0
+  priority: policy=SCHED_FIFO expected=50 checks_passed=6000 first_pulse_current=50 current_min=50 current_max=50
+  timing [QEMU TCG emulation, guest CLOCK_MONOTONIC]: period_ms min=0.456 mean=10.0279 max=183.285; overrun_max_us=200495 overruns_ge_1ms=2643 late_ge_period=2643
+  recorder: shm=/saros_run3_stall rec_pushed=5759 rec_dropped_full=240 rec_pair_errors=0 notify_ok=5759 notify_fail=0 first_notify_errno=0 final_wake_pulse=ok
+  publish cost [QEMU TCG emulation, guest CLOCK_MONOTONIC; fill+push+MsgSendPulse]: n=5999 mean_us=54.07 max_us=1583.66
+saros-ctrl exit=0
+MKRD_7
+

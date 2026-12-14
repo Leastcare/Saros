@@ -1,0 +1,2 @@
+records 5999, sim-applied cycles 5999, dropped cycles 0
+periods > 20 ms (cycle, time after first action, period):

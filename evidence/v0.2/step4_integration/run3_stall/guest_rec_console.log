@@ -1,0 +1,20 @@
+
+### [1] n=0; while pidin arg | grep -q "[s]aros-rec"; do sleep 1; n=$((n+1)); [ $n -gt 50 ] && break; done; echo "rec waited $n s"; cat /data/home/root/saros/rec_run3_stall.out
+n=0; while pidin arg | grep -q "[s]aros-rec"; do sleep 1; n=$((n+1)); [ $n -gt 50 ] && break; done; echo "rec waited $n s"; cat /data/home/root/saros/rec_run3_stall.out; echo MK""RD_1
+rec waited 0 s
+saros-rec: ready shm=/saros_run3_stall bytes=11008 capacity=64 record=168 pid=1904659 chid=1 SCHED_FIFO prio=20 poll_ms=20 out=/data/home/root/saros/rec_run3_stall.bin
+saros-rec summary: stop=producer_done out=/data/home/root/saros/rec_run3_stall.bin
+  rec_written=5759 rec_bad=0 rec_seq_gaps=240 rec_order_errors=0 rec_attempts=5999 rec_dropped_full=240 rec_pair_errors=0 ctrl_final_actions=5999 producer_done=1
+  notify_ok=5759 notify_fail=0 pulses_notify_rx=5759 pulses_timer_rx=3114 wrong_pulse=0 max_batch=64 write_errors=0 fsync_ok=1 file_crc32=4e3ed809 file_bytes=967704
+  rec_priority: policy=SCHED_FIFO expected=20 checks=8873 mismatches=0 current_min=20 current_max=20 (controller 50)
+  integrity=PASS
+saros-rec exit=0
+MKRD_1
+
+
+### [2] ls -l /data/home/root/saros/rec_run3_stall.bin; ls /dev/shmem
+# ls -l /data/home/root/saros/rec_run3_stall.bin; ls /dev/shmem; echo MK""RD_2
+-rw-r--r--  1 root root 967704 2026-12-14 05:50 /data/home/root/saros/rec_run3_stall.bin
+pci  slogger2
+MKRD_2
+

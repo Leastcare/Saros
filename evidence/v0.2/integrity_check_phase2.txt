@@ -1,0 +1,33 @@
+# Phase 2 integrity check 2026-12-14T06:04:55+00:00, branch phase2-recorder, base 305eae95e8841c0f71346eda3331d88f15b5973d
+OK   qnxvm_pristine hashes
+OK   qnxvm_boot2_preserved hashes
+OK   qnxvm_ed25519_preserved hashes
+OK   qnxvm_serialrun_preserved hashes
+OK   evidence/v0.0, evidence/v0.1, third_party, copied docs unchanged vs HEAD
+OK   no tracked file deleted
+OK   packet formats, limits, filter, simulator, verify_run, adapter unchanged
+modified tracked files:
+  README.md
+  qnx/Makefile
+  qnx/ctrl/saros_ctrl.c
+  tools/qnx_serial.py
+new files: 136
+  host/saros/verify_rec.py
+  qnx/common/saros_ring.c
+  qnx/common/saros_ring.h
+  qnx/rec/saros_rec.c
+  qnx/tests/test_ring.c
+  scripts/p2_api_check.sh
+  scripts/p2_api_check2.sh
+  scripts/p2_build.sh
+  scripts/p2_integrity.sh
+  scripts/p2_reupload_rec.sh
+  scripts/p2_run.sh
+  scripts/p2_run_norec.sh
+  scripts/p2_stall_timing.py
+  scripts/p2_vm_down.sh
+  scripts/p2_vm_up.sh
+  scripts/p2_vm_verify.sh
+  tools/rec_tamper.py
+  + evidence/v0.2: 119 files
+qemu running: 0; commits on branch beyond main: 0

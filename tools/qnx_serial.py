@@ -110,9 +110,48 @@ def cmd_put(a):
     sys.exit(0 if ok else 1)
 
 
+B64_LINE = re.compile(r"^[A-Za-z0-9+/]+={0,2}$")
+
+
+def cmd_get(a):
+    """v0.2: download a guest file: guest SHA-256 (openssl), base64 over the console, decode, compare hashes."""
+    with open(a.log, "x") as log:
+        log.write("# get %s -> %s\n" % (a.remote, a.local))
+        c = Console(a.sock, log)
+        out = c.run("openssl dgst -sha256 '%s'" % a.remote, timeout=60)
+        m = re.search(r"= ([0-9a-f]{64})", out)
+        want = m.group(1) if m else None
+        t0 = time.time()
+        out = c.run("base64 '%s'" % a.remote, timeout=a.timeout, quiet_log=True)
+        dt = time.time() - t0
+        timed_out = "[TIMEOUT" in out
+        lines = [ln.strip() for ln in out.split("\n")]
+        b64 = [ln for ln in lines if B64_LINE.match(ln) and not ln.startswith("MKRD")]
+        try:
+            data = base64.b64decode("".join(b64), validate=True)
+        except Exception as e:  # noqa: BLE001
+            data = b""
+            log.write("# base64 decode error: %s\n" % e)
+        got = hashlib.sha256(data).hexdigest()
+        ok = want is not None and got == want and not timed_out
+        with open(a.local, "xb") as f:
+            f.write(data)
+        log.write("# base64 lines %d, bytes %d, transfer %.1f s, timeout %s\n# guest sha256 %s\n# host  sha256 %s\n"
+                  "# RESULT %s\n" % (len(b64), len(data), dt, timed_out, want, got, "MATCH" if ok else "MISMATCH"))
+    print("get %s: %d bytes in %.1f s; guest %s host %s -> %s" % (a.remote, len(data), dt, want, got,
+                                                                  "MATCH" if ok else "MISMATCH"))
+    sys.exit(0 if ok else 1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
+    g = sub.add_parser("get")
+    g.add_argument("--sock", required=True)
+    g.add_argument("--log", required=True)
+    g.add_argument("--timeout", type=int, default=900)
+    g.add_argument("remote")
+    g.add_argument("local")
     r = sub.add_parser("run")
     r.add_argument("--sock", required=True)
     r.add_argument("--log", required=True)
@@ -122,7 +161,7 @@ def main():
     p.add_argument("local")
     p.add_argument("remote")
     a = ap.parse_args()
-    cmd_run(a) if a.cmd == "run" else cmd_put(a)
+    {"run": cmd_run, "put": cmd_put, "get": cmd_get}[a.cmd](a)
 
 
 if __name__ == "__main__":

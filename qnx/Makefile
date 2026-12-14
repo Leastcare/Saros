@@ -20,25 +20,37 @@ BQ = $(B)/qnx
 WIRE  = common/saros_wire.c common/saros_wire.h
 CLAMP = common/saros_clamp.c common/saros_clamp.h common/saros_limits.h
 
-CTRL_SRC = ctrl/saros_ctrl.c common/saros_wire.c common/saros_clamp.c
+RING  = common/saros_ring.c common/saros_ring.h common/saros_wire.h
+# v0.2: saros-ctrl links the recorder ring (used only with -R); saros-rec is the separate recorder process
+CTRL_SRC = ctrl/saros_ctrl.c common/saros_wire.c common/saros_clamp.c common/saros_ring.c
+REC_SRC  = rec/saros_rec.c common/saros_ring.c
 
-.PHONY: host-test test wire-qnx clamp-qnx ctrl-qnx ctrl-faultprio-qnx clean
+.PHONY: host-test test wire-qnx clamp-qnx ring-qnx ctrl-qnx ctrl-faultprio-qnx rec-qnx clean
+
+# v0.2 recorder for QNX 8.0 x86_64 -> build/qnx/saros-rec
+rec-qnx: $(BQ)/saros-rec
+$(BQ)/saros-rec: $(REC_SRC) common/saros_ring.h common/saros_wire.h | $(BQ)
+	$(QCC) $(QNXFLAGS) -o $@ $(REC_SRC)
+ring-qnx: $(RING) | $(BQ)
+	$(QCC) $(QNXFLAGS) -c -o $(BQ)/saros_ring.o common/saros_ring.c
 
 # saros-ctrl for QNX 8.0 x86_64 (links the shared wire + clamp code unchanged)
 ctrl-qnx: $(BQ)/saros-ctrl
 
-$(BQ)/saros-ctrl: $(CTRL_SRC) common/saros_wire.h common/saros_clamp.h common/saros_limits.h | $(BQ)
+$(BQ)/saros-ctrl: $(CTRL_SRC) common/saros_wire.h common/saros_clamp.h common/saros_limits.h common/saros_ring.h | $(BQ)
 	$(QCC) $(QNXFLAGS) -o $@ $(CTRL_SRC) -lsocket -lm
 
 # TEST-ONLY negative control for the priority check: old pulse settings; must exit 3. Never deploy for real runs.
 ctrl-faultprio-qnx: $(BQ)/saros-ctrl-faultprio
 
-$(BQ)/saros-ctrl-faultprio: $(CTRL_SRC) common/saros_wire.h common/saros_clamp.h common/saros_limits.h | $(BQ)
+$(BQ)/saros-ctrl-faultprio: $(CTRL_SRC) common/saros_wire.h common/saros_clamp.h common/saros_limits.h common/saros_ring.h | $(BQ)
 	$(QCC) $(QNXFLAGS) -DSAROS_FAULT_PRIO_INHERIT -o $@ $(CTRL_SRC) -lsocket -lm
 # -lm: QNX math.h implements isfinite() as a call to __isfinitef, exported by libm.so.3 (not libc).
 #      libm.so.3 is in the guest IFS (/proc/boot/libm.so.3). Found by the failed link in step7 run1.
 
-host-test: $(BH)/test_wire $(BH)/wire_dump $(BH)/test_clamp $(BH)/libsaros_clamp.so
+host-test: $(BH)/test_wire $(BH)/wire_dump $(BH)/test_clamp $(BH)/libsaros_clamp.so $(BH)/test_ring
+$(BH)/test_ring: tests/test_ring.c $(RING) | $(BH)
+	$(CC_HOST) $(HOSTFLAGS) -o $@ tests/test_ring.c common/saros_ring.c -lpthread
 
 $(BH)/test_wire: tests/test_wire.c $(WIRE) | $(BH)
 	$(CC_HOST) $(HOSTFLAGS) -o $@ tests/test_wire.c common/saros_wire.c -lm
@@ -55,6 +67,7 @@ $(BH)/libsaros_clamp.so: $(CLAMP) | $(BH)
 test: host-test
 	./$(BH)/test_wire
 	./$(BH)/test_clamp
+	./$(BH)/test_ring
 
 wire-qnx: $(WIRE) | $(BQ)
 	$(QCC) $(QNXFLAGS) -c -o $(BQ)/saros_wire.o common/saros_wire.c

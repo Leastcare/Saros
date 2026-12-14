@@ -1,0 +1,3 @@
+MATCH saros-ctrl-v02 29405aa97480998307051b1649a1107626e7b6bf6e62d8f9fddf79f73ad02153
+MISMATCH saros-rec guest= host=14cdd1ccf03daa7c493b11f30adcad109f7341b4701b9a64edaf7cd570269db4
+saros-rec was missing after the unsynced VM stop (it was written last and not flushed); re-uploaded above, then sync

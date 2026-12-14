@@ -1,0 +1,1 @@
+sim_server: {"model": "/home/agnib/saros/third_party/so101/scene.xml", "timestep": 0.005, "physics_steps_per_command": 2, "episode_steps": 1460, "mujoco": "4.1.0", "bind": "127.0.0.1:50000"}

@@ -1,0 +1,5 @@
+records 5759, sim-applied cycles 5999, dropped cycles 240
+dropped cycles 2092..2331, contiguous=True, controller time 20.910..23.300 s after first action
+periods > 20 ms (cycle, time after first action, period):
+  cycle 3357 at 33.733 s: 183.285 ms
+  cycle 3358 at 33.771 s: 37.200 ms

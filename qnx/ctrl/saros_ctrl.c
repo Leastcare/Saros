@@ -31,7 +31,15 @@
  * Test-only negative control: building with -DSAROS_FAULT_PRIO_INHERIT restores the old pulse settings to
  * prove the check fails clearly. Never use that build for real runs.
  *
- * Usage: saros-ctrl [-H host=10.0.2.2] [-p port=50000] [-r rate_hz=100] [-d duration_s=60] [-P prio=50]
+ * v0.2 recorder publishing (only with -R <shm_name>; without -R behaviour is unchanged from v0.1):
+ *   start-up (before the timer starts): shm_open the recorder's ring (created by saros-rec), fstat, mmap,
+ *   saros_ring_check, pre-touch every page, ConnectAttach to the recorder's channel. Any failure -> exit 1.
+ *   per action, after the SRCM is sent: saros_rec_fill (refuses unless echo_sim_step == the state's sim_step),
+ *   saros_ring_push (never waits; full ring -> record dropped and counted), MsgSendPulse (kernel docs:
+ *   "nonblocking", blocking states: none; failure counted). No file I/O, no locks, no waiting in the loop.
+ *   exit: final counters + producer_done (release) are written to the ring header, then a last wake-up pulse.
+ *
+ * Usage: saros-ctrl [-H host=10.0.2.2] [-p port=50000] [-r rate_hz=100] [-d duration_s=60] [-P prio=50] [-R /shm]
  * Exit codes: 0 normal, 1 setup/runtime error, 2 usage error, 3 priority check failed.
  */
 #include <arpa/inet.h>
@@ -45,16 +53,20 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/mman.h>
 #include <sys/neutrino.h>
 #include <sys/siginfo.h>
 #include <sys/socket.h>
+#include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
 
 #include "../common/saros_clamp.h"
+#include "../common/saros_ring.h"
 #include "../common/saros_wire.h"
 
 #define PULSE_CODE_TICK (_PULSE_CODE_MINAVAIL + 1)
+#define PULSE_CODE_REC_NOTIFY (_PULSE_CODE_MINAVAIL + 2) /* must match saros-rec */
 #define RX_BUF 2048
 #define MAX_DRAIN 64 /* bound the work per cycle if the socket is flooded */
 
@@ -71,7 +83,99 @@ typedef struct {
     long rate_hz;
     long duration_s;
     int prio;
+    const char *rec_shm; /* NULL: no recorder (v0.1 behaviour) */
 } config_t;
+
+/* v0.2 recorder publishing state (all fields used only by the controller thread) */
+typedef struct {
+    saros_ring_t *ring;
+    size_t bytes;
+    int coid;
+    uint64_t pushed, dropped_full, notify_ok, notify_fail, pair_errors;
+    int first_notify_errno;
+    uint64_t pub_max_ns, pub_sum_ns, pub_n;
+} rec_pub_t;
+
+/* start-up only (before the periodic timer): attach to the recorder's ring and channel */
+static int rec_attach(const char *name, rec_pub_t *rp)
+{
+    memset(rp, 0, sizeof *rp);
+    rp->coid = -1;
+    int fd = shm_open(name, O_RDWR, 0);
+    if (fd < 0) {
+        fprintf(stderr, "saros-ctrl: recorder shm_open(%s): %s (start saros-rec first)\n", name, strerror(errno));
+        return -1;
+    }
+    struct stat sb;
+    if (fstat(fd, &sb) != 0 || sb.st_size <= 0) {
+        fprintf(stderr, "saros-ctrl: recorder fstat(%s) failed\n", name);
+        close(fd);
+        return -1;
+    }
+    rp->bytes = (size_t)sb.st_size;
+    void *m = mmap(NULL, rp->bytes, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+    close(fd);
+    if (m == MAP_FAILED) {
+        perror("saros-ctrl: recorder mmap");
+        return -1;
+    }
+    rp->ring = (saros_ring_t *)m;
+    if (saros_ring_check(rp->ring, rp->bytes) != SAROS_RING_OK) {
+        fprintf(stderr, "saros-ctrl: recorder ring header invalid or not ready (%s, %zu bytes)\n", name, rp->bytes);
+        munmap(m, rp->bytes);
+        rp->ring = NULL;
+        return -1;
+    }
+    /* pre-touch every page now, so the control loop takes no first-access page faults on the ring */
+    volatile uint8_t sink = 0;
+    for (size_t off = 0; off < rp->bytes; off += 4096) sink ^= ((volatile uint8_t *)m)[off];
+    (void)sink;
+    rp->coid = ConnectAttach(0, rp->ring->rec_pid, rp->ring->rec_chid, _NTO_SIDE_CHANNEL, 0);
+    if (rp->coid < 0) {
+        fprintf(stderr, "saros-ctrl: ConnectAttach to recorder pid %d chid %d: %s\n", rp->ring->rec_pid,
+                rp->ring->rec_chid, strerror(errno));
+        munmap(m, rp->bytes);
+        rp->ring = NULL;
+        return -1;
+    }
+    if (rp->ring->rec_prio >= 50) { /* the recorder must stay below the controller */
+        fprintf(stderr, "saros-ctrl: recorder priority %d is not below the controller\n", rp->ring->rec_prio);
+        ConnectDetach(rp->coid);
+        munmap(m, rp->bytes);
+        rp->ring = NULL;
+        return -1;
+    }
+    atomic_store_explicit(&rp->ring->producer_attached, 1u, memory_order_release);
+    return 0;
+}
+
+/* in the control loop: never blocks, never does I/O. Counters mirrored into the ring header (relaxed). */
+static void rec_publish(rec_pub_t *rp, const saros_cmd_t *c, const saros_state_t *s, uint32_t filter_rc,
+                        uint64_t (*clk)(void))
+{
+    const uint64_t t0 = clk();
+    saros_rec_t rec;
+    if (saros_rec_fill(&rec, c, s, filter_rc) != SAROS_RING_OK) {
+        rp->pair_errors++;
+        atomic_store_explicit(&rp->ring->pair_errors, rp->pair_errors, memory_order_relaxed);
+    } else if (saros_ring_push(rp->ring, &rec) == SAROS_RING_OK) {
+        rp->pushed++;
+        if (MsgSendPulse(rp->coid, rp->ring->rec_prio, PULSE_CODE_REC_NOTIFY, 0) == -1) {
+            if (!rp->notify_fail) rp->first_notify_errno = errno;
+            rp->notify_fail++;
+            atomic_store_explicit(&rp->ring->notify_fail, rp->notify_fail, memory_order_relaxed);
+        } else {
+            rp->notify_ok++;
+            atomic_store_explicit(&rp->ring->notify_ok, rp->notify_ok, memory_order_relaxed);
+        }
+    } else {
+        rp->dropped_full++; /* ring full: recorder behind; the controller does not wait */
+    }
+    const uint64_t d = clk() - t0;
+    if (d > rp->pub_max_ns) rp->pub_max_ns = d;
+    rp->pub_sum_ns += d;
+    rp->pub_n++;
+}
 
 typedef struct {
     uint64_t cycles, hello_sent, actions_sent, shutdown_sent;
@@ -122,15 +226,17 @@ static int parse_args(int argc, char **argv, config_t *c)
     c->rate_hz = 100;
     c->duration_s = 60;
     c->prio = 50;
+    c->rec_shm = NULL;
     int opt;
     long v;
-    while ((opt = getopt(argc, argv, "H:p:r:d:P:h")) != -1) {
+    while ((opt = getopt(argc, argv, "H:p:r:d:P:R:h")) != -1) {
         switch (opt) {
         case 'H': c->host = optarg; break;
         case 'p': if (parse_long(optarg, 1, 65535, &v)) return -1; c->port = (int)v; break;
         case 'r': if (parse_long(optarg, 1, 1000, &v)) return -1; c->rate_hz = v; break;
         case 'd': if (parse_long(optarg, 1, 86400, &v)) return -1; c->duration_s = v; break;
         case 'P': if (parse_long(optarg, 1, 253, &v)) return -1; c->prio = (int)v; break;
+        case 'R': if (optarg[0] != '/') return -1; c->rec_shm = optarg; break;
         default: return -1;
         }
     }
@@ -178,7 +284,8 @@ int main(int argc, char **argv)
 {
     config_t cfg;
     if (parse_args(argc, argv, &cfg) != 0) {
-        fprintf(stderr, "usage: saros-ctrl [-H host] [-p port] [-r rate_hz 1..1000] [-d duration_s] [-P prio 1..253]\n");
+        fprintf(stderr, "usage: saros-ctrl [-H host] [-p port] [-r rate_hz 1..1000] [-d duration_s] [-P prio 1..253] "
+                        "[-R /recorder_shm]\n");
         return 2;
     }
     struct sockaddr_in dst;
@@ -232,6 +339,14 @@ int main(int argc, char **argv)
         return 1;
     }
 
+    /* v0.2: optional recorder, attached before the periodic timer starts */
+    rec_pub_t rp;
+    memset(&rp, 0, sizeof rp);
+    rp.coid = -1;
+    if (cfg.rec_shm && rec_attach(cfg.rec_shm, &rp) != 0) {
+        close(s);
+        return 1;
+    }
     /* periodic timer -> pulse on a private channel */
 #ifndef SAROS_FAULT_PRIO_INHERIT
     int chid = ChannelCreate(_NTO_CHF_PRIVATE | _NTO_CHF_FIXED_PRIORITY);
@@ -411,6 +526,7 @@ int main(int argc, char **argv)
                 c.echo_sim_step = last.sim_step;
                 send_cmd(s, &dst, &c, &st);
                 st.actions_sent++;
+                if (rp.ring) rec_publish(&rp, &c, &last, arc == SAROS_CLAMP_REJECTED ? 1u : 0u, now_ns);
             } else {
                 fprintf(stderr, "saros-ctrl: filter error %d at cycle %llu\n", arc, (unsigned long long)k);
                 why = "filter_error";
@@ -435,7 +551,27 @@ int main(int argc, char **argv)
     ConnectDetach(coid);
     ChannelDestroy(chid);
     close(s);
+    int final_pulse_rc = 0;
+    if (rp.ring) { /* final counters, then producer_done (release): the recorder drains everything before it */
+        atomic_store_explicit(&rp.ring->final_actions, st.actions_sent, memory_order_relaxed);
+        atomic_store_explicit(&rp.ring->producer_done, 1u, memory_order_release);
+        final_pulse_rc = MsgSendPulse(rp.coid, rp.ring->rec_prio, PULSE_CODE_REC_NOTIFY, 1); /* wake-up only, not counted */
+    }
     print_summary(&cfg, &st, &filt, why);
+    if (rp.ring) {
+        printf("  recorder: shm=%s rec_pushed=%llu rec_dropped_full=%llu rec_pair_errors=%llu notify_ok=%llu "
+               "notify_fail=%llu first_notify_errno=%d final_wake_pulse=%s\n",
+               cfg.rec_shm, (unsigned long long)rp.pushed, (unsigned long long)rp.dropped_full,
+               (unsigned long long)rp.pair_errors, (unsigned long long)rp.notify_ok, (unsigned long long)rp.notify_fail,
+               rp.first_notify_errno, final_pulse_rc == -1 ? "failed" : "ok");
+        if (rp.pub_n)
+            printf("  publish cost [QEMU TCG emulation, guest CLOCK_MONOTONIC; fill+push+MsgSendPulse]: n=%llu "
+                   "mean_us=%.2f max_us=%.2f\n",
+                   (unsigned long long)rp.pub_n, (double)rp.pub_sum_ns / rp.pub_n / 1e3, rp.pub_max_ns / 1e3);
+        fflush(stdout);
+        ConnectDetach(rp.coid);
+        munmap((void *)rp.ring, rp.bytes);
+    }
     if (strcmp(why, "priority_lost") == 0) return 3;
     return strcmp(why, "error") == 0 || strcmp(why, "filter_error") == 0 ? 1 : 0;
 }

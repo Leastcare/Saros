@@ -14,7 +14,7 @@ SAROS runs a fixed-rate robot controller on **QNX 8.0** (in QEMU x86_64). The co
 |---|---|---|
 | v0.0 | QNX 8.0 boots in QEMU; qcc Hello World runs in the guest | **Achieved for boot and program execution.** SSH unresolved; the serial console is used instead. See `evidence/v0.0/INDEX.md` |
 | v0.1 | MuJoCo SO-101 ↔ QNX `saros-ctrl` over UDP; scripted trajectory | **Done (Phase 1, steps 1–9).** Not yet committed. See `evidence/v0.1/INDEX.md` |
-| v0.2 | QNX recorder (shared-memory ring + pulses) | Not started |
+| v0.2 | QNX recorder (shared-memory ring + pulses) | **Implemented and tested in the QNX guest** (branch `phase2-recorder`, not yet committed). See `evidence/v0.2/INDEX.md` |
 | v0.3 | LeRobot export, quality records, filter | Not started |
 | v0.4 | Comparison against a Linux/Python recorder under load | Not started |
 | v0.5 | Documentation, codelab, video | Not started |
@@ -173,6 +173,18 @@ Results are from one machine. Every timing number below comes from **QEMU TCG so
 | Loop timing in the step 9 rerun [QEMU TCG emulation] | period min/mean/max 3.994 / 10.0024 / 22.784 ms; overrun max 14.4 ms; 144 cycles late by ≥ 1 period; 3 missed states | same, `run/guest_console.log` |
 
 The two QNX runs used the same binary and the same commands, yet their worst-case timing differs by a factor of about 1.7. This is the run-to-run variation of TCG emulation on a shared WSL2 host. It is one reason no real-time claim is made.
+
+## Recorder (v0.2)
+
+`saros-rec` is a separate QNX process at SCHED_FIFO 20, below the controller's 50. It owns a shared-memory single-producer/single-consumer ring. `saros-ctrl -R /name` publishes one 168-byte record per action: cycle, echoed sim step, timestamp, the full observation the action was computed from, the action, and a CRC-32. Each record is followed by a `MsgSendPulse` notification. Publishing never blocks: if the ring is full, the record is dropped and counted. All file I/O happens in the recorder. `host/saros/verify_rec.py` checks the guest file against the simulator's own logs.
+
+Tested in the QNX 8.0 guest at 100 Hz for 60 s [QEMU TCG emulation]:
+- **Normal run:** 5999/5999 actions recorded, 0 drops. Every action is bit-exact against the simulator. Every observation matches the state the simulator sent (q/qd within 1 float32 ulp). `pidin` showed ctrl 50f and rec 20f.
+- **Stalled recorder:** 240 records dropped. Every drop was counted and accounted for, and the controller kept its 100 Hz loop through the drop window.
+
+Details, failed attempts and limitations are in `evidence/v0.2/INDEX.md`.
+
+Start the recorder first, then the controller. The exact guest commands of the verified run are in `evidence/v0.2/step4_integration/run2/guest_cmds.txt`, and the host side is `scripts/p2_run.sh`.
 
 ## Known limitations
 
