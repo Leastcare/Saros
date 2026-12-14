@@ -1,0 +1,25 @@
+# Phase 4 integrity check 2026-12-14T08:10:44+00:00, branch phase4-benchmark, base 0810045efcdbf73fb887d61b7c4a089e5a73d910
+OK   qnxvm_pristine hashes
+OK   qnxvm_boot2_preserved hashes
+OK   qnxvm_ed25519_preserved hashes
+OK   qnxvm_serialrun_preserved hashes
+OK   evidence v0.0-v0.3, third_party, docs unchanged
+OK   Phase 1-3 code, packet/recorder formats, controller, recorder, verifiers, tests unchanged
+OK   no tracked file deleted
+modified tracked files: README.md qnx/Makefile 
+new files outside evidence/v0.4:
+  host/saros/py_ctrl.py
+  host/saros/py_rec.py
+  host/saros/py_ring.py
+  qnx/tools/saros_load.c
+  scripts/p4_analyze.py
+  scripts/p4_check_cpu_samples.sh
+  scripts/p4_crosscheck_and_regress.sh
+  scripts/p4_integrity.sh
+  scripts/p4_matrix.sh
+  scripts/p4_post.sh
+  scripts/p4_py_run.sh
+  scripts/p4_qnx_run.sh
+  scripts/p4_vm_prepare.sh
+evidence/v0.4: 26 files, 117M
+run max range: 10.85 (py_c2_rec_noload_r3) .. 28.83 (qnx_c3_norec_load_r3); runs 24

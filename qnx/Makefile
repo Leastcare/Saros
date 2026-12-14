@@ -25,7 +25,18 @@ RING  = common/saros_ring.c common/saros_ring.h common/saros_wire.h
 CTRL_SRC = ctrl/saros_ctrl.c common/saros_wire.c common/saros_clamp.c common/saros_ring.c
 REC_SRC  = rec/saros_rec.c common/saros_ring.c
 
-.PHONY: host-test test wire-qnx clamp-qnx ring-qnx ctrl-qnx ctrl-faultprio-qnx rec-qnx clean
+.PHONY: host-test test wire-qnx clamp-qnx ring-qnx ctrl-qnx ctrl-faultprio-qnx rec-qnx load-qnx bench-host clean
+
+# v0.4 benchmark helpers (not part of the controller/recorder): CPU load generator (QNX + Linux from one source),
+# host shared library of the SAME ring code for the Linux/Python baseline
+load-qnx: $(BQ)/saros-load
+$(BQ)/saros-load: tools/saros_load.c | $(BQ)
+	$(QCC) $(QNXFLAGS) -o $@ tools/saros_load.c
+bench-host: $(BH)/saros-load $(BH)/libsaros_ring.so
+$(BH)/saros-load: tools/saros_load.c | $(BH)
+	$(CC_HOST) $(HOSTFLAGS) -o $@ tools/saros_load.c
+$(BH)/libsaros_ring.so: $(RING) | $(BH)
+	$(CC_HOST) $(HOSTFLAGS) -fPIC -shared -o $@ common/saros_ring.c
 
 # v0.2 recorder for QNX 8.0 x86_64 -> build/qnx/saros-rec
 rec-qnx: $(BQ)/saros-rec

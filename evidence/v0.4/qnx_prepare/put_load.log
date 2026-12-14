@@ -1,0 +1,29 @@
+# put qnx/build/upload/saros-load -> /data/home/root/saros/saros-load, 10000 bytes, sha256 1f44bb0b979790fab7540c9a256f821c08c43c86872e12f08f6d1795a203bd44, 176 base64 lines
+
+### [1] rm -f '/data/home/root/saros/saros-load.b64' '/data/home/root/saros/saros-load'; : > '/data/home/root/saros/saros-load.b64'
+rm -f '/data/home/root/saros/saros-load.b64' '/data/home/root/saros/saros-load'; : > '/data/home/root/saros/saros-load.b64'; echo MK""RD_1
+MKRD_1
+
+# upload lines sent: 176, console timeouts: 0
+
+### [178] base64 -d '/data/home/root/saros/saros-load.b64' > '/data/home/root/saros/saros-load'; echo decode_rc=$?; rm -f '/data/home/root/saros/saros-load.b64'
+
+# base64 -d '/data/home/root/saros/saros-load.b64' > '/data/home/root/saros/saros-load'; echo decode_rc=$?; rm -f '/data/home/root/saros/saros-load.b64'; echo MK""RD_178
+decode_rc=0
+MKRD_178
+
+
+### [179] chmod 755 '/data/home/root/saros/saros-load'; ls -l '/data/home/root/saros/saros-load'
+# chmod 755 '/data/home/root/saros/saros-load'; ls -l '/data/home/root/saros/saros-load'; echo MK""RD_179
+-rwxr-xr-x  1 root root 10000 2026-12-14 07:13 /data/home/root/saros/saros-load
+MKRD_179
+
+
+### [180] openssl dgst -sha256 '/data/home/root/saros/saros-load'
+# openssl dgst -sha256 '/data/home/root/saros/saros-load'; echo MK""RD_180
+SHA2-256(/data/home/root/saros/saros-load)= 1f44bb0b979790fab7540c9a256f821c08c43c86872e12f08f6d1795a203bd44
+MKRD_180
+
+# host sha256  1f44bb0b979790fab7540c9a256f821c08c43c86872e12f08f6d1795a203bd44
+# guest sha256 1f44bb0b979790fab7540c9a256f821c08c43c86872e12f08f6d1795a203bd44
+# RESULT MATCH

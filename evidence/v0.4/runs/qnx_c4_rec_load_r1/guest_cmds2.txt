@@ -1,0 +1,4 @@
+@60 n=0; while pidin arg | grep -q "[s]aros-(rec|load)"; do sleep 1; n=$((n+1)); [ $n -gt 50 ] && break; done; echo "waited $n s"
+cat /data/home/root/saros/b_qnx_c4_rec_load_r1.recout; ls -l /data/home/root/saros/b_qnx_c4_rec_load_r1.rec
+cat /data/home/root/saros/b_qnx_c4_rec_load_r1.load
+ls /dev/shmem

@@ -1,0 +1,18 @@
+
+### [1] n=0; while pidin arg | grep -q "[s]aros-(rec|load)"; do sleep 1; n=$((n+1)); [ $n -gt 50 ] && break; done; echo "waited $n s"
+n=0; while pidin arg | grep -q "[s]aros-(rec|load)"; do sleep 1; n=$((n+1)); [ $n -gt 50 ] && break; done; echo "waited $n s"; echo MK""RD_1
+waited 0 s
+MKRD_1
+
+### [2] cat /data/home/root/saros/b_qnx_c3_norec_load_r2.load
+
+# cat /data/home/root/saros/b_qnx_c3_norec_load_r2.load; echo MK""RD_2
+saros-load: workers=2 duty_pct=75 window_ms=10 seconds=70
+MKRD_2
+
+
+### [3] ls /dev/shmem
+# ls /dev/shmem; echo MK""RD_3
+pci  slogger2
+MKRD_3
+

@@ -16,7 +16,7 @@ SAROS runs a fixed-rate robot controller on **QNX 8.0** (in QEMU x86_64). The co
 | v0.1 | MuJoCo SO-101 ↔ QNX `saros-ctrl` over UDP; scripted trajectory | **Done (Phase 1, steps 1–9).** Not yet committed. See `evidence/v0.1/INDEX.md` |
 | v0.2 | QNX recorder (shared-memory ring + pulses) | **Implemented and tested in the QNX guest** (branch `phase2-recorder`, not yet committed). See `evidence/v0.2/INDEX.md` |
 | v0.3 | LeRobot export, quality records, filter | **Implemented and tested** (branch `phase3-dataset`, not yet committed). See `evidence/v0.3/INDEX.md` |
-| v0.4 | Comparison against a Linux/Python recorder under load | Not started |
+| v0.4 | Comparison against a Linux/Python recorder under load | **Benchmark run and analysed** (branch `phase4-benchmark`, not yet committed). See `evidence/v0.4/REPORT.md` |
 | v0.5 | Documentation, codelab, video | Not started |
 
 ## How control works (v0.1)
@@ -208,6 +208,30 @@ cd ~/saros && PYTHONPATH=host ~/lerobot-venv/bin/python -m saros.export_lerobot 
 PYTHONPATH=host ~/lerobot-venv/bin/python -m saros.validate_lerobot --export <new_dir> --which accepted --out <report.json>
 ```
 These are the install commands that were run (`evidence/v0.3/step1_lerobot/`). The third line replaces the PyPI torchvision that the second line installs, which does not work with the CPU torch.
+
+## Benchmark (v0.4)
+
+**Method.** The verified QNX controller and recorder (Phase 2 binaries, unchanged) are compared with a Linux/Python baseline, `py_ctrl.py` / `py_rec.py`. The baseline uses the same simulator, trajectory, packets and C filter, and the same C SPSC ring and recorder file format. Each of 4 configurations (load on/off × recorder on/off) ran 3 times for 60 s at 100 Hz, in rotated order. Loop periods are computed with the same method for both platforms, from each controller's own CLOCK_MONOTONIC timestamps, and the two clocks are never combined.
+
+**Environment.**
+- QNX: QEMU 8.2.2 TCG, 2 vCPU, on WSL2. The controller runs SCHED_FIFO 50 and the recorder 20.
+- Linux: Ubuntu 24.04.5 on WSL2, 12 logical CPUs (Ryzen 5 5600H). Python 3.12.3, SCHED_OTHER, because real-time priority isn't available without root.
+- Load: the same C load generator on both. 2 guest workers at priority 10 achieved about 65 % busy; 12 host workers at nice 0 achieved about 74 %.
+
+**Results** (QNX = QEMU TCG emulation under WSL2):
+- **Correctness:** all 24 runs pass P1–P6, and all 12 recorder runs pass integrity and the independent pairing check with 0 dropped records.
+- **No load:** both controllers keep a 10.000 ms mean, with deadline misses (>11 ms) below 0.07 %. QNX has the lower p99 (10.38 vs 10.52 ms) and Python the lower mean jitter (0.08 vs 0.12 ms).
+- **CPU load with recorder:** Python reaches p99 12.0 ms with 1.42 % deadline misses, against QNX 10.29 ms with 0.16 %, in 9/9 run pairs (exact p = 0.10).
+- **Per-run maximum periods:** 10.85–28.83 ms, on both platforms.
+- **Recorder publish cost:** QNX mean 39–60 µs, Python mean 76–122 µs.
+
+**Limitations.**
+- An emulated guest is compared with a native process.
+- The scheduling classes differ (SCHED_FIFO in the guest, no real-time priority on Linux), and the loads differ.
+- QNX `pidin times` CPU values are not reliable.
+- One machine, 3 repeats per configuration. No claim is made about QNX on physical hardware.
+
+Reproduction commands and the full results are in `evidence/v0.4/REPORT.md`.
 
 ## Known limitations
 

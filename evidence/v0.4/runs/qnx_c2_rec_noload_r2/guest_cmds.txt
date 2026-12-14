@@ -1,0 +1,6 @@
+rm -f /data/home/root/saros/b_qnx_c2_rec_noload_r2.*; ls /dev/shmem
+( ( /data/home/root/saros/saros-rec -n /saros_qnx_c2_rec_noload_r2 -o /data/home/root/saros/b_qnx_c2_rec_noload_r2.rec -c 1024 -P 20 -t 20 -w 60 -i 10 > /data/home/root/saros/b_qnx_c2_rec_noload_r2.recout 2>&1; echo "saros-rec exit=$?" >> /data/home/root/saros/b_qnx_c2_rec_noload_r2.recout ) & ); sleep 2; cat /data/home/root/saros/b_qnx_c2_rec_noload_r2.recout
+( ( /data/home/root/saros/saros-ctrl-v02 -d 60 -R /saros_qnx_c2_rec_noload_r2 > /data/home/root/saros/b_qnx_c2_rec_noload_r2.ctrl 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/b_qnx_c2_rec_noload_r2.ctrl ) & ); echo started
+@30 sleep 5; echo '--- cpu sample A (~5 s)'; pidin times | grep -E "^ +pid|[s]aros-(ctrl|rec|load)"
+@70 sleep 50; echo '--- cpu sample B (~55 s)'; pidin times | grep -E "^ +pid|[s]aros-(ctrl|rec|load)"
+@150 n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "ctrl waited $n s"; cat /data/home/root/saros/b_qnx_c2_rec_noload_r2.ctrl

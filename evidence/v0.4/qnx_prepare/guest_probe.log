@@ -1,0 +1,78 @@
+
+### [1] openssl dgst -sha256 /data/home/root/saros/saros-ctrl-v02 /data/home/root/saros/saros-rec /data/home/root/saros/saros-load
+openssl dgst -sha256 /data/home/root/saros/saros-ctrl-v02 /data/home/root/saros/saros-rec /data/home/root/saros/saros-load; echo MK""RD_1
+SHA2-256(/data/home/root/saros/saros-ctrl-v02)= 29405aa97480998307051b1649a1107626e7b6bf6e62d8f9fddf79f73ad02153
+SHA2-256(/data/home/root/saros/saros-rec)= 14cdd1ccf03daa7c493b11f30adcad109f7341b4701b9a64edaf7cd570269db4
+SHA2-256(/data/home/root/saros/saros-load)= 1f44bb0b979790fab7540c9a256f821c08c43c86872e12f08f6d1795a203bd44
+MKRD_1
+
+
+### [2] sync; sync
+# sync; sync; echo MK""RD_2
+MKRD_2
+
+
+### [3] uname -a; pidin info | head -12
+# uname -a; pidin info | head -12; echo MK""RD_3
+QNX qnxdr 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:868MB/1023MB BootTime:Dec 14 07:12:52 UTC 2026
+Processes: 18, Threads: 109
+Processor1: 686 AMD 686 F6M6S3 3286MHz FPU 
+Processor2: 686 AMD 686 F6M6S3 3286MHz FPU 
+MKRD_3
+
+
+### [4] ( ( /data/home/root/saros/saros-load -w 1 -d 50 -t 4 > /data/home/root/saros/load_probe.out 2>&1 ) & ); sleep 2; pidin times | head -3; pidin times | grep -E "saros-load|pid"
+# ( ( /data/home/root/saros/saros-load -w 1 -d 50 -t 4 > /data/home/root/saros/load_probe.out 2>&1 ) & ); sleep 2; pidin times | head -3; pidin times | grep -E "saros-load|pid"; echo MK""RD_4
+     pid name                             sid  start time   utime  stime cutime cstime
+       1 /proc/boot/procnto-smp-instr       1 Dec 14 07:12 32.610  0.000  1.031  0.000
+   16387 proc/boot/slogger2                 1 Dec 14 07:12  0.078  0.000  0.000  0.000
+     pid name                             sid  start time   utime  stime cutime cstime
+  679952 a/home/root/saros/saros-load   57351 Dec 14 07:13  0.017  0.000  0.000  0.000
+  692243 a/home/root/saros/saros-load   57351 Dec 14 07:13  0.968  0.000  0.000  0.000
+  712706 proc/boot/pidin                57351 Dec 14 07:13  0.015  0.000  0.000  0.000
+MKRD_4
+
+
+### [5] sleep 3; cat /data/home/root/saros/load_probe.out
+# sleep 3; cat /data/home/root/saros/load_probe.out; echo MK""RD_5
+saros-load: workers=1 duty_pct=50 window_ms=10 seconds=4
+saros-load worker 0: windows=364 busy_fraction=0.454 (target 0.50) wall_s=4.01
+saros-load: done, workers_failed=0
+MKRD_5
+
+
+### [6] pidin -h 2>&1 | head -30
+# pidin -h 2>&1 | head -30; echo MK""RD_6
+pidin [options] argument - display system stats
+-d delay   delay period in tenths of a second
+-F format  a string consisting of format identifiers
+-f formats contiguous string of format codes (-f mbe = -F %m %b %e)
+-h         this message
+-k         print PID & NID data until an error occurs
+-l         display statistics at intervals decided by -d option
+-M formats format string (as in printf())
+-o prio    run at prio priority
+-P pid     process family (pid or name) you are interested in
+-p pid     process (pid or name) you are interested in
+-v         verbose output
+
+If no format is given, then "%a %b %28n %p %J %B" is used
+If no memory format is given, then "%M @%> %? %< %=" is used
+
+Formats
+A - arguments
+B - what you are blocked on
+C - children of the process (may not work for all processes)
+D - debug flags (may not work for all processes)
+E - environment
+F - thread flags
+G - siblings of the process (may not work for all processes)
+H - extended scheduling
+I - pid and tid
+J - state of the threads (sorted by tid) of the processes
+K - what kernel call was executed last
+L - session id of the process
+M - memory owned by the pid
+MKRD_6
+

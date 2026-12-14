@@ -1,0 +1,8 @@
+2026-12-14T07:37:10+00:00
+Linux HP-PAVILLION-15 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+12
+model name	: AMD Ryzen 5 5600H with Radeon Graphics
+               total        used        free      shared  buff/cache   available
+Mem:            3584         411        1540           4        1715        3173
+0.63 0.96 0.90 1/236 2699
+python 3.12.3 mujoco 4.1.0 numpy 2.5.5
