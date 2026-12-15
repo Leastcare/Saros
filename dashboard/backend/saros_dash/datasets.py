@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 
 from .parse import load_json
-from .paths import EVIDENCE, REPO, VAR, rel, safe_path
+from .paths import EVIDENCE, REPO, SCAN_ROOTS, VAR, rel, safe_path  # noqa: F401
 
 
 def _validation(d: Path, which):
@@ -33,7 +33,7 @@ def _files(d: Path):
 
 def list_sets():
     sets = []
-    for root in (EVIDENCE, VAR):
+    for root in SCAN_ROOTS:
         if not root.exists():
             continue
         for dp, dn, fs in os.walk(root):

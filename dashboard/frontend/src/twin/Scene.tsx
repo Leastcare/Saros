@@ -10,6 +10,7 @@ import { Robot, displayed, meshesLoading } from "./Robot";
 import { pose, view, useView, type Preset } from "./store";
 import { replay } from "./replay";
 import { liveFeed } from "./live";
+import { apiUrl } from "../api";
 
 export type Layout = "stage" | "lab" | "dock";
 
@@ -93,12 +94,18 @@ function Bridge() {
       });
       return out;
     };
-    (window as unknown as { __saros: unknown }).__saros = {
-      displayed, pose, replay, view, bodies, meshesLoading, live: liveFeed,
-      frames: () => frames.current,
-      camera: () => ({ pos: camera.position.toArray(), target: controls?.target.toArray() ?? null }),
-      render: () => ({ calls: gl.info.render.calls, triangles: gl.info.render.triangles, geometries: gl.info.memory.geometries, textures: gl.info.memory.textures }),
-    };
+    // development / test hook only: installed when the backend says so (local mode); never in the public demo
+    let on = true;
+    fetch(apiUrl("/health")).then((r) => r.json()).then((h: { test_hooks?: boolean }) => {
+      if (!on || h.test_hooks !== true) return;
+      (window as unknown as { __saros: unknown }).__saros = {
+        displayed, pose, replay, view, bodies, meshesLoading, live: liveFeed,
+        frames: () => frames.current,
+        camera: () => ({ pos: camera.position.toArray(), target: controls?.target.toArray() ?? null }),
+        render: () => ({ calls: gl.info.render.calls, triangles: gl.info.render.triangles, geometries: gl.info.memory.geometries, textures: gl.info.memory.textures }),
+      };
+    }).catch(() => undefined);
+    return () => { on = false; };
   }, [scene, camera, controls, gl]);
   return null;
 }

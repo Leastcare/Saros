@@ -76,6 +76,19 @@ Recorder, Dataset and Benchmark show the twin in a docked column on screens at l
 - **LIVE:** `/api/live/joints` is polled at ~10 Hz. It returns the last state and command rows of the running simulator's logs. The pose is the simulator's logged observation q, and the display moves toward the latest real sample (critically damped, never ahead of it). If the log is older than 1.5 s, a poll fails, or the sim step stops advancing, the feed is **stale** and the arm holds still. After the run ends it keeps holding the last live sample (`LIVE · ENDED`) until you switch to replay. The origin is labelled from the adapter's process detection: QNX saros-ctrl in the QEMU guest, or HOST-ONLY fake_ctrl / py_ctrl.
 - **REPLAY:** a recorder file (`/api/recordings/trajectory`; pose = `obs_q` of each record, with action, CRC, gap and pairing) or a run's simulator logs (`/api/runs/trajectory`; pose = sim_state q per sim step, with the applied command). Time base is the recorded simulator time, so 1× is the recorded rate. The display is linear between two consecutive real samples. Across missing records it **holds** the last real sample for the real duration of the gap, shown amber on the scrubber. Readouts always show the sample's recorded values, never the interpolated display pose.
 
+## Deployment modes
+
+| | `SAROS_DEPLOYMENT_MODE=local` (default) | `SAROS_DEPLOYMENT_MODE=demo` (public) |
+|---|---|---|
+| Data | `evidence/`, `runs/`, `dashboard/var/` of this repository | curated tree built from `deploy/demo_manifest.json` (allowlist, SHA-256 per file) |
+| Live system | observed from the host (`/proc`, UDP port, QEMU console log) | never inspected; always OFFLINE |
+| Writes / processes | host-only runs, quality/export jobs, fault-lab runs (to `dashboard/var/`) | every non-GET request returns 403; no subprocess is started |
+| Fault lab | runs new scenarios on isolated copies | shows a pre-generated session (`generated/faults/`, labelled GENERATED) |
+| API docs, browser test hook | enabled | disabled |
+| Frontend | served by the backend or Vite (`/api` same origin) | built with `VITE_API_BASE_URL`, deployed on Vercel |
+
+See `deploy/README.md` for the Vercel and Render settings.
+
 ## Data sources and modes
 
 Every view carries a provenance stamp (`LIVE` / `RECORDED` / `GENERATED` / `OFFLINE` / `ERROR`, plus the file path and time).

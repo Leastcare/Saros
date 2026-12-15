@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { fileUrl, post, useApi } from "../api";
 import { Btn, Check, Explain, Field, fmt, KV, Section, Seg, SourceTag, StateBlock } from "../components/ui";
 import type { DataSet, DataSetDetail, Episode, Job } from "../types";
+import { READ_ONLY_NOTE, useSys } from "../App";
 
 export default function Dataset() {
   const list = useApi<{ sets: DataSet[] }>("/datasets", undefined, 10000);
@@ -103,7 +104,8 @@ function Episodes({ eps, sel, onSel }: { eps: Episode[]; sel: number | null; onS
           );
         })}
       </div>
-      <table className="mono mt-6 w-full text-[11.5px]">
+      <div className="scroll-thin mt-6 overflow-x-auto">
+      <table className="mono w-full min-w-[900px] text-[11.5px] [&_td]:pr-3 [&_th]:whitespace-nowrap [&_th]:pr-3">
         <thead className="text-left text-[10px] uppercase tracking-[0.1em] text-mute"><tr className="border-b hair">
           <th className="py-1.5 font-normal">ep</th><th className="font-normal">status</th><th className="font-normal">frames</th><th className="font-normal">missing</th><th className="font-normal">crc</th>
           <th className="font-normal">pairing</th><th className="font-normal">non-finite</th><th className="font-normal">limits</th><th className="font-normal">timestamps</th><th className="font-normal">complete</th><th className="font-normal">LeRobot</th><th className="font-normal">reasons</th></tr></thead>
@@ -118,6 +120,7 @@ function Episodes({ eps, sel, onSel }: { eps: Episode[]; sel: number | null; onS
             <td className="max-w-[320px] truncate text-amber" title={e.reasons.join("; ")}>{e.reasons.join("; ") || <span className="text-dim">—</span>}</td>
           </tr>))}</tbody>
       </table>
+      </div>
     </Section>
   );
 }
@@ -200,6 +203,7 @@ function Files({ D }: { D: DataSetDetail }) {
 }
 
 function Jobs() {
+  const { readOnly } = useSys();
   const recs = useApi<{ recordings: { id: string; records: number }[] }>("/recordings");
   const jobs = useApi<{ jobs: Job[] }>("/jobs", undefined, 2000);
   const [rec, setRec] = useState("");
@@ -215,11 +219,12 @@ function Jobs() {
             {(recs.data?.recordings ?? []).map((r) => <option key={r.id} value={r.id}>{r.id}</option>)}
           </select>
           <div className="flex flex-wrap gap-3">
-            <Btn disabled={!rec || running} onClick={() => run("quality")} title="python -m saros.quality">Run quality analysis</Btn>
-            <Btn tone="lime" disabled={!rec || running} onClick={() => run("export")} title="saros.export_lerobot + saros.validate_lerobot (LeRobot venv)">Export + validate (LeRobot)</Btn>
+            <Btn disabled={readOnly || !rec || running} onClick={() => run("quality")} title="python -m saros.quality">Run quality analysis</Btn>
+            <Btn tone="lime" disabled={readOnly || !rec || running} onClick={() => run("export")} title="saros.export_lerobot + saros.validate_lerobot (LeRobot venv)">Export + validate (LeRobot)</Btn>
           </div>
           <p className="text-[12px] leading-relaxed text-mute">Calls <span className="mono text-ink">saros.quality</span>, or <span className="mono text-ink">saros.export_lerobot</span> followed by <span className="mono text-ink">saros.validate_lerobot</span>
             (LeRobot 0.7.1 venv). Inputs are read only; results appear in the list above as GENERATED (export ≈ 30–60 s).</p>
+          {readOnly && <p className="mono text-[11px] text-amber" role="note">{READ_ONLY_NOTE}</p>}
           {err && <p className="mono text-[11px] text-red" role="alert">{err}</p>}
         </div>
         <div>

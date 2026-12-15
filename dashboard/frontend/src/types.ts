@@ -14,6 +14,7 @@ export interface Status {
   host_controller: { pid: number; kind: string }[];
   latest_recorded: { run: string; started: string; recording: string } | null;
   catalog: { runs: number; recordings: number };
+  deployment?: { mode: "local" | "demo"; read_only: boolean; data: { files: number; manifest_sha256: string | null; built_from_commit: string | null } | null };
 }
 
 export interface StateRow { sim_step: number; sim_time_ns: number; episode_id: number; flags: number; q: number[]; qd: number[]; target: number[]; host_tx_ns: number }

@@ -181,6 +181,11 @@ def proof(relpath, i=None, cycle=None):
     item("finite", "Finite values", not C["nonfinite"][i],
          "observation and action are finite" if not C["nonfinite"][i] else "NaN/Inf in observation or action",
          "saros.quality non_finite")
+    # the file this record comes from: saros.quality's file gate (a failing file rejects every episode in it)
+    gate, eps = _episodes(relpath, safe_path(relpath).stat().st_mtime)
+    item("file", "Recording file integrity", bool(gate["ok"]),
+         "file structure, trailer, whole-file CRC-32, completion and loss accounting are valid" if gate["ok"]
+         else "File integrity failure: " + "; ".join(gate["errors"][:3]), "saros.quality file gate · verify_rec R1/R3")
     X = D.get("simulator_crosscheck")
     if X:
         if X.get("cmd_found"):
@@ -209,7 +214,6 @@ def proof(relpath, i=None, cycle=None):
         if X:
             parts.append("confirmed by the simulator's own log")
         explanation = "PASS: " + ", ".join(parts) + "."
-    gate, eps = _episodes(relpath, safe_path(relpath).stat().st_mtime)
     e = eps.get(int(r["obs_episode_id"]))
     vr = recordings.summary(relpath, light=True).get("verify_rec")
     bad_idx = C["bad_idx"].tolist()

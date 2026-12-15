@@ -7,23 +7,31 @@ export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
+// Backend origin. Empty (default) = same origin: the local backend serves the UI or the Vite dev server proxies /api.
+// Production (Vercel): VITE_API_BASE_URL = the public backend URL. It is compiled into public JS, so it is never a secret.
+export const API_BASE = String(import.meta.env.VITE_API_BASE_URL ?? "").trim().replace(/\/+$/, "");
+export const apiUrl = (path: string) => API_BASE + "/api" + path;
+const UNREACHABLE = API_BASE ? "backend unreachable (" + API_BASE + ")" : "adapter unreachable (is the SAROS dashboard backend running on :8765?)";
+
 export async function get<T>(path: string, params?: Record<string, string | number | undefined>): Promise<T> {
   const q = params ? "?" + new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined).map(([k, v]) => [k, String(v)])).toString() : "";
   let r: Response;
-  try { r = await fetch("/api" + path + q); } catch { throw new ApiError(0, "adapter unreachable (is the SAROS dashboard backend running on :8765?)"); }
+  try { r = await fetch(apiUrl(path + q)); } catch { throw new ApiError(0, UNREACHABLE); }
   const body = await r.json().catch(() => null);
   if (!r.ok) throw new ApiError(r.status, body?.error ?? r.statusText);
   return body as T;
 }
 
 export async function post<T>(path: string, data: unknown): Promise<T> {
-  const r = await fetch("/api" + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+  let r: Response;
+  try { r = await fetch(apiUrl(path), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) }); }
+  catch { throw new ApiError(0, UNREACHABLE); }
   const body = await r.json().catch(() => null);
   if (!r.ok) throw new ApiError(r.status, body?.error ?? r.statusText);
   return body as T;
 }
 
-export const fileUrl = (path: string) => "/api/file?" + new URLSearchParams({ path }).toString();
+export const fileUrl = (path: string) => apiUrl("/file?" + new URLSearchParams({ path }).toString());
 
 export interface Q<T> { data: T | null; error: string | null; loading: boolean; at: number | null; reload: () => void }
 

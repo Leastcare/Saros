@@ -14,7 +14,7 @@ import threading
 import time
 from datetime import datetime, timezone
 
-from .paths import HOST, LEROBOT_PY, REPO, SAROS_PY, rel, safe_path, var_dir
+from .paths import HOST, LEROBOT_PY, READ_ONLY, REPO, SAROS_PY, rel, safe_path, var_dir
 from .live import event, _udp_bound
 
 _jobs = {}
@@ -56,6 +56,8 @@ def _run_steps(job, steps):
 
 
 def start(kind, recording=None, duration=30):
+    if READ_ONLY:  # second line of defence; the API already refuses every write in the public demo
+        raise PermissionError("read-only public demo: jobs and processes are disabled")
     with _lock:
         if any(j["state"] in ("queued", "running") for j in _jobs.values()):
             raise RuntimeError("another dashboard job is running")
@@ -121,6 +123,8 @@ def _watch_host_run(job):
 
 def stop_host_run():
     """Stops ONLY processes the dashboard itself started (by PID)."""
+    if READ_ONLY:
+        raise PermissionError("read-only public demo: jobs and processes are disabled")
     for j in _jobs.values():
         if j["kind"] == "host_run" and j["state"] == "running":
             j["stop_requested"] = True

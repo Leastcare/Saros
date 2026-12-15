@@ -26,7 +26,8 @@ from .paths import REPO, rel, safe_path
 
 def is_fault_copy(relpath):
     """Isolated copies written by the fault-injection lab (dashboard/var/faults/); never real experiment data."""
-    return relpath.startswith("dashboard/var/faults")  # faults/ (UI) and faults_test/ (backend tests)
+    # dashboard/var/faults (UI), dashboard/var/faults_test (backend tests), generated/faults (pre-generated demo results)
+    return relpath.startswith(("dashboard/var/faults", "generated/faults"))
 
 
 def _bits(a):

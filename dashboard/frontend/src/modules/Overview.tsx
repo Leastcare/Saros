@@ -1,7 +1,7 @@
 // 01 · Mission Control. The twin owns the viewport; the system state sits around it as instrument plates.
 import { useMemo } from "react";
 import { motion } from "motion/react";
-import { useApi } from "../api";
+import { API_BASE, useApi } from "../api";
 import { useSys } from "../App";
 import { Check, Field, fmt, Section, SourceTag, StateBlock } from "../components/ui";
 import { Spark } from "../components/charts";
@@ -62,7 +62,7 @@ export default function Overview() {
             </motion.div>
             <Plate title="Link · host side" src={s ? (s.mode === "LIVE" ? "LIVE" : "OFFLINE") : "ERROR"}>
               <div className="grid grid-cols-2 gap-x-5 gap-y-3">
-                <Field k="Adapter" v={status.error ? "UNREACHABLE" : "CONNECTED"} tone={status.error ? "bad" : "ok"} hint="dashboard backend on :8765" />
+                <Field k="Adapter" v={status.error ? "UNREACHABLE" : "CONNECTED"} tone={status.error ? "bad" : "ok"} hint={API_BASE ? "dashboard backend at " + API_BASE : "dashboard backend on :8765"} />
                 <Field k="QNX guest" v={s?.qemu.running ? "RUNNING" : "NOT RUNNING"} tone={s?.qemu.running ? "ok" : "mute"}
                   hint={s?.qemu.running ? `qemu-system-x86_64 pid ${s.qemu.pid}, ${s.qemu.accel}, cpu ${s.qemu.cpu}, ${s.qemu.smp} vCPU, ${s.qemu.mem}; boot complete: ${s.qemu.boot_complete}` : "no qemu-system-x86_64 process"} />
                 <Field k="Simulator" v={s?.sim.running ? (s.sim.fresh ? "STREAMING" : "IDLE") : "NOT RUNNING"} tone={s?.sim.running ? (s.sim.fresh ? "ok" : "warn") : "mute"}

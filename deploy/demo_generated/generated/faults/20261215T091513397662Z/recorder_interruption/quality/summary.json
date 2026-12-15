@@ -1,0 +1,85 @@
+{
+  "accepted": [],
+  "episodes": 3,
+  "file_gate": {
+    "accounting": {
+      "accounting_closes": false,
+      "attempts": 3136566470463544861,
+      "dropped_full": 2943293697965358883,
+      "final_actions": 2,
+      "notify_fail": 0,
+      "pair_errors": 0,
+      "written": 4185682113697652801
+    },
+    "errors": [
+      "bad or missing trailer (magic '\\x00\\x7f\u00f2\u00fa')",
+      "record area 503704 bytes is not a whole number of 168-byte records",
+      "file CRC-32 mismatch",
+      "trailer records_written 4185682113697652801 != 2998 records in file",
+      "recording incomplete: producer_done != 1",
+      "recorder reported write/bad/order errors",
+      "trailer loss accounting does not close"
+    ],
+    "file_crc_ok": false,
+    "header": {
+      "capacity": 1024,
+      "magic": "SRRF",
+      "poll_ms": 20,
+      "rec_prio": 20,
+      "rec_size": 168,
+      "start_ns": 184914911667,
+      "version": 1
+    },
+    "ok": false,
+    "trailer": {
+      "attempts": 3136566470463544861,
+      "bad_records": 4109669097719848166,
+      "dropped_full": 2943293697965358883,
+      "file_crc32": 3738340589,
+      "final_actions": 2,
+      "magic": "\u0000\u007f\u00f2\u00fa",
+      "max_batch": 0,
+      "notify_fail": 0,
+      "notify_ok": 0,
+      "order_errors": 12560204641778681525,
+      "pair_errors": 0,
+      "producer_done": 0,
+      "pulses_notify": 0,
+      "pulses_timer": 0,
+      "records_written": 4185682113697652801,
+      "seq_gaps": 13145253228627364770,
+      "version": 6,
+      "write_errors": 4294967340
+    }
+  },
+  "rejected": {
+    "0": [
+      "file_integrity: bad or missing trailer (magic '\\x00\\x7f\u00f2\u00fa'); record area 503704 bytes is not a whole number of 168-byte records; file CRC-32 mismatch; trailer records_written 4185682113697652801 != 2998 records in file; recording incomplete: producer_done != 1; recorder reported write/bad/order errors; trailer loss accounting does not close"
+    ],
+    "1": [
+      "file_integrity: bad or missing trailer (magic '\\x00\\x7f\u00f2\u00fa'); record area 503704 bytes is not a whole number of 168-byte records; file CRC-32 mismatch; trailer records_written 4185682113697652801 != 2998 records in file; recording incomplete: producer_done != 1; recorder reported write/bad/order errors; trailer loss accounting does not close"
+    ],
+    "2": [
+      "file_integrity: bad or missing trailer (magic '\\x00\\x7f\u00f2\u00fa'); record area 503704 bytes is not a whole number of 168-byte records; file CRC-32 mismatch; trailer records_written 4185682113697652801 != 2998 records in file; recording incomplete: producer_done != 1; recorder reported write/bad/order errors; trailer loss accounting does not close",
+      "missing_records=3136566470463541863 > 0",
+      "missing_fraction=1.0 > 0.0",
+      "incomplete_episode: start=True end=False"
+    ]
+  },
+  "schema": "saros.recording_quality/1",
+  "source_file": "rec_recorder_interruption.bin",
+  "source_file_sha256": "d934e040ddd4f168c690dafdcac3375f612e0331cd8f3dbd4639c72de6336ae7",
+  "thresholds": {
+    "max_action_limit_violations": 0,
+    "max_bad_crc_records": 0,
+    "max_missing_fraction": 0.0,
+    "max_missing_records": 0,
+    "max_nonfinite_values": 0,
+    "max_obs_q_limit_violations": 0,
+    "max_pairing_errors": 0,
+    "max_period_outliers": null,
+    "max_timestamp_order_errors": 0,
+    "min_frames": 1,
+    "require_complete_episode": true
+  }
+}

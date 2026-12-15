@@ -1,0 +1,16 @@
+# Runtime dependencies of the public demo backend (Docker image). Pinned to the versions the test suite ran with.
+# Test-only packages (pytest, httpx) are not installed in the image.
+fastapi==0.168.0
+starlette==1.10.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+uvicorn==0.57.0
+numpy==2.5.5
+anyio==4.16.0
+h11==0.16.0
+click==8.5.1
+idna==3.22
+annotated-types==0.8.0
+annotated-doc==0.0.7
+typing_extensions==4.16.0
+typing-inspection==0.4.5

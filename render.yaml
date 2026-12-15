@@ -1,0 +1,20 @@
+# Render Blueprint for the SAROS public demo backend (NOT deployed yet; review before use).
+# Frontend is deployed separately on Vercel (dashboard/frontend/vercel.json).
+services:
+  - type: web
+    name: saros-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    branch: phase4-benchmark
+    autoDeploy: false
+    healthCheckPath: /api/health
+    envVars:
+      - key: SAROS_DEPLOYMENT_MODE
+        value: demo
+      # exact origin(s) of the Vercel frontend, comma separated, e.g. https://<your-project>.vercel.app
+      - key: SAROS_CORS_ORIGINS
+        sync: false
+      # optional: regex for Vercel preview URLs, e.g. ^https://<your-project>-[a-z0-9-]+-<your-team>\.vercel\.app$
+      - key: SAROS_CORS_ORIGIN_REGEX
+        sync: false

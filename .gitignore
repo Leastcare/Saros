@@ -15,3 +15,11 @@ disk-qemu*
 ifs.bin
 # local run artefacts (copy what matters into evidence/)
 runs/
+# secrets and local configuration: never committed (examples only)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# local deployment tool state
+.vercel/

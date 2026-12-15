@@ -25,7 +25,9 @@ export const STATIONS = [
 ] as const;
 type StationId = (typeof STATIONS)[number]["id"];
 
-interface Ctx { status: Q<Status>; go: (id: StationId, q?: Record<string, string>) => void; query: URLSearchParams; live: boolean }
+interface Ctx { status: Q<Status>; go: (id: StationId, q?: Record<string, string>) => void; query: URLSearchParams; live: boolean; readOnly: boolean }
+/** Shown wherever an operation is disabled in the public demo (the backend refuses it regardless). */
+export const READ_ONLY_NOTE = "Public read-only demo: running processes, jobs and fault injection is disabled. Everything shown is packaged, recorded evidence or pre-generated results.";
 const SysCtx = createContext<Ctx | null>(null);
 export const useSys = () => useContext(SysCtx)!;
 
@@ -73,10 +75,11 @@ export default function App() {
   const latest = status.data?.latest_recorded?.recording;
   useEffect(() => { if (!live && latest && !replay.get().src) replay.load("rec", latest, { at: 330, play: !reduced() }); /* 330 = inside the first scripted waypoint move */ }, [live, latest]);
 
+  const readOnly = !!status.data?.deployment?.read_only;
   const ctx = useMemo<Ctx>(() => ({
-    status, query: route.query, live,
+    status, query: route.query, live, readOnly,
     go: (id, q) => { location.hash = "#/" + id + (q ? "?" + new URLSearchParams(q).toString() : ""); },
-  }), [status, route, live]);
+  }), [status, route, live, readOnly]);
   const st = STATIONS.find((s) => s.id === route.id)!;
   useEffect(() => { view.fly(st.preset); }, [st.preset, st.id]);
   const docked = st.layout === "dock";
@@ -143,6 +146,7 @@ function TopBar({ active, mode }: { active: StationId; mode: string }) {
             <span className={"inline-block h-1.5 w-1.5 " + (mode === "LIVE" ? "breathe rounded-full bg-lime" : mode === "ERROR" ? "rotate-45 bg-red" : mode === "RECORDED" ? "bg-ice" : "rounded-full border border-mute")} />
             {mode}
           </span>
+          {s?.deployment?.read_only && <span className="border border-amber/50 px-2 py-1 text-amber" title={READ_ONLY_NOTE} data-testid="demo-stamp">PUBLIC DEMO · READ-ONLY</span>}
           {s && <span className="hidden text-mute 2xl:inline">{s.catalog.runs} runs · {s.catalog.recordings} recordings</span>}
           <span className="hidden text-mute lg:inline"><Clock /></span>
         </div>

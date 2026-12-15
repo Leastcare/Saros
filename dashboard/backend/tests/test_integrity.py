@@ -54,7 +54,7 @@ def test_clean_cycle_passes_with_independent_simulator_check():
     p = C.get("/api/integrity/proof", params=dict(id=RUN2, cycle=3001)).json()
     assert p["verdict"] == "PASS" and p["cycle"] == 3001 and p["requested_found"]
     keys = {c["key"]: c["ok"] for c in p["checks"]}
-    assert keys == dict(crc=True, sequence=True, step=True, pairing=True, order=True, finite=True, sim_action=True, sim_obs=True)
+    assert keys == dict(crc=True, sequence=True, step=True, pairing=True, order=True, finite=True, file=True, sim_action=True, sim_obs=True)
     assert p["explanation"].startswith("PASS: CRC valid, sequence continuous")
     assert p["source"] == "RECORDED" and not p["test_copy"]
     assert p["episode_verdict"]["status"] == "ACCEPT" and p["file_gate"]["ok"] and p["failing_records"]["count"] == 0

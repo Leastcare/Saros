@@ -13,7 +13,7 @@ interface FR {
   inspect: { recording: string; i: number } | null;
 }
 interface FS {
-  source: "GENERATED" | "OFFLINE"; running: boolean; progress: string | null; error: string | null; root: string; note_delay: string;
+  source: "GENERATED" | "OFFLINE"; running: boolean; read_only?: boolean; pregenerated?: boolean; progress: string | null; error: string | null; root: string; note_delay: string;
   scenarios: Record<string, { label: string; what: string; expect: string }>;
   last: { session: string; source: string; record_index: number; created: number; results: FR[];
     summary: { injected: number; detected: number; not_detected: number; validator_errors: number; affected_cycles: number[]; episodes_rejected: number[];
@@ -39,6 +39,7 @@ export default function FaultLab({ source, onInspect }: { source: string | null;
   };
   const reset = () => { setErr(null); post("/faults/reset", {}).then(q.reload).catch((e: Error) => setErr(e.message)); };
   const L = F.last, s = L?.summary;
+  const ro = !!F.read_only;
   return (
     <div className="flex flex-col gap-10" data-testid="fault-lab">
       <p className="mono border-l-2 border-amber pl-3 text-[11.5px] leading-relaxed text-mute" role="note">
@@ -71,9 +72,11 @@ export default function FaultLab({ source, onInspect }: { source: string | null;
                 className="w-28 border hair bg-bg2 px-2 py-1.5 text-[11px] text-ink placeholder:text-dim" />
             </label>
             <div className="flex flex-wrap gap-2">
-              <Btn tone="lime" disabled={F.running || !source || !sel.length} onClick={run}>{sel.length === Object.keys(F.scenarios).length ? "run all scenarios" : `run ${sel.length} scenario(s)`}</Btn>
-              <Btn tone="red" disabled={F.running || !L} onClick={reset}>reset lab</Btn>
+              <Btn tone="lime" disabled={ro || F.running || !source || !sel.length} onClick={run}>{sel.length === Object.keys(F.scenarios).length ? "run all scenarios" : `run ${sel.length} scenario(s)`}</Btn>
+              <Btn tone="red" disabled={ro || F.running || !L} onClick={reset}>reset lab</Btn>
             </div>
+            {ro && <p className="mono text-[11px] leading-relaxed text-amber" role="note" data-testid="fault-readonly">Public read-only demo: new fault runs and reset are disabled.
+              The results below were generated beforehand by this lab with the real validators (saros.quality, saros.verify_rec) on isolated copies of {L?.source ?? "a clean recording"}.</p>}
             {F.running && <p className="mono text-[11px] text-lime" role="status">running · {F.progress} …</p>}
             {(err || F.error) && <p className="mono text-[11px] text-red" role="alert">{err ?? F.error}</p>}
             <p className="text-[11.5px] leading-relaxed text-dim">{F.note_delay}</p>

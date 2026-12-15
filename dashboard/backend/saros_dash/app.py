@@ -4,6 +4,8 @@ Every response carries `source`: LIVE (observed from a running system now), RECO
 OFFLINE (nothing running) or ERROR (could not parse/validate). Run: uvicorn saros_dash.app:app --port 8765
 """
 import functools
+import os
+import re
 import time
 from pathlib import Path
 
@@ -12,23 +14,67 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
 from . import benchmark, catalog, datasets, faults, integrity, jobs, live, model, recordings, runs
-from .paths import REPO, safe_path
+from .paths import DEMO, HOST, READ_ONLY, REPO, deployment, safe_path
 
-app = FastAPI(title="SAROS ECLIPSE API", version="0.2")
+VERSION = "0.3"
+app = FastAPI(title="SAROS dashboard API", version=VERSION,
+              docs_url=None if DEMO else "/docs", redoc_url=None, openapi_url=None if DEMO else "/openapi.json")
 app.add_middleware(GZipMiddleware, minimum_size=2048)  # trajectories (~1 MB JSON) and STL meshes compress well
 DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 _t0 = time.time()
 
+_SAFE = ("GET", "HEAD", "OPTIONS")
+
+
+@app.middleware("http")
+async def read_only_gate(request, call_next):
+    # Public demo: every state-changing request is refused here, before any route runs (backend-enforced).
+    if READ_ONLY and request.method not in _SAFE:
+        return JSONResponse(dict(source="ERROR", error="read-only public demo: %s is not allowed" % request.method,
+                                 read_only=True), status_code=403)
+    resp = await call_next(request)
+    resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+    resp.headers.setdefault("Referrer-Policy", "no-referrer")
+    resp.headers.setdefault("X-Frame-Options", "DENY")
+    if DEMO:
+        resp.headers.setdefault("Cache-Control", "public, max-age=300")
+    return resp
+
+
+# registered AFTER the read-only gate so it is the outer layer: refusals (403) also carry CORS headers and a
+# cross-origin client can read why it was refused
+# CORS: only the exact origins configured for the deployment (e.g. the Vercel frontend), no credentials, read methods
+# only in the public demo. Nothing is allowed cross-origin unless configured. Wildcards are refused.
+_origins = [o.strip().rstrip("/") for o in os.environ.get("SAROS_CORS_ORIGINS", "").split(",") if o.strip()]
+if "*" in _origins:
+    raise SystemExit("SAROS_CORS_ORIGINS must list exact origins; '*' is not accepted")
+_origin_re = os.environ.get("SAROS_CORS_ORIGIN_REGEX", "").strip() or None
+if _origins or _origin_re:
+    app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_origin_regex=_origin_re, allow_credentials=False,
+                       allow_methods=["GET", "HEAD", "OPTIONS"] if READ_ONLY else ["GET", "HEAD", "OPTIONS", "POST"],
+                       allow_headers=["content-type"], max_age=600)
+
+_PRIV = [re.escape(str(x)) for x in sorted({str(REPO), str(HOST), str(Path.home())}, key=len, reverse=True) if len(str(x)) > 1]
+_PRIV_RE = re.compile("(%s)/?" % "|".join(_PRIV)) if _PRIV else None
+
+
+def _clean(msg):
+    """Error text without absolute server paths (repo, host package, home directory)."""
+    msg = str(msg)
+    return _PRIV_RE.sub("", msg) if _PRIV_RE else msg
+
 
 def _err(e):
     if isinstance(e, (FileNotFoundError, IndexError, KeyError)):
-        return HTTPException(404, dict(source="ERROR", error=str(e) or type(e).__name__))
+        return HTTPException(404, dict(source="ERROR", error=_clean(str(e) or type(e).__name__) if not DEMO else "not found"))
     if isinstance(e, PermissionError):
-        return HTTPException(403, dict(source="ERROR", error=str(e)))
-    return HTTPException(422, dict(source="ERROR", error="%s: %s" % (type(e).__name__, e)))
+        return HTTPException(403, dict(source="ERROR", error=_clean(e)))
+    return HTTPException(422, dict(source="ERROR", error="%s: %s" % (type(e).__name__, _clean(e)) if not DEMO else
+                                   "%s: the request could not be processed" % type(e).__name__))
 
 
 def guarded(fn):
@@ -45,7 +91,9 @@ def guarded(fn):
 
 @app.get("/api/health")
 def health():
-    return dict(ok=True, repo=str(REPO), uptime_s=time.time() - _t0, server_time=time.time())
+    # no paths, no host details; test_hooks tells the frontend whether development-only browser hooks may be enabled
+    return dict(ok=True, service="saros-dashboard-api", version=VERSION, uptime_s=round(time.time() - _t0, 1),
+                server_time=time.time(), test_hooks=not DEMO, **deployment())
 
 
 @app.get("/api/status")
@@ -58,6 +106,7 @@ def status():
     S["latest_recorded"] = dict(run=latest["id"], started=latest["started"], recording=latest["recordings"][0]) if latest else None
     S["catalog"] = dict(runs=len(runs_), recordings=len(recs))
     S["source"] = S["mode"]
+    S["deployment"] = deployment()
     return S
 
 

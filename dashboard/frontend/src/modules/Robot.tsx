@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { post, useApi } from "../api";
-import { useSys } from "../App";
+import { READ_ONLY_NOTE, useSys } from "../App";
 import { Btn, Check, fmt, KV, Section, Seg, StateBlock } from "../components/ui";
 import { Lines } from "../components/charts";
 import { platformLabel, useMemoRuns, useRuns } from "../hooks";
@@ -207,7 +207,7 @@ function LoopDiagram({ live, ctrl }: { live: boolean; ctrl: string }) {
 }
 
 function HostRun() {
-  const { status } = useSys();
+  const { status, readOnly } = useSys();
   const jobs = useApi<{ jobs: Job[] }>("/jobs", undefined, 2000);
   const [dur, setDur] = useState("30");
   const [err, setErr] = useState<string | null>(null);
@@ -224,11 +224,12 @@ function HostRun() {
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Seg value={dur} onChange={setDur} options={[{ v: "15", label: "15 s" }, { v: "30", label: "30 s" }, { v: "60", label: "60 s" }]} />
-            <Btn tone="lime" disabled={!!running || busy} onClick={() => { setErr(null); post("/jobs", { kind: "host_run", duration: Number(dur) }).then(jobs.reload).catch((e) => setErr(e.message)); }}
+            <Btn tone="lime" disabled={readOnly || !!running || busy} onClick={() => { setErr(null); post("/jobs", { kind: "host_run", duration: Number(dur) }).then(jobs.reload).catch((e) => setErr(e.message)); }}
               title={busy ? "another simulator is already running" : ""}>Start host-only run</Btn>
             <Btn tone="red" disabled={!running} onClick={() => post("/jobs/stop-host-run", {}).then(jobs.reload).catch((e) => setErr(e.message))}>Stop</Btn>
             <Btn onClick={() => { status.reload(); jobs.reload(); }}>Refresh</Btn>
           </div>
+          {readOnly && <p className="mono text-[11px] text-amber" role="note">{READ_ONLY_NOTE}</p>}
           {busy && <p className="mono text-[11px] text-amber">A simulator started outside the dashboard is running; it is monitored, not controlled.</p>}
           {err && <p className="mono text-[11px] text-red" role="alert">{err}</p>}
         </div>

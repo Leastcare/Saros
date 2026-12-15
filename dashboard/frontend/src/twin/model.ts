@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { get } from "../api";
+import { apiUrl, get } from "../api";
 
 export interface MJoint { name: string; type: string; axis: [number, number, number]; pos: [number, number, number]; range: [number, number] | null }
 export interface MGeom { type: string; mesh?: string; size?: number[]; pos: [number, number, number]; quat: [number, number, number, number]; rgba: [number, number, number, number]; material: string | null; name: string | null; group: number }
@@ -22,7 +22,7 @@ export const onMeshBytes = (f: (b: number) => void) => { listeners.add(f); retur
 export function loadMesh(name: string): Promise<THREE.BufferGeometry> {
   let p = geoms.get(name);
   if (!p) {
-    p = fetch("/api/model/mesh/" + encodeURIComponent(name))
+    p = fetch(apiUrl("/model/mesh/" + encodeURIComponent(name)))
       .then((r) => { if (!r.ok) throw new Error(`mesh ${name}: HTTP ${r.status}`); return r.arrayBuffer(); })
       .then((buf) => {
         loadedBytes += buf.byteLength;

@@ -1,0 +1,15 @@
+{
+  "scenario": "crc_corruption",
+  "source_recording": "evidence/v0.2/step4_integration/run2/rec_run2.bin",
+  "source_sha256": "b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937",
+  "source_run": "evidence/v0.2/step4_integration/run2",
+  "record_index": 2999,
+  "cycle": 3000,
+  "sim_step": 2999,
+  "episode": 2,
+  "seq": 2999,
+  "injected": "one bit of record k's joint observation is flipped; CRCs are left unchanged",
+  "copy": "generated/faults/20261215T091513397662Z/crc_corruption/rec_crc_corruption.bin",
+  "copy_sha256": "4df62dd14d71b901fb8bf6a799f0e8ad681837c5c3b2572d58e63d110d30cdbb",
+  "created": "2026-12-15T09:15:15+00:00"
+}

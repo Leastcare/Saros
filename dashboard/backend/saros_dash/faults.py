@@ -24,18 +24,29 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import recordings
-from .paths import HOST, REPO, SAROS_PY, VAR, rel, safe_path
+from .paths import DEMO, GENERATED, HOST, READ_ONLY, REPO, SAROS_PY, TOOLS, VAR, rel, safe_path
 
-ROOT = VAR / "faults"
-_spec = importlib.util.spec_from_file_location("rec_tamper", REPO / "tools" / "rec_tamper.py")
-T = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(T)  # helpers only (recs_of, fix_rec_crc, assemble); its main() is not run
-HDR, REC = T.HDR, T.REC
+# local: dashboard/var/faults (or SAROS_FAULT_ROOT, used to pre-generate the demo results);
+# demo: the packaged, pre-generated results under generated/faults (read only)
+ROOT = GENERATED / "faults" if DEMO else Path(os.environ.get("SAROS_FAULT_ROOT", str(VAR / "faults"))).resolve()
+HDR, REC = 64, 168  # saros-rec file layout (same constants as tools/rec_tamper.py)
+_T = None
+
+
+def _tamper():
+    """tools/rec_tamper.py helpers (recs_of, fix_rec_crc, assemble), loaded only when faults are injected (local mode)."""
+    global _T
+    if _T is None:
+        spec = importlib.util.spec_from_file_location("rec_tamper", TOOLS / "rec_tamper.py")
+        _T = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_T)  # its main() is not run
+        assert (_T.HDR, _T.REC) == (HDR, REC)
+    return _T
 
 
 def _missing(data, recs, k):
     del recs[k]  # the record vanishes; the trailer is rewritten to match the file (as a silent loss would look)
-    return T.assemble(data, recs, written=len(recs))
+    return _tamper().assemble(data, recs, written=len(recs))
 
 
 def _crc(data, recs, k):
@@ -47,8 +58,8 @@ def _crc(data, recs, k):
 def _seqgap(data, recs, k):
     for r in recs[k:]:  # renumber: three sequence numbers skipped, no data lost
         struct.pack_into("<Q", r, 8, struct.unpack_from("<Q", r, 8)[0] + 3)
-        T.fix_rec_crc(r)
-    return T.assemble(data, recs)
+        _tamper().fix_rec_crc(r)
+    return _tamper().assemble(data, recs)
 
 
 def _interrupt(data, recs, k):
@@ -57,8 +68,8 @@ def _interrupt(data, recs, k):
 
 def _mismatch(data, recs, k):
     recs[k][40:128] = recs[k - 1][40:128]  # observation of the previous step under this record's step label
-    T.fix_rec_crc(recs[k])
-    return T.assemble(data, recs)
+    _tamper().fix_rec_crc(recs[k])
+    return _tamper().assemble(data, recs)
 
 
 SCENARIOS = {
@@ -173,7 +184,7 @@ def _work(session, src_rel, k, keys):
                 out, inspect, sc = data, k, None
             else:
                 sc = SCENARIOS[key]
-                out = sc["fn"](data, T.recs_of(data), k)
+                out = sc["fn"](data, _tamper().recs_of(data), k)
                 inspect = k + sc["inspect"]
             with open(copy, "xb") as f:
                 f.write(out)
@@ -222,6 +233,8 @@ def _work(session, src_rel, k, keys):
 
 
 def start(src_rel, record_index=None, scenarios=None):
+    if READ_ONLY:  # second line of defence; the API already refuses every write in the public demo
+        raise PermissionError("read-only public demo: fault injection is disabled; the results shown are pre-generated")
     with _lock:
         if _state["running"]:
             raise RuntimeError("a fault-lab run is in progress")
@@ -248,17 +261,21 @@ def status():
             last = json.load(open(done[-1] / "results.json"))
     return dict(source="GENERATED" if last else "OFFLINE", running=_state["running"], progress=_state["progress"],
                 error=_state["error"], last=last, root=rel(ROOT) if ROOT.exists() else "dashboard/var/faults",
+                read_only=READ_ONLY, pregenerated=DEMO,
                 scenarios={k: dict(label=v["label"], what=v["what"], expect=v["expect"]) for k, v in SCENARIOS.items()},
                 note_delay=NOTE_DELAY)
 
 
 def reset():
+    if READ_ONLY:
+        raise PermissionError("read-only public demo: reset is disabled")
     with _lock:
         if _state["running"]:
             raise RuntimeError("a fault-lab run is in progress")
         if ROOT.exists():
             r = ROOT.resolve()
-            assert r.parent == VAR.resolve() and r.name.startswith("faults")  # never anything else
+            # never anything else: only a faults* directory directly under dashboard/var or generated/
+            assert r.parent in (VAR.resolve(), GENERATED.resolve()) and r.name.startswith("faults")
             shutil.rmtree(r)
         _state.update(error=None)
         recordings._load.cache_clear()

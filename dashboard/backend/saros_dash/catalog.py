@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .parse import kv_block, load_json, num, read_text
-from .paths import EVIDENCE, SCRATCH, VAR, REPO, rel  # noqa: F401
+from .paths import EVIDENCE, SCAN_ROOTS, SCRATCH, VAR, REPO, rel  # noqa: F401
 
 CONSOLES = ("ctrl_console.log", "guest_ctrl_console.log", "guest_console.log", "fake_ctrl.log")
 REC_CONSOLES = ("rec_console.log", "guest_rec_console.log")
@@ -100,7 +100,7 @@ def scan(force=False):
     if not force and _cache["runs"] is not None and time.time() - _cache["t"] < 15:
         return _cache["runs"], _cache["recs"]
     runs, recs = [], []
-    for root in (EVIDENCE, SCRATCH, VAR):
+    for root in SCAN_ROOTS:
         if not root.exists():
             continue
         for dirpath, dirnames, files in os.walk(root):

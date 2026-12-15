@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 
 from .parse import J, cmd_row, read_text, state_row, tail_csv
-from .paths import REPO, SCRATCH, rel
+from .paths import DEMO, REPO, SCRATCH, rel
 
 FRESH_S = 3.0
 _events = []
@@ -99,8 +99,19 @@ def _console_state(tag):
                 last_ctrl_running=ctrl_run[-1] if ctrl_run else None)
 
 
+def _demo_status(now):
+    """Public demo: no live system is attached and the host is never inspected (no /proc, no sockets)."""
+    why = "public read-only demo: no live system is attached; all data is packaged, recorded evidence"
+    return dict(server_time=now, fresh_window_s=FRESH_S, qemu=dict(running=False), udp_50000_bound=False,
+                sim=dict(running=False), host_controller=[], host_recorder=[], mode="OFFLINE",
+                controller=dict(state="OFFLINE", kind=None, evidence=why),
+                recorder=dict(state="OFFLINE", kind=None, evidence=why), _live=None)
+
+
 def status():
     now = time.time()
+    if DEMO:
+        return _demo_status(now)
     P = _procs()
     qemu = next(((p, a) for p, a, c in P if a and a[0].endswith("qemu-system-x86_64")), None)
     sims = [(p, a, c) for p, a, c in P if "saros.sim_server" in a]
