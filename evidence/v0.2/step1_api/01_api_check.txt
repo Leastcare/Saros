@@ -1,0 +1,184 @@
+# Phase 2 API check, 2026-12-13T15:29:26+00:00. Headers: /home/agnib/qnx800/target/qnx/usr/include ; gcc include: /home/agnib/qnx800/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include
+######## header prototypes
+57:/* mmap() flags, 0x00-0xff */
+69:/* mmap() protection bits 0x100-0xf00 */
+78:/* mmap() flags, 0x01000-0x0ff000 */
+95: * mmap() reserved flags 0x00100000-0xfff00000.
+97: * used to pass information to mmap(). Any such attempt results in mmap()
+119: * when mmap() flags are reported.
+132:/* mmap() flags defined for compatibility and have no effect */
+229:extern void *mmap(void *__addr, size_t __len, int __prot, int __flags, int __fd, off_t __off) __ALIAS64("mmap64");
+237:static __inline void * __attribute__((__unused__)) mmap(void *__addr, size_t __len, int __prot, int __flags, int __fd, off_t __off) {
+248:extern int mlock(__const void * __addr, size_t __len);
+58:#define MAP_SHARED      0x00000001  /*!< Changes impact underlying object */
+71:#define PROT_READ       0x00000100  /*!< Pages can be read      */
+72:#define PROT_WRITE      0x00000200  /*!< Pages can be written   */
+160:#define MAP_FAILED      ((void *)-1)
+487:extern int      ftruncate(int __fd, off_t __length) __ALIAS64("ftruncate64");
+732:extern int ChannelCreate(unsigned __flags);
+739:extern int ConnectAttach(_Uint32t __nd, pid_t __pid, int __chid, unsigned __index, int __flags);
+742:extern int ConnectDetach(int __coid);
+779:extern int MsgReceivePulse(int __chid, void *__pulse, _Sizet __bytes, struct _msg_info *__info);
+793:extern int MsgSendPulse(int __coid, int __priority, int __code, long  __value);
+794:extern int MsgSendPulse_r(int __coid, int __priority, int __code, long  __value);
+369:#define _PULSE_CODE_MINAVAIL    0
+370:#define _PULSE_CODE_MAXAVAIL    127
+514:#define _NTO_CHF_FIXED_PRIORITY     0x0001u
+526:#define _NTO_CHF_PRIVATE            0x1000u
+565:#define _NTO_SIDE_CHANNEL       0x40000000U
+65:#define O_RDWR      000002  /*  Read-Write mode */
+95:#define O_CREAT     000400  /*  Opens with file create      */
+97:#define O_EXCL      002000  /*  Exclusive open          */
+######## stdatomic (compiler-provided) and lock-free macros
+-rw-r--r-- 1 agnib agnib 9360 Dec 12 18:32 /home/agnib/qnx800/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include/stdatomic.h
+83:  atomic_store_explicit (PTR, VAL, __ATOMIC_RELAXED)
+104:#define ATOMIC_INT_LOCK_FREE		__GCC_ATOMIC_INT_LOCK_FREE
+106:#define ATOMIC_LLONG_LOCK_FREE		__GCC_ATOMIC_LLONG_LOCK_FREE
+121:#define atomic_store_explicit(PTR, VAL, MO)				\
+130:  atomic_store_explicit (PTR, VAL, __ATOMIC_SEQ_CST)
+133:#define atomic_load_explicit(PTR, MO)					\
+142:#define atomic_load(PTR)  atomic_load_explicit (PTR, __ATOMIC_SEQ_CST)
+qcc: stdatomic + ATOMIC_LLONG_LOCK_FREE==2 compile OK
+######## docs: MsgSendPulse (blocking behaviour, errors)
+4-Send a pulse to a process
+5:Synopsis:
+6-#include <sys/neutrino.h>
+7:int MsgSendPulse ( int coid,
+8:                   int priority,
+9-                   int code,
+10-                   long value );
+11:int MsgSendPulse_r ( int coid,
+12:                     int priority,
+13-                     int code,
+14-                     long value );
+15-Arguments:
+--
+23-  open().
+24:priority
+25:The priority to use for the pulse, or -1 to use the priority of the calling thread.
+26:  The priority must be within the range of valid priorities, which you can determine by calling
+27:  sched_get_priority_min()
+28-  and
+29:  sched_get_priority_max().
+30:  A priority of 0 (which is reserved for the idle thread) is changed to 1.
+31-code
+32-The 8-bit pulse code.
+33-  Although code can be any 8-bit signed value, you
+--
+52-The MsgSendPulse() and MsgSendPulse_r()
+53:kernel calls send a short, nonblocking message to a process's channel via the connection
+54-identified by coid. 
+55-Use these calls to send an integer value; for pointers, use
+56-MsgSendPulsePtr() or MsgSendPulsePtr_r().
+--
+72-If there's no memory available for the pulse to be queued in
+73:the system, the kernel fails the pulse request with an error of EAGAIN.
+74:If the priority, code and value don't change, the kernel compresses the pulses
+75-by storing an 8-bit count with an already queued pulse.
+76-Note: 
+77-In order to send a pulse to a channel that was created by a different process
+--
+81-  procmgr_ability().
+82:The receiving thread's effective priority might change when you send a pulse to it.
+83-  For more information, see
+84:  Priority inheritance and messages
+85-  in the Interprocess Communication (IPC) chapter of the System Architecture guide.
+86-When you receive a pulse via the MsgReceive*()
+87-kernel call, the rcvid returned is zero. This indicates
+--
+93-is typically used in the server, and MsgSendPulse() in the client.
+94:Blocking states
+95-  None. 
+96-Returns:
+97-The only difference between the MsgSendPulse() and MsgSendPulse_r() 
+--
+107-Errors:
+108:EAGAIN
+109-The kernel had insufficient resources to enqueue the pulse.
+110-EBADF 
+111-The connection indicated by coid is no longer
+--
+114-EINVAL
+115:The specified priority is invalid (e.g., greater than 255).
+116-EPERM
+117-The calling process doesn't have the required permission; see
+118-  procmgr_ability().
+--
+152-_pulse
+153:sched_get_priority_min()
+154:sched_get_priority_max()
+155-
+######## docs: ConnectAttach (pid, chid)
+7:int ConnectAttach( uint32_t reserved,
+8:                   pid_t pid,
+9-                   int chid,
+10-                   unsigned index,
+--
+12:int ConnectAttach_r( uint32_t reserved,
+13:                     pid_t pid,
+14-                     int chid,
+15-                     unsigned index,
+--
+20:  pid
+21-The process ID of the owner of the channel.
+22:  If pid is zero, the calling process is assumed.
+23-chid
+24-The channel ID, returned by
+--
+28:  If _NTO_SIDE_CHANNEL is not set, the lowest acceptable connection ID.
+29-  The ID returned by the function will then be a file descriptor greater than or equal to this value.
+30:  If _NTO_SIDE_CHANNEL is set, the connection is created as a side channel, meaning the ID returned is from a different space
+31-  than file descriptors. In this case, any other bits in index are ignored.
+32-  Note: 
+--
+34:    Therefore, you should pass in  _NTO_SIDE_CHANNEL for index when you create a connection.
+35:    The C library creates connections at various times without _NTO_SIDE_CHANNEL (e.g., during open());
+36-    however, it's unlikely that any applications would want to call it this way.
+######## docs: shm_open
+8:int shm_open( const char * name,
+9-              int oflag,
+10-              mode_t mode );
+--
+15:              O_CREAT are set. For more information, see below.
+16-oflag
+17-  The file status flags and the file access modes of the open file description are set according
+--
+30:              O_CREAT — if the shared memory object exists, this flag has
+31:                no effect, except as noted under O_EXCL below. Otherwise, the shared
+32-                memory object is created, and its permissions are set in accordance with the value
+33-                of mode and the file mode creation mask of the process.
+34:              O_ANON — implies O_CREAT. Creates anonymous
+35-                shared memory. If O_ANON is set, name is ignored and
+36:                  O_CREAT is set.
+37:              O_EXCL — if O_EXCL and O_CREAT
+38-                are set, then shm_open() fails if the shared memory segment
+39-                exists. The check for the existence
+--
+43:                    O_EXCL and O_CREAT set.
+44-              O_TRUNC — if the shared memory object exists, and it's
+45-                successfully opened O_RDWR, the object is truncated to zero length
+--
+60:        the shared memory object (e.g., mmap()). The FD_CLOEXEC flag in fcntl() is set for this
+61-        file descriptor.
+62-If you use the file descriptor to create a handle to the object (with
+--
+93:O_CREAT and O_EXCL are set, and the named shared memory object
+94-            already exists.
+95-EINTR
+######## docs: mmap MAP_SHARED
+73:  MAP_SHARED
+74-  MAP_FIXED
+75-  The following are Unix or QNX OS extensions:
+--
+184:MAP_SHARED
+185-The mapping may be shared by many processes;
+186-  changes are propagated back to the underlying object.
+--
+191: If you don't specify either MAP_PRIVATE or MAP_SHARED,
+192-  mmap() returns MAP_FAILED and sets
+193-  errno to EINVAL. 
+--
+202:  MAP_SHARED to create a shared memory area for forked applications:
+203-  MAP_ANON | MAP_PRIVATE — a new mapping is made for the child process,
+204-    and contents of the object are initially the same as for the parent.
+######## docs: pidin/getpid

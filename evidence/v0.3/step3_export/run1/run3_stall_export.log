@@ -1,0 +1,1 @@
+{"status": "EXPORTED", "file_gate_ok": true, "accepted": [0, 2, 3], "rejected": {"1": ["missing_records=240 > 0", "missing_fraction=0.1643835616438356 > 0.0"], "4": ["incomplete_episode: start=True end=False"]}}

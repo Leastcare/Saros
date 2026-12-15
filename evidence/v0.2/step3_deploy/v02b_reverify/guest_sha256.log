@@ -1,0 +1,15 @@
+
+### [1] openssl dgst -sha256 /data/home/root/saros/saros-ctrl-v02 /data/home/root/saros/saros-rec
+openssl dgst -sha256 /data/home/root/saros/saros-ctrl-v02 /data/home/root/saros/saros-rec; echo MK""RD_1
+SHA2-256(/data/home/root/saros/saros-ctrl-v02)= 29405aa97480998307051b1649a1107626e7b6bf6e62d8f9fddf79f73ad02153
+/data/home/root/saros/saros-rec: No such file or directory
+01000000:error:80000002:system library:file_ctrl:No such file or directory:crypto/bio/bss_file.c:308:calling fopen(/data/home/root/saros/saros-rec, r)
+01000000:error:10080002:BIO routines:file_ctrl:system lib:crypto/bio/bss_file.c:311:
+MKRD_1
+
+### [2] ls /dev/shmem
+
+# ls /dev/shmem; echo MK""RD_2
+pci  slogger2
+MKRD_2
+

@@ -1,0 +1,10 @@
+# get /data/home/root/saros/b_smoke_qnx_rec_load.rec -> evidence/v0.4/runs/smoke_qnx_rec_load/rec_smoke_qnx_rec_load.bin
+
+### [1] openssl dgst -sha256 '/data/home/root/saros/b_smoke_qnx_rec_load.rec'
+openssl dgst -sha256 '/data/home/root/saros/b_smoke_qnx_rec_load.rec'; echo MK""RD_1
+SHA2-256(/data/home/root/saros/b_smoke_qnx_rec_load.rec)= 4e0acd055e7d1e7c7b122e2a8ecc359a8e9e6888fb1d751d0c797536c7708297
+MKRD_1
+# base64 lines 2948, bytes 168024, transfer 3.2 s, timeout False
+# guest sha256 4e0acd055e7d1e7c7b122e2a8ecc359a8e9e6888fb1d751d0c797536c7708297
+# host  sha256 4e0acd055e7d1e7c7b122e2a8ecc359a8e9e6888fb1d751d0c797536c7708297
+# RESULT MATCH

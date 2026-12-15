@@ -1,0 +1,4 @@
+
+### [1] mkdir -p /data/home/root/saros
+mkdir -p /data/home/root/saros; echo MK""RD_1
+MKRD_1

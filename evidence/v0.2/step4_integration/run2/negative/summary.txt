@@ -1,0 +1,4 @@
+bitflip: verify_rec exit 1 (FAILED as required); failing checks: R1_file_structure R2_record_integrity 
+swap_action: verify_rec exit 1 (FAILED as required); failing checks: R5_action_pairing 
+obs_shift: verify_rec exit 1 (FAILED as required); failing checks: R6_observation_pairing 
+drop_record: verify_rec exit 1 (FAILED as required); failing checks: R3_loss_accounting R4_completeness R8_guest_summaries 

@@ -1,0 +1,5 @@
+
+### [1] rm -f /data/home/root/saros/b_qnx_c2_rec_noload_r3.rec; sync
+rm -f /data/home/root/saros/b_qnx_c2_rec_noload_r3.rec; sync; echo MK""RD_1
+MKRD_1
+

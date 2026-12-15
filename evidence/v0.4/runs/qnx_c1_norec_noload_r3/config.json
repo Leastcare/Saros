@@ -1,0 +1,5 @@
+{"run_id": "qnx_c1_norec_noload_r3", "platform": "qnx_qemu_tcg", "recorder": "norec", "load": "noload", "duration_s": 60, "rate_hz": 100,
+ "load_workers": 0, "load_duty_pct": 0,
+ "load_window_ms": 10, "load_priority": "inherited from ksh (10)", "controller_sched": "SCHED_FIFO 50 (saros-ctrl-v02)",
+ "recorder_sched": "SCHED_FIFO 20 (saros-rec)", "clock": "guest CLOCK_MONOTONIC, QEMU TCG emulation under WSL2",
+ "vm_tag": "v04a", "started": "2026-12-14T07:33:24+00:00"}

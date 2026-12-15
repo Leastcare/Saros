@@ -1,0 +1,11 @@
+# get /data/home/root/saros/rec_run2.bin -> evidence/v0.2/step4_integration/run2/rec_run2.bin
+
+### [1] openssl dgst -sha256 '/data/home/root/saros/rec_run2.bin'
+openssl dgst -sha256 '/data/home/root/saros/rec_run2.bin'; echo MK""RD_1
+SHA2-256(/data/home/root/saros/rec_run2.bin)= b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937
+MKRD_1
+
+# base64 lines 17685, bytes 1008024, transfer 70.6 s, timeout False
+# guest sha256 b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937
+# host  sha256 b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937
+# RESULT MATCH

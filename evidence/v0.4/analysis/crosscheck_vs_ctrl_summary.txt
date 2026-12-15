@@ -1,0 +1,26 @@
+# analysis (sim_cmd.csv t_cycle_ns, consecutive action cycles) vs controller exit summary (all cycles incl. the first HELLO cycle)
+py_c1_norec_noload_r1      max summary 28.075 analysis 28.075 | mean summary 10.0000 analysis 10.0000 | min summary 0.316 analysis 0.316 | MATCH
+py_c1_norec_noload_r2      max summary 28.427 analysis 28.427 | mean summary 10.0000 analysis 10.0000 | min summary 0.163 analysis 0.163 | MATCH
+py_c1_norec_noload_r3      max summary 13.102 analysis 13.102 | mean summary 10.0000 analysis 10.0000 | min summary 6.898 analysis 6.898 | MATCH
+py_c2_rec_noload_r1        max summary 11.038 analysis 11.038 | mean summary 10.0000 analysis 10.0000 | min summary 8.989 analysis 8.989 | MATCH
+py_c2_rec_noload_r2        max summary 25.749 analysis 25.749 | mean summary 10.0000 analysis 10.0000 | min summary 0.163 analysis 0.163 | MATCH
+py_c2_rec_noload_r3        max summary 10.847 analysis 10.847 | mean summary 10.0000 analysis 10.0000 | min summary 9.170 analysis 9.170 | MATCH
+py_c3_norec_load_r1        max summary 19.582 analysis 19.582 | mean summary 10.0000 analysis 9.9991 | min summary 4.770 analysis 4.770 | MATCH
+py_c3_norec_load_r2        max summary 17.847 analysis 17.847 | mean summary 10.0000 analysis 10.0000 | min summary 2.138 analysis 2.138 | MATCH
+py_c3_norec_load_r3        max summary 20.647 analysis 20.647 | mean summary 10.0000 analysis 10.0000 | min summary 0.234 analysis 0.234 | MATCH
+py_c4_rec_load_r1          max summary 20.134 analysis 20.134 | mean summary 9.9997 analysis 9.9999 | min summary 0.186 analysis 0.186 | MATCH
+py_c4_rec_load_r2          max summary 18.604 analysis 18.604 | mean summary 10.0000 analysis 10.0000 | min summary 0.132 analysis 0.132 | MATCH
+py_c4_rec_load_r3          max summary 21.088 analysis 21.088 | mean summary 9.9996 analysis 10.0000 | min summary 0.136 analysis 0.136 | MATCH
+qnx_c1_norec_noload_r1     max summary 11.951 analysis 11.951 | mean summary 10.0000 analysis 10.0000 | min summary 8.692 analysis 8.692 | MATCH
+qnx_c1_norec_noload_r2     max summary 16.333 analysis 16.333 | mean summary 9.9999 analysis 10.0000 | min summary 3.402 analysis 3.402 | MATCH
+qnx_c1_norec_noload_r3     max summary 14.150 analysis 14.150 | mean summary 10.0000 analysis 10.0000 | min summary 5.956 analysis 5.956 | MATCH
+qnx_c2_rec_noload_r1       max summary 23.231 analysis 23.231 | mean summary 10.0024 analysis 10.0024 | min summary 8.652 analysis 8.652 | MATCH
+qnx_c2_rec_noload_r2       max summary 12.734 analysis 11.317 | mean summary 10.0000 analysis 10.0001 | min summary 7.195 analysis 8.445 | DIFF
+qnx_c2_rec_noload_r3       max summary 15.362 analysis 15.362 | mean summary 10.0001 analysis 10.0001 | min summary 4.356 analysis 4.356 | MATCH
+qnx_c3_norec_load_r1       max summary 18.806 analysis 18.806 | mean summary 10.0000 analysis 10.0000 | min summary 1.580 analysis 1.580 | MATCH
+qnx_c3_norec_load_r2       max summary 14.591 analysis 14.591 | mean summary 10.0000 analysis 10.0000 | min summary 5.450 analysis 5.450 | MATCH
+qnx_c3_norec_load_r3       max summary 28.830 analysis 28.830 | mean summary 10.0062 analysis 10.0062 | min summary 1.249 analysis 1.249 | MATCH
+qnx_c4_rec_load_r1         max summary 25.472 analysis 25.472 | mean summary 10.0027 analysis 10.0027 | min summary 6.592 analysis 6.592 | MATCH
+qnx_c4_rec_load_r2         max summary 22.447 analysis 22.447 | mean summary 10.0043 analysis 10.0043 | min summary 2.279 analysis 2.279 | MATCH
+qnx_c4_rec_load_r3         max summary 24.190 analysis 24.190 | mean summary 10.0043 analysis 10.0043 | min summary 4.298 analysis 4.298 | MATCH
+max and mean agree in 23/24 runs (min may differ: the summary includes the HELLO-to-first-action period)

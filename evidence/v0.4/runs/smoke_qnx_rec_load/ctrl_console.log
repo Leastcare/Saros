@@ -1,0 +1,58 @@
+
+### [1] rm -f /data/home/root/saros/b_smoke_qnx_rec_load.*; ls /dev/shmem
+rm -f /data/home/root/saros/b_smoke_qnx_rec_load.*; ls /dev/shmem; echo MK""RD_1
+pci  slogger2
+MKRD_1
+
+### [2] ( ( /data/home/root/saros/saros-rec -n /saros_smoke_qnx_rec_load -o /data/home/root/saros/b_smoke_qnx_rec_load.rec -c 1024 -P 20 -t 20 -w 60 -i 10 > /data/home/root/saros/b_smoke_qnx_rec_load.recout 2>&1; echo "saros-rec exit=$?" >> /data/home/root/saros/b_smoke_qnx_rec_load.recout ) & ); sleep 2; cat /data/home/root/saros/b_smoke_qnx_rec_load.recout
+
+# ( ( /data/home/root/saros/saros-rec -n /saros_smoke_qnx_rec_load -o /data/home/root/saros/b_smoke_qnx_rec_load.rec -c 1024 -P 20 -t 20 -w 60 -i 10 > /data/home/root/saros/b_smoke_qnx_rec_load.recout 2>&1; echo "saros-rec exit=$?" >> /data/home/root/saros/b_smoke_qnx_rec_load.recout ) & ); sleep 2; cat /data/home/root/saros/b_smoke_qnx_rec_load.recout; echo MK""RD_2
+saros-rec: ready shm=/saros_smoke_qnx_rec_load bytes=172288 capacity=1024 record=168 pid=794643 chid=1 SCHED_FIFO prio=20 poll_ms=20 out=/data/home/root/saros/b_smoke_qnx_rec_load.rec
+MKRD_2
+
+### [3] ( ( /data/home/root/saros/saros-load -w 2 -d 75 -p 10 -t 20 > /data/home/root/saros/b_smoke_qnx_rec_load.load 2>&1 ) & ); sleep 3
+
+# ( ( /data/home/root/saros/saros-load -w 2 -d 75 -p 10 -t 20 > /data/home/root/saros/b_smoke_qnx_rec_load.load 2>&1 ) & ); sleep 3; echo MK""RD_3
+MKRD_3
+
+### [4] ( ( /data/home/root/saros/saros-ctrl-v02 -d 10 -R /saros_smoke_qnx_rec_load > /data/home/root/saros/b_smoke_qnx_rec_load.ctrl 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/b_smoke_qnx_rec_load.ctrl ) & ); echo started
+
+# ( ( /data/home/root/saros/saros-ctrl-v02 -d 10 -R /saros_smoke_qnx_rec_load > /data/home/root/saros/b_smoke_qnx_rec_load.ctrl 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/b_smoke_qnx_rec_load.ctrl ) & ); echo started; echo MK""RD_4
+started
+MKRD_4
+
+### [5] sleep 5; echo '--- cpu sample A (~5 s)'; pidin times | grep -E "^ +pid|[s]aros-(ctrl|rec|load)"
+
+# sleep 5; echo '--- cpu sample A (~5 s)'; pidin times | grep -E "^ +pid|[s]aros-(ctrl|rec|load)"; echo MK""RD_5
+--- cpu sample A (~5 s)
+     pid name                             sid  start time   utime  stime cutime cstime
+  794643 ta/home/root/saros/saros-rec   57351 Dec 14 07:14  0.096  0.000  0.000  0.000
+  815124 a/home/root/saros/saros-load   57351 Dec 14 07:14  0.016  0.000  0.000  0.000
+  827413 a/home/root/saros/saros-load   57351 Dec 14 07:14  5.512  0.000  0.000  0.000
+  827414 a/home/root/saros/saros-load   57351 Dec 14 07:14  5.476  0.000  0.000  0.000
+  835586 me/root/saros/saros-ctrl-v02   57351 Dec 14 07:14  0.149  0.000  0.000  0.000
+MKRD_5
+
+
+### [6] sleep 50; echo '--- cpu sample B (~55 s)'; pidin times | grep -E "^ +pid|[s]aros-(ctrl|rec|load)"
+# sleep 50; echo '--- cpu sample B (~55 s)'; pidin times | grep -E "^ +pid|[s]aros-(ctrl|rec|load)"; echo MK""RD_6
+--- cpu sample B (~55 s)
+     pid name                             sid  start time   utime  stime cutime cstime
+MKRD_6
+
+### [7] n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "ctrl waited $n s"; cat /data/home/root/saros/b_smoke_qnx_rec_load.ctrl
+
+# n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "ctrl waited $n s"; cat /data/home/root/saros/b_smoke_qnx_rec_load.ctrl; echo MK""RD_7
+ctrl waited 0 s
+saros-ctrl: running host=10.0.2.2 port=50000 rate_hz=100 duration_s=10 SCHED_FIFO prio=50 (start-up current prio 50)
+saros-ctrl summary: stop=duration host=10.0.2.2 port=50000 rate_hz=100 duration_s=10 prio=50
+  cycles=1000 actions_sent=999 hello_sent=1 shutdown_sent=1 init_cycle=1 init_rejected=0
+  states_rx=999 bad_size=0 bad_magic=0 foreign_rx=0 recv_errors=0 drain_limited=0 missed_state_total=0
+  filter_rejected=0 nonfinite_blocked=0 send_errors=0 wrong_pulse=0
+  priority: policy=SCHED_FIFO expected=50 checks_passed=1000 first_pulse_current=50 current_min=50 current_max=50
+  timing [QEMU TCG emulation, guest CLOCK_MONOTONIC]: period_ms min=8.235 mean=9.9998 max=11.668; overrun_max_us=1454 overruns_ge_1ms=2 late_ge_period=0
+  recorder: shm=/saros_smoke_qnx_rec_load rec_pushed=999 rec_dropped_full=0 rec_pair_errors=0 notify_ok=999 notify_fail=0 first_notify_errno=0 final_wake_pulse=ok
+  publish cost [QEMU TCG emulation, guest CLOCK_MONOTONIC; fill+push+MsgSendPulse]: n=999 mean_us=40.75 max_us=1516.53
+saros-ctrl exit=0
+MKRD_7
+

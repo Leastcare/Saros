@@ -1,0 +1,73 @@
+{
+  "accepted": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "episodes": 5,
+  "file_gate": {
+    "accounting": {
+      "accounting_closes": true,
+      "attempts": 5999,
+      "dropped_full": 0,
+      "final_actions": 5999,
+      "notify_fail": 0,
+      "pair_errors": 0,
+      "written": 5999
+    },
+    "errors": [],
+    "file_crc_ok": true,
+    "header": {
+      "capacity": 1024,
+      "magic": "SRRF",
+      "poll_ms": 20,
+      "rec_prio": 20,
+      "rec_size": 168,
+      "start_ns": 1096574362293,
+      "version": 1
+    },
+    "ok": true,
+    "trailer": {
+      "attempts": 5999,
+      "bad_records": 0,
+      "dropped_full": 0,
+      "file_crc32": 474470400,
+      "final_actions": 5999,
+      "magic": "SRRT",
+      "max_batch": 2,
+      "notify_fail": 0,
+      "notify_ok": 5999,
+      "order_errors": 0,
+      "pair_errors": 0,
+      "producer_done": 1,
+      "pulses_notify": 6000,
+      "pulses_timer": 3271,
+      "records_written": 5999,
+      "seq_gaps": 0,
+      "version": 1,
+      "write_errors": 0
+    }
+  },
+  "rejected": {
+    "4": [
+      "incomplete_episode: start=True end=False"
+    ]
+  },
+  "schema": "saros.recording_quality/1",
+  "source_file": "rec_qnx_c4_rec_load_r3.bin",
+  "source_file_sha256": "36dae3323a235b9423ec194cb9ab755395a7aa583708989a9ffb86b09642d3e4",
+  "thresholds": {
+    "max_action_limit_violations": 0,
+    "max_bad_crc_records": 0,
+    "max_missing_fraction": 0.0,
+    "max_missing_records": 0,
+    "max_nonfinite_values": 0,
+    "max_obs_q_limit_violations": 0,
+    "max_pairing_errors": 0,
+    "max_period_outliers": null,
+    "max_timestamp_order_errors": 0,
+    "min_frames": 1,
+    "require_complete_episode": true
+  }
+}

@@ -1,0 +1,7 @@
+2026-12-14T06:44:50+00:00
+before: torch==2.15.0+cpu torchcodec==0.17.0 torchvision==0.29.2 
+      Successfully uninstalled torchvision-0.29.2
+Successfully installed torchvision-0.29.2+cpu
+after: torch==2.15.0+cpu torchcodec==0.17.0 torchvision==0.29.2+cpu 
+import OK: torch 2.15.0+cpu torchvision 0.29.2+cpu
+Successfully installed iniconfig-2.3.1 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0

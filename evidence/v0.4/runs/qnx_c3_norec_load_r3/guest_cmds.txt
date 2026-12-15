@@ -1,0 +1,6 @@
+rm -f /data/home/root/saros/b_qnx_c3_norec_load_r3.*; ls /dev/shmem
+( ( /data/home/root/saros/saros-load -w 2 -d 75 -p 10 -t 70 > /data/home/root/saros/b_qnx_c3_norec_load_r3.load 2>&1 ) & ); sleep 3
+( ( /data/home/root/saros/saros-ctrl-v02 -d 60  > /data/home/root/saros/b_qnx_c3_norec_load_r3.ctrl 2>&1; echo "saros-ctrl exit=$?" >> /data/home/root/saros/b_qnx_c3_norec_load_r3.ctrl ) & ); echo started
+@30 sleep 5; echo '--- cpu sample A (~5 s)'; pidin times | grep -E "^ +pid|[s]aros-(ctrl|rec|load)"
+@70 sleep 50; echo '--- cpu sample B (~55 s)'; pidin times | grep -E "^ +pid|[s]aros-(ctrl|rec|load)"
+@150 n=0; while pidin arg | grep -q "[s]aros-ctrl"; do sleep 1; n=$((n+1)); [ $n -gt 120 ] && break; done; echo "ctrl waited $n s"; cat /data/home/root/saros/b_qnx_c3_norec_load_r3.ctrl

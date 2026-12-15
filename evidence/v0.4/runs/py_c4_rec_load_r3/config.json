@@ -1,0 +1,4 @@
+{"run_id": "py_c4_rec_load_r3", "platform": "linux_python", "recorder": "rec", "load": "load", "duration_s": 60, "rate_hz": 100,
+ "load_workers": 12, "load_duty_pct": 75,
+ "load_window_ms": 10, "controller_sched": "SCHED_OTHER nice 0", "recorder_nice": 10,
+ "clock": "host CLOCK_MONOTONIC (Linux, WSL2)", "started": "2026-12-14T07:46:51+00:00"}

@@ -1,0 +1,3 @@
+2026-12-13T15:53:42+00:00
+mode=normal shm=/saros_run1 capacity=1024
+phase2-recorder

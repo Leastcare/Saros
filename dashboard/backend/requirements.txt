@@ -1,0 +1,6 @@
+# SAROS ECLIPSE dashboard adapter (host side). Installed into its own venv ~/dash-venv.
+fastapi
+uvicorn
+numpy==2.5.5
+httpx
+pytest

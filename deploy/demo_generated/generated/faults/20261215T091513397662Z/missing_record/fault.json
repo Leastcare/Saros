@@ -1,0 +1,15 @@
+{
+  "scenario": "missing_record",
+  "source_recording": "evidence/v0.2/step4_integration/run2/rec_run2.bin",
+  "source_sha256": "b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937",
+  "source_run": "evidence/v0.2/step4_integration/run2",
+  "record_index": 2999,
+  "cycle": 3000,
+  "sim_step": 2999,
+  "episode": 2,
+  "seq": 2999,
+  "injected": "record k is removed from the file; the trailer's records_written is rewritten to match",
+  "copy": "generated/faults/20261215T091513397662Z/missing_record/rec_missing_record.bin",
+  "copy_sha256": "5a1edbeb0e0dbdf78d875082053e8d9cfdee35549fce36c67f0ca97530baa3e0",
+  "created": "2026-12-15T09:15:14+00:00"
+}

@@ -1,0 +1,1 @@
+verify_run (recorder log) exit code: 1

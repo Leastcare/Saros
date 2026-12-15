@@ -1,0 +1,35 @@
+
+### [1] ls -l /data/home/root/saros
+ls -l /data/home/root/saros; echo MK""RD_1
+total 268
+-rwxr-xr-x  1 root root 10152 2026-12-13 07:36 api_probe
+-rw-r--r--  1 root root   624 2026-12-13 10:14 i5_run2.out
+-rw-r--r--  1 root root   758 2026-12-13 10:51 i5b_run1.out
+-rwxr-xr-x  1 root root 18344 2026-12-13 10:11 saros-ctrl
+-rwxr-xr-x  1 root root 18344 2026-12-13 10:48 saros-ctrl-faultprio-TESTONLY
+-rwxr-xr-x  1 root root 18344 2026-12-13 11:32 saros-ctrl-v01
+-rwxr-xr-x  1 root root 22440 2026-12-13 15:52 saros-ctrl-v02
+-rwxr-xr-x  1 root root 18344 2026-12-13 10:47 saros-ctrl-v2
+-rwxr-xr-x  1 root root 18192 2026-12-13 15:52 saros-rec
+-rwxr-xr-x  1 root root 10152 2026-12-13 07:36 udp_probe
+MKRD_1
+
+
+### [2] /data/home/root/saros/saros-rec -h; echo "usage exit=$?"
+# /data/home/root/saros/saros-rec -h; echo "usage exit=$?"; echo MK""RD_2
+usage: saros-rec [-n /shm_name] -o out_file [-c capacity pow2] [-P prio 1..49] [-t poll_ms] [-w wait_s] [-i idle_s]
+usage exit=2
+MKRD_2
+
+
+### [3] /data/home/root/saros/saros-ctrl-v02 -R nolead; echo "usage exit=$?"
+# /data/home/root/saros/saros-ctrl-v02 -R nolead; echo "usage exit=$?"; echo MK""RD_3
+usage: saros-ctrl [-H host] [-p port] [-r rate_hz 1..1000] [-d duration_s] [-P prio 1..253] [-R /recorder_shm]
+usage exit=2
+MKRD_3
+
+
+### [4] ls /dev/shmem
+# ls /dev/shmem; echo MK""RD_4
+pci  slogger2
+MKRD_4

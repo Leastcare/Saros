@@ -1,0 +1,9 @@
+make: Entering directory '/home/agnib/saros/qnx'
+mkdir -p build/qnx
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -Werror -o build/qnx/saros-ctrl ctrl/saros_ctrl.c common/saros_wire.c common/saros_clamp.c common/saros_ring.c -lsocket -lm
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -Werror -o build/qnx/saros-rec rec/saros_rec.c common/saros_ring.c
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -Werror -o build/qnx/saros-load tools/saros_load.c
+make: Leaving directory '/home/agnib/saros/qnx'
+91b9b4868c279c2c2351b615cc3be7aaa60f07f9945dde5de141a198f4c4d094  qnx/build/qnx/saros-ctrl
+c59834b136acc874892dc57bdc71f1bb9e7acffe2ee535862dfae090cb27112c  qnx/build/qnx/saros-rec
+exit code: 0

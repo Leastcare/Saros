@@ -1,0 +1,23 @@
+# Phase 3 integrity check 2026-12-14T06:55:39+00:00, branch phase3-dataset, base b84a09fdee22f3cbb1c5ce1d943760d3c9c14883
+OK   qnxvm_pristine hashes
+OK   qnxvm_boot2_preserved hashes
+OK   qnxvm_ed25519_preserved hashes
+OK   qnxvm_serialrun_preserved hashes
+OK   evidence v0.0/v0.1/v0.2, third_party, docs unchanged
+OK   QNX code, recorder format, simulator, Phase 1/2 verifiers, tools unchanged
+OK   no tracked file deleted
+modified tracked files: README.md 
+new files: 78
+  host/saros/export_lerobot.py
+  host/saros/quality.py
+  host/saros/recfile.py
+  host/saros/validate_lerobot.py
+  host/tests/test_quality.py
+  host/tests_lerobot/test_export_lerobot.py
+  scripts/p3_evidence.sh
+  scripts/p3_integrity.sh
+  scripts/p3_lerobot_api.sh
+  scripts/p3_lerobot_fix_torchvision.sh
+  scripts/p3_lerobot_format.sh
+  scripts/p3_lerobot_install.sh
+  + evidence/v0.3: 66 files, 3.4M

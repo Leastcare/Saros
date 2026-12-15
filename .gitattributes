@@ -6,6 +6,8 @@ docs/context_root_legacy/** -text
 docs/spec/** -text
 # Vendored third-party files must stay byte-identical to upstream.
 third_party/so101/** -text
+# Pre-generated demo results are checksummed in deploy/demo_manifest.json: keep their exact bytes (e.g. CRLF from csv).
+deploy/demo_generated/** -text
 *.core binary
 *.bin binary
 *.png binary

@@ -1,0 +1,10 @@
+{
+ "file_gate_ok": true,
+ "episodes": 1,
+ "accepted": [],
+ "rejected": {
+  "0": [
+   "incomplete_episode: start=True end=False"
+  ]
+ }
+}

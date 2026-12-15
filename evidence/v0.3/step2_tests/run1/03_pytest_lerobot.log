@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/agnib/lerobot-venv/bin/python
+rootdir: /home/agnib/saros
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+host/tests_lerobot/test_export_lerobot.py::test_export_run2_layout PASSED
+host/tests_lerobot/test_export_lerobot.py::test_lerobot_loads_and_matches_accepted PASSED
+host/tests_lerobot/test_export_lerobot.py::test_lerobot_loads_and_matches_rejected PASSED
+host/tests_lerobot/test_export_lerobot.py::test_quality_reports_written PASSED
+host/tests_lerobot/test_export_lerobot.py::test_stall_recording_export PASSED
+host/tests_lerobot/test_export_lerobot.py::test_corrupt_recording_not_exported PASSED
+host/tests_lerobot/test_export_lerobot.py::test_refuses_to_overwrite PASSED
+host/tests_lerobot/test_export_lerobot.py::test_repeatable_export parquet files byte-identical across exports: [True, True, True]
+PASSED
+host/tests_lerobot/test_export_lerobot.py::test_validator_negative_control PASSED
+
+============================== 9 passed in 36.90s ==============================
+exit code: 0

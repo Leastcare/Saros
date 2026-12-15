@@ -1,0 +1,129 @@
+{
+  "metadata": {
+    "control_period_ns": 10000000,
+    "ctrlrange_hi": [
+      1.9198600053787231,
+      1.7453299760818481,
+      1.690000057220459,
+      1.6580599546432495,
+      2.841209888458252,
+      1.7453299760818481
+    ],
+    "ctrlrange_lo": [
+      -1.9198600053787231,
+      -1.7453299760818481,
+      -1.690000057220459,
+      -1.6580599546432495,
+      -2.743849992752075,
+      -0.1745299994945526
+    ],
+    "ctrlrange_source": "saros.limits (SO-101 MJCF actuator ctrlrange)",
+    "episode_source": "saros.demos.EPISODE_STEPS / STEP_S",
+    "episode_steps": 1460,
+    "external_verification": null,
+    "joint_names": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll",
+      "gripper"
+    ]
+  },
+  "metrics": {
+    "completeness": {
+      "complete": true,
+      "has_episode_end": true,
+      "has_episode_start": true
+    },
+    "frames": {
+      "cycle_first": 4381,
+      "cycle_last": 5840,
+      "expected": 1460,
+      "first_record_index": 4380,
+      "last_record_index": 5839,
+      "recorded": 1460,
+      "sim_step_first": 4380,
+      "sim_step_last": 5839
+    },
+    "integrity": {
+      "bad_crc_records": 0,
+      "file_crc_ok": true,
+      "file_gate_ok": true
+    },
+    "joint_limits": {
+      "action_by_joint": {
+        "elbow_flex": 0,
+        "gripper": 0,
+        "shoulder_lift": 0,
+        "shoulder_pan": 0,
+        "wrist_flex": 0,
+        "wrist_roll": 0
+      },
+      "action_violations": 0,
+      "obs_q_by_joint": {
+        "elbow_flex": 0,
+        "gripper": 0,
+        "shoulder_lift": 0,
+        "shoulder_pan": 0,
+        "wrist_flex": 0,
+        "wrist_roll": 0
+      },
+      "obs_q_violations": 0
+    },
+    "missing": {
+      "gap_events": 0,
+      "missing_fraction": 0.0,
+      "missing_records": 0,
+      "seq_order_errors": 0
+    },
+    "non_finite": {
+      "action": 0,
+      "obs_q": 0,
+      "obs_qd": 0,
+      "obs_target": 0,
+      "total": 0
+    },
+    "pairing": {
+      "action_ne_clamped_target": 0,
+      "bad_filter_rc": 0,
+      "cycle_not_increasing": 0,
+      "echo_decreasing": 0,
+      "episode_id_vs_echo": 0,
+      "errors": 0,
+      "flags_vs_echo": 0,
+      "held_action_changed": 0,
+      "held_unverifiable": 0,
+      "info_echo_reused_frames": 4,
+      "info_target_rejected_frames": 0,
+      "obs_time_vs_echo": 0
+    },
+    "timestamps": {
+      "obs_sim_time_monotonic": true,
+      "order_errors": 0,
+      "period_ms_max": 12.503222,
+      "period_ms_mean": 9.999972653187115,
+      "period_ms_min": 7.454737,
+      "period_outliers_gt_1_5x": 0,
+      "source": "guest CLOCK_MONOTONIC t_cycle_ns (QEMU TCG emulation for QEMU recordings)"
+    }
+  },
+  "reasons": [],
+  "schema": "saros.episode_quality/1",
+  "sim_episode_id": 3,
+  "source_file_sha256": "b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937",
+  "status": "ACCEPT",
+  "thresholds": {
+    "max_action_limit_violations": 0,
+    "max_bad_crc_records": 0,
+    "max_missing_fraction": 0.0,
+    "max_missing_records": 0,
+    "max_nonfinite_values": 0,
+    "max_obs_q_limit_violations": 0,
+    "max_pairing_errors": 0,
+    "max_period_outliers": null,
+    "max_timestamp_order_errors": 0,
+    "min_frames": 1,
+    "require_complete_episode": true
+  }
+}

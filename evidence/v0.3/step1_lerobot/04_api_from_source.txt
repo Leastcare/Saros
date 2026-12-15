@@ -1,0 +1,251 @@
+######## LeRobotDataset.create / add_frame / save_episode / finalize
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py:530:    def add_frame(self, frame: dict) -> None:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py:545:    def save_episode(self, episode_data: dict | None = None, parallel_encoding: bool = True) -> None:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py:584:    def finalize(self):
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py:601:    def __len__(self):
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py:606:    def __getitem__(self, idx: int) -> dict: ...
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py:609:    def __getitem__(self, idx: slice) -> list[dict]: ...
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py:611:    def __getitem__(self, idx: int | slice) -> dict | list[dict]:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py:818:    def create(
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/dataset_writer.py:202:    def add_frame(self, frame: dict) -> None:
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/dataset_writer.py:271:    def save_episode(
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/dataset_writer.py:689:    def finalize(self) -> None:
+---- create in /home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py
+818:     def create(
+819:         cls,
+820:         repo_id: str,
+821:         fps: int,
+822:         features: dict,
+823:         root: str | Path | None = None,
+824:         robot_type: str | None = None,
+825:         use_videos: bool = True,
+826:         tolerance_s: float = 1e-4,
+827:         image_writer_processes: int = 0,
+828:         image_writer_threads: int = 0,
+829:         video_backend: str | None = None,
+830:         batch_encoding_size: int = 1,
+831:         rgb_encoder: RGBEncoderConfig | None = None,
+832:         depth_encoder: DepthEncoderConfig | None = None,
+833:         metadata_buffer_size: int = 10,
+834:         streaming_encoding: bool = False,
+835:         encoder_queue_maxsize: int = 30,
+836:         encoder_drop_on_full: bool = True,
+837:         encoder_threads: int | None = None,
+838:         video_files_size_in_mb: int | None = None,
+839:         data_files_size_in_mb: int | None = None,
+840:         *,
+841:         subfolder: str | None = None,
+842:     ) -> "LeRobotDataset":
+843:         """Create a new LeRobotDataset from scratch for recording data.
+844: 
+845:         Returns a write-mode dataset with an active :class:`DatasetWriter`. Use
+846:         :meth:`add_frame` / :meth:`save_episode` to populate it, then
+847:         :meth:`finalize` when done.
+848: 
+849:         Args:
+850:             repo_id: Repository identifier, typically ``'{hf_user}/{dataset_name}'``.
+851:             fps: Frames per second used during data collection.
+852:             features: Feature specification dict mapping feature names to their
+853:                 type/shape metadata.
+854:             root: Local directory for dataset storage. Defaults to
+855:                 ``$HF_LEROBOT_HOME/{repo_id}``. With a ``subfolder``, this is the
+856:                 local copy of the repository and the dataset lives in
+857:                 ``root/subfolder``.
+858:             robot_type: Optional robot type string stored in metadata.
+859:             use_videos: If ``True``, visual modalities are stored as MP4 videos.
+860:                 If ``False``, they are stored as images.
+861:             tolerance_s: Timestamp synchronization tolerance in seconds.
+862:             image_writer_processes: Number of subprocesses for async image
+863:                 writing. ``0`` means use threads only.
+---- add_frame in /home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py
+530:     def add_frame(self, frame: dict) -> None:
+531:         """Add a single frame to the current episode buffer.
+532: 
+533:         Delegates to :meth:`DatasetWriter.add_frame`. The dataset must be in
+534:         write mode (created via :meth:`create` or :meth:`resume`).
+535: 
+536:         Args:
+537:             frame: Dict mapping feature names to their values for this frame.
+538:                 Must include a ``'task'`` key. Torch tensors are converted to numpy.
+539: 
+540:         Raises:
+541:             RuntimeError: If the dataset is read-only (no writer).
+542:         """
+543:         self._require_writer("add_frame").add_frame(frame)
+544: 
+545:     def save_episode(self, episode_data: dict | None = None, parallel_encoding: bool = True) -> None:
+546:         """Save the current episode buffer to disk.
+547: 
+548:         Delegates to :meth:`DatasetWriter.save_episode`. Encodes videos, writes
+549:         parquet data, and updates metadata. The episode buffer is reset afterward.
+550: 
+551:         Args:
+552:             episode_data: Optional pre-built episode dict. If ``None``, uses the
+553:                 internal episode buffer populated by :meth:`add_frame`.
+554:             parallel_encoding: If ``True`` and multiple cameras exist, encode
+555:                 videos in parallel using a process pool.
+556: 
+557:         Raises:
+558:             RuntimeError: If the dataset is read-only (no writer).
+559:         """
+560:         self._require_writer("save_episode").save_episode(episode_data, parallel_encoding)
+561: 
+562:     def clear_episode_buffer(self, delete_images: bool = True) -> None:
+563:         """Discard the current episode buffer without saving.
+564: 
+565:         Delegates to :meth:`DatasetWriter.clear_episode_buffer`. Useful for
+566:         discarding a failed or interrupted recording episode.
+567: 
+568:         Args:
+569:             delete_images: If ``True``, also remove temporary image files written
+570:                 to disk for the current episode.
+571: 
+572:         Raises:
+573:             RuntimeError: If the dataset is read-only (no writer).
+574:         """
+575:         self._require_writer("clear_episode_buffer").clear_episode_buffer(delete_images)
+---- save_episode in /home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py
+545:     def save_episode(self, episode_data: dict | None = None, parallel_encoding: bool = True) -> None:
+546:         """Save the current episode buffer to disk.
+547: 
+548:         Delegates to :meth:`DatasetWriter.save_episode`. Encodes videos, writes
+549:         parquet data, and updates metadata. The episode buffer is reset afterward.
+550: 
+551:         Args:
+552:             episode_data: Optional pre-built episode dict. If ``None``, uses the
+553:                 internal episode buffer populated by :meth:`add_frame`.
+554:             parallel_encoding: If ``True`` and multiple cameras exist, encode
+555:                 videos in parallel using a process pool.
+556: 
+557:         Raises:
+558:             RuntimeError: If the dataset is read-only (no writer).
+559:         """
+560:         self._require_writer("save_episode").save_episode(episode_data, parallel_encoding)
+561: 
+562:     def clear_episode_buffer(self, delete_images: bool = True) -> None:
+563:         """Discard the current episode buffer without saving.
+564: 
+565:         Delegates to :meth:`DatasetWriter.clear_episode_buffer`. Useful for
+566:         discarding a failed or interrupted recording episode.
+567: 
+568:         Args:
+569:             delete_images: If ``True``, also remove temporary image files written
+570:                 to disk for the current episode.
+571: 
+572:         Raises:
+573:             RuntimeError: If the dataset is read-only (no writer).
+574:         """
+575:         self._require_writer("clear_episode_buffer").clear_episode_buffer(delete_images)
+576: 
+577:     def has_pending_frames(self) -> bool:
+578:         """Check if there are unsaved frames in the episode buffer."""
+579:         if self.writer is None:
+580:             return False
+581:         # save_episode pops "size", so a buffer abandoned mid-save has nothing pending.
+582:         return self.writer.episode_buffer is not None and self.writer.episode_buffer.get("size", 0) > 0
+583: 
+584:     def finalize(self):
+585:         """Flush all pending work and close writers.
+586: 
+587:         Must be called after data collection/conversion, otherwise footer metadata
+588:         won't be written to the parquet files and the dataset will be invalid.
+589: 
+590:         Idempotent — safe to call multiple times.  DatasetWriter.__del__ acts as a
+---- finalize in /home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py
+584:     def finalize(self):
+585:         """Flush all pending work and close writers.
+586: 
+587:         Must be called after data collection/conversion, otherwise footer metadata
+588:         won't be written to the parquet files and the dataset will be invalid.
+589: 
+590:         Idempotent — safe to call multiple times.  DatasetWriter.__del__ acts as a
+591:         safety net if this is never called explicitly.
+592:         """
+593:         if self._is_finalized:
+594:             return
+595:         if self.writer is not None:
+596:             self.writer.finalize()
+597:         self._is_finalized = True
+598: 
+599:     # ── Core Dataset methods ──────────────────────────────────────────
+600: 
+601:     def __len__(self):
+602:         """Return the number of frames in the selected episodes."""
+603:         return self.num_frames
+604: 
+605:     @overload
+606:     def __getitem__(self, idx: int) -> dict: ...
+607: 
+608:     @overload
+609:     def __getitem__(self, idx: slice) -> list[dict]: ...
+610: 
+611:     def __getitem__(self, idx: int | slice) -> dict | list[dict]:
+612:         """Return one frame or a slice of frames, with all transforms applied.
+613: 
+614:         Loads the frame from the underlying HF dataset, expands delta-timestamp
+615:         windows, decodes video frames, and applies image transforms. Delegates
+616:         the core logic to :class:`DatasetReader`.
+617: 
+618:         Args:
+619:             idx: Integer index or slice into the possibly episode-filtered dataset.
+620: 
+621:         Returns:
+622:             A frame dictionary for an integer index, or a list of frame
+623:             dictionaries for a slice.
+624: 
+625:         Raises:
+626:             RuntimeError: If the dataset is currently being recorded and
+627:                 :meth:`finalize` has not been called yet.
+628:         """
+629:         if isinstance(idx, slice):
+######## validate_frame
+def validate_frame(frame: dict, features: dict) -> None:
+    # DEFAULT_FEATURES (timestamp, frame_index, episode_index, index, task_index) are
+    # auto-populated by the recording pipeline (add_frame / save_episode) and must not
+    # be supplied by the caller. Excluding them here means any frame dict that contains
+    # these keys will be rejected as extra features.
+    expected_features = set(features) - set(DEFAULT_FEATURES)
+    actual_features = set(frame)
+
+    # task is a special required field that's not part of regular features
+    if "task" not in actual_features:
+        raise ValueError("Feature mismatch in `frame` dictionary:\nMissing features: {'task'}\n")
+
+    # Remove task from actual_features for regular feature validation
+    actual_features_for_validation = actual_features - {"task"}
+
+    error_message = validate_features_presence(actual_features_for_validation, expected_features)
+
+    common_features = actual_features_for_validation & expected_features
+    for name in common_features:
+        error_message += validate_feature_dtype_and_shape(name, features[name], frame[name])
+
+    if error_message:
+        raise ValueError(error_message)
+
+
+def validate_features_presence(actual_features: set[str], expected_features: set[str]) -> str:
+######## DEFAULT_FEATURES
+
+# Hub dataset holding the robot URDF models
+ROBOT_URDFS_REPO_ID = "lerobot/robot-urdfs"
+
+
+# Dataset meta-features (auto-populated by the recording pipeline)
+DEFAULT_FEATURES = {
+    "timestamp": {"dtype": "float32", "shape": (1,), "names": None},
+    "frame_index": {"dtype": "int64", "shape": (1,), "names": None},
+    "episode_index": {"dtype": "int64", "shape": (1,), "names": None},
+    "index": {"dtype": "int64", "shape": (1,), "names": None},
+    "task_index": {"dtype": "int64", "shape": (1,), "names": None},
+}
+
+# ImageNet normalization constants
+IMAGENET_STATS = {
+    "mean": [[[0.485]], [[0.456]], [[0.406]]],  # (c,1,1)
+    "std": [[[0.229]], [[0.224]], [[0.225]]],  # (c,1,1)
+}
+
+# openpi
+######## timestamps sync check
+/home/agnib/lerobot-venv/lib/python3.12/site-packages/lerobot/datasets/feature_utils.py:174:def check_delta_timestamps(

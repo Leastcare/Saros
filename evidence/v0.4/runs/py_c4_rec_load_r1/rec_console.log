@@ -1,0 +1,6 @@
+py-rec: ready shm=/dev/shm/saros_py_py_c4_rec_load_r1 bytes=172288 capacity=1024 pid=3047 nice=10 poll_ms=20 out=../evidence/v0.4/runs/py_c4_rec_load_r1/rec_py_c4_rec_load_r1.bin
+saros-rec summary: stop=producer_done out=../evidence/v0.4/runs/py_c4_rec_load_r1/rec_py_c4_rec_load_r1.bin (py-rec Linux baseline)
+  rec_written=5999 rec_bad=0 rec_seq_gaps=0 rec_order_errors=0 rec_attempts=5999 rec_dropped_full=0 rec_pair_errors=0 ctrl_final_actions=5999 producer_done=1
+  notify_ok=5999 notify_fail=0 pulses_notify_rx=6000 pulses_timer_rx=18 max_batch=2 write_errors=0 fsync_ok=1 file_crc32=80933abb file_bytes=1008024
+  rec_cpu: user_s=0.690 sys_s=0.110 wall_s=60.442 nice=10
+  integrity=PASS

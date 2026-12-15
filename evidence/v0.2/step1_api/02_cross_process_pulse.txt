@@ -1,0 +1,37 @@
+######## msgsendpulse: different process
+77:In order to send a pulse to a channel that was created by a different process
+78-  with a different user ID,
+79-  your process must have the PROCMGR_AID_CONNECTION ability enabled.
+80-  For more information, see
+81-  procmgr_ability().
+82-The receiving thread's effective priority might change when you send a pulse to it.
+######## channelcreate: _NTO_CHF_PRIVATE / public
+20-              _NTO_CHF_NET_MSG
+21:              _NTO_CHF_PRIVATE
+22-              _NTO_CHF_THREAD_DEATH
+23-              _NTO_CHF_UNBLOCK
+24-             For more information, see below.
+25-config
+--
+47-Note: 
+48:If a process wants other processes to communicate with it, it typically uses
+49-  name_attach() or
+50-  resmgr_attach()
+51-to create a channel and associate a name with it, and the sender process uses
+52-  name_open() or
+--
+189-  resource manager.
+190:_NTO_CHF_PRIVATE
+191-Mark the channel as being private.
+192-  There are some cases where it's useful to have a channel for a process's
+193-  internal use, but you don't want other people to be able to attach to it.
+194-  If another process calls
+--
+196-  to attach to your process's private channel, that call fails with an error code of EPERM.
+197:  In order to create a public channel (i.e., without _NTO_CHF_PRIVATE set),
+198:  your process must have the PROCMGR_AID_PUBLIC_CHANNEL ability enabled.
+199-  For more information, see
+200-  procmgr_ability().
+201-_NTO_CHF_THREAD_DEATH
+202-Deliver a pulse on the death of any thread in the process that owns the channel.
+######## procmgr_ability: CONNECTION

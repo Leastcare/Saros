@@ -1,0 +1,15 @@
+{
+  "scenario": "recorder_interruption",
+  "source_recording": "evidence/v0.2/step4_integration/run2/rec_run2.bin",
+  "source_sha256": "b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937",
+  "source_run": "evidence/v0.2/step4_integration/run2",
+  "record_index": 2999,
+  "cycle": 3000,
+  "sim_step": 2999,
+  "episode": 2,
+  "seq": 2999,
+  "injected": "the file ends after record k\u22121 with no trailer, as if the recorder process was killed",
+  "copy": "generated/faults/20261215T091513397662Z/recorder_interruption/rec_recorder_interruption.bin",
+  "copy_sha256": "d934e040ddd4f168c690dafdcac3375f612e0331cd8f3dbd4639c72de6336ae7",
+  "created": "2026-12-15T09:15:18+00:00"
+}

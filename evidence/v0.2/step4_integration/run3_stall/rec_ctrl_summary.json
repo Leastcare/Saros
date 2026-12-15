@@ -1,0 +1,8 @@
+{
+  "source": "saros-rec file written in the QNX guest (independent of the simulator logs)",
+  "timing_note": "QEMU TCG emulation, guest CLOCK_MONOTONIC",
+  "bad_rx": 0,
+  "missed_state_total": 4,
+  "filter_rejected": 0,
+  "filter_rejected_c": 0
+}

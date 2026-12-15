@@ -1,0 +1,34 @@
+
+### [1] n=0; while pidin arg | grep -q "[s]aros-(rec|load)"; do sleep 1; n=$((n+1)); [ $n -gt 50 ] && break; done; echo "waited $n s"
+n=0; while pidin arg | grep -q "[s]aros-(rec|load)"; do sleep 1; n=$((n+1)); [ $n -gt 50 ] && break; done; echo "waited $n s"; echo MK""RD_1
+waited 0 s
+MKRD_1
+
+### [2] cat /data/home/root/saros/b_smoke_qnx_rec_load.recout; ls -l /data/home/root/saros/b_smoke_qnx_rec_load.rec
+
+# cat /data/home/root/saros/b_smoke_qnx_rec_load.recout; ls -l /data/home/root/saros/b_smoke_qnx_rec_load.rec; echo MK""RD_2
+saros-rec: ready shm=/saros_smoke_qnx_rec_load bytes=172288 capacity=1024 record=168 pid=794643 chid=1 SCHED_FIFO prio=20 poll_ms=20 out=/data/home/root/saros/b_smoke_qnx_rec_load.rec
+saros-rec summary: stop=producer_done out=/data/home/root/saros/b_smoke_qnx_rec_load.rec
+  rec_written=999 rec_bad=0 rec_seq_gaps=0 rec_order_errors=0 rec_attempts=999 rec_dropped_full=0 rec_pair_errors=0 ctrl_final_actions=999 producer_done=1
+  notify_ok=999 notify_fail=0 pulses_notify_rx=1000 pulses_timer_rx=766 wrong_pulse=0 max_batch=1 write_errors=0 fsync_ok=1 file_crc32=91f3b3a4 file_bytes=168024
+  rec_priority: policy=SCHED_FIFO expected=20 checks=1766 mismatches=0 current_min=20 current_max=20 (controller 50)
+  integrity=PASS
+saros-rec exit=0
+-rw-r--r--  1 root root 168024 2026-12-14 07:14 /data/home/root/saros/b_smoke_qnx_rec_load.rec
+MKRD_2
+
+
+### [3] cat /data/home/root/saros/b_smoke_qnx_rec_load.load
+# cat /data/home/root/saros/b_smoke_qnx_rec_load.load; echo MK""RD_3
+saros-load: workers=2 duty_pct=75 window_ms=10 seconds=20
+saros-load worker 0: windows=1810 busy_fraction=0.681 (target 0.75) wall_s=20.00
+saros-load worker 1: windows=1810 busy_fraction=0.681 (target 0.75) wall_s=20.01
+saros-load: done, workers_failed=0
+MKRD_3
+
+### [4] ls /dev/shmem
+
+# ls /dev/shmem; echo MK""RD_4
+pci  slogger2
+MKRD_4
+

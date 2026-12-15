@@ -1,0 +1,68 @@
+{
+  "accepted": [],
+  "episodes": 1,
+  "file_gate": {
+    "accounting": {
+      "accounting_closes": true,
+      "attempts": 999,
+      "dropped_full": 0,
+      "final_actions": 999,
+      "notify_fail": 0,
+      "pair_errors": 0,
+      "written": 999
+    },
+    "errors": [],
+    "file_crc_ok": true,
+    "header": {
+      "capacity": 1024,
+      "magic": "SRRF",
+      "poll_ms": 20,
+      "rec_prio": 0,
+      "rec_size": 168,
+      "start_ns": 297012032038,
+      "version": 1
+    },
+    "ok": true,
+    "trailer": {
+      "attempts": 999,
+      "bad_records": 0,
+      "dropped_full": 0,
+      "file_crc32": 1316130851,
+      "final_actions": 999,
+      "magic": "SRRT",
+      "max_batch": 1,
+      "notify_fail": 0,
+      "notify_ok": 999,
+      "order_errors": 0,
+      "pair_errors": 0,
+      "producer_done": 1,
+      "pulses_notify": 1000,
+      "pulses_timer": 14,
+      "records_written": 999,
+      "seq_gaps": 0,
+      "version": 1,
+      "write_errors": 0
+    }
+  },
+  "rejected": {
+    "0": [
+      "incomplete_episode: start=True end=False"
+    ]
+  },
+  "schema": "saros.recording_quality/1",
+  "source_file": "rec_smoke_py_rec_load.bin",
+  "source_file_sha256": "eb780e7e877eaf327170d989c7dc43783d29454d6cd1b22ceeaa94fd007c4bd0",
+  "thresholds": {
+    "max_action_limit_violations": 0,
+    "max_bad_crc_records": 0,
+    "max_missing_fraction": 0.0,
+    "max_missing_records": 0,
+    "max_nonfinite_values": 0,
+    "max_obs_q_limit_violations": 0,
+    "max_pairing_errors": 0,
+    "max_period_outliers": null,
+    "max_timestamp_order_errors": 0,
+    "min_frames": 1,
+    "require_complete_episode": true
+  }
+}

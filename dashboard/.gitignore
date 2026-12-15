@@ -1,0 +1,5 @@
+# dashboard-owned runtime output (host-only live runs, job exports) and build artefacts
+var/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo

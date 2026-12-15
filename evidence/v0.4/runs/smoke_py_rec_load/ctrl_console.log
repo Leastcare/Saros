@@ -1,0 +1,10 @@
+saros-ctrl summary: stop=duration host=127.0.0.1 port=50000 rate_hz=100 duration_s=10 prio=nice0 (py-ctrl Linux baseline)
+  cycles=1000 actions_sent=999 hello_sent=1 shutdown_sent=1 init_cycle=1 init_rejected=0
+  states_rx=999 bad_size=0 bad_magic=0 foreign_rx=0 recv_errors=0 drain_limited=0 missed_state_total=0
+  filter_rejected=0 nonfinite_blocked=0 send_errors=0 wrong_pulse=0
+  timing [host CLOCK_MONOTONIC, Linux/Python on WSL2]: period_ms min=5.980 mean=9.9980 max=17.331; overrun_max_us=7411
+  cpu: user_s=0.050 sys_s=0.210 wall_s=9.990
+  recorder: shm=saros_py_smoke_py_rec_load rec_pushed=999 rec_dropped_full=0 rec_pair_errors=0 notify_ok=999 notify_fail=0 first_notify_errno=0
+  publish cost [host CLOCK_MONOTONIC; fill+push+notify]: n=999 mean_us=98.18 max_us=6634.86
+saros-ctrl exit=0
+py_ctrl exit=0

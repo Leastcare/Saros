@@ -1,0 +1,593 @@
+{
+  "session": "generated/faults/20261215T091513397662Z",
+  "source": "evidence/v0.2/step4_integration/run2/rec_run2.bin",
+  "record_index": 2999,
+  "created": 1797326119.8404672,
+  "results": [
+    {
+      "key": "control",
+      "label": "Control (no fault)",
+      "what": "none (unmodified copy)",
+      "expect": "both validators PASS; affected episode ACCEPT",
+      "meta": {
+        "scenario": "control",
+        "source_recording": "evidence/v0.2/step4_integration/run2/rec_run2.bin",
+        "source_sha256": "b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937",
+        "source_run": "evidence/v0.2/step4_integration/run2",
+        "record_index": 2999,
+        "cycle": 3000,
+        "sim_step": 2999,
+        "episode": 2,
+        "seq": 2999,
+        "injected": "none (unmodified copy)",
+        "copy": "generated/faults/20261215T091513397662Z/control/rec_control.bin",
+        "copy_sha256": "b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937",
+        "created": "2026-12-15T09:15:13+00:00"
+      },
+      "quality": {
+        "ok": true,
+        "file_gate_ok": true,
+        "file_gate_errors": [],
+        "accepted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rejected": {
+          "4": [
+            "incomplete_episode: start=True end=False"
+          ]
+        },
+        "episodes": {
+          "0": {
+            "status": "ACCEPT",
+            "reasons": []
+          },
+          "1": {
+            "status": "ACCEPT",
+            "reasons": []
+          },
+          "2": {
+            "status": "ACCEPT",
+            "reasons": []
+          },
+          "3": {
+            "status": "ACCEPT",
+            "reasons": []
+          },
+          "4": {
+            "status": "REJECT",
+            "reasons": [
+              "incomplete_episode: start=True end=False"
+            ]
+          }
+        },
+        "report": "generated/faults/20261215T091513397662Z/control/quality/summary.json"
+      },
+      "verify_rec": {
+        "ok": true,
+        "PASS": true,
+        "failed": [],
+        "report": "generated/faults/20261215T091513397662Z/control/vr_verify_rec.json"
+      },
+      "detected": false,
+      "detected_by": [],
+      "affected_episode_status": "ACCEPT",
+      "affected_episode_reasons": [],
+      "inspect": {
+        "recording": "generated/faults/20261215T091513397662Z/control/rec_control.bin",
+        "i": 2999
+      }
+    },
+    {
+      "key": "missing_record",
+      "label": "Missing record",
+      "what": "record k is removed from the file; the trailer's records_written is rewritten to match",
+      "expect": "sequence gap of 1 that the producer never counted as dropped (loss accounting does not close)",
+      "meta": {
+        "scenario": "missing_record",
+        "source_recording": "evidence/v0.2/step4_integration/run2/rec_run2.bin",
+        "source_sha256": "b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937",
+        "source_run": "evidence/v0.2/step4_integration/run2",
+        "record_index": 2999,
+        "cycle": 3000,
+        "sim_step": 2999,
+        "episode": 2,
+        "seq": 2999,
+        "injected": "record k is removed from the file; the trailer's records_written is rewritten to match",
+        "copy": "generated/faults/20261215T091513397662Z/missing_record/rec_missing_record.bin",
+        "copy_sha256": "5a1edbeb0e0dbdf78d875082053e8d9cfdee35549fce36c67f0ca97530baa3e0",
+        "created": "2026-12-15T09:15:14+00:00"
+      },
+      "quality": {
+        "ok": true,
+        "file_gate_ok": false,
+        "file_gate_errors": [
+          "trailer loss accounting does not close"
+        ],
+        "accepted": [],
+        "rejected": {
+          "0": [
+            "file_integrity: trailer loss accounting does not close"
+          ],
+          "1": [
+            "file_integrity: trailer loss accounting does not close"
+          ],
+          "2": [
+            "file_integrity: trailer loss accounting does not close",
+            "missing_records=1 > 0",
+            "missing_fraction=0.0006849315068493151 > 0.0"
+          ],
+          "3": [
+            "file_integrity: trailer loss accounting does not close"
+          ],
+          "4": [
+            "file_integrity: trailer loss accounting does not close",
+            "incomplete_episode: start=True end=False"
+          ]
+        },
+        "episodes": {
+          "0": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: trailer loss accounting does not close"
+            ]
+          },
+          "1": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: trailer loss accounting does not close"
+            ]
+          },
+          "2": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: trailer loss accounting does not close",
+              "missing_records=1 > 0",
+              "missing_fraction=0.0006849315068493151 > 0.0"
+            ]
+          },
+          "3": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: trailer loss accounting does not close"
+            ]
+          },
+          "4": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: trailer loss accounting does not close",
+              "incomplete_episode: start=True end=False"
+            ]
+          }
+        },
+        "report": "generated/faults/20261215T091513397662Z/missing_record/quality/summary.json"
+      },
+      "verify_rec": {
+        "ok": true,
+        "PASS": false,
+        "failed": [
+          "R3_loss_accounting",
+          "R4_completeness",
+          "R8_guest_summaries"
+        ],
+        "report": "generated/faults/20261215T091513397662Z/missing_record/vr_verify_rec.json"
+      },
+      "detected": true,
+      "detected_by": [
+        "saros.quality",
+        "saros.verify_rec"
+      ],
+      "affected_episode_status": "REJECT",
+      "affected_episode_reasons": [
+        "file_integrity: trailer loss accounting does not close",
+        "missing_records=1 > 0",
+        "missing_fraction=0.0006849315068493151 > 0.0"
+      ],
+      "inspect": {
+        "recording": "generated/faults/20261215T091513397662Z/missing_record/rec_missing_record.bin",
+        "i": 2999
+      }
+    },
+    {
+      "key": "crc_corruption",
+      "label": "CRC corruption",
+      "what": "one bit of record k's joint observation is flipped; CRCs are left unchanged",
+      "expect": "record CRC-32 mismatch and whole-file CRC-32 mismatch",
+      "meta": {
+        "scenario": "crc_corruption",
+        "source_recording": "evidence/v0.2/step4_integration/run2/rec_run2.bin",
+        "source_sha256": "b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937",
+        "source_run": "evidence/v0.2/step4_integration/run2",
+        "record_index": 2999,
+        "cycle": 3000,
+        "sim_step": 2999,
+        "episode": 2,
+        "seq": 2999,
+        "injected": "one bit of record k's joint observation is flipped; CRCs are left unchanged",
+        "copy": "generated/faults/20261215T091513397662Z/crc_corruption/rec_crc_corruption.bin",
+        "copy_sha256": "4df62dd14d71b901fb8bf6a799f0e8ad681837c5c3b2572d58e63d110d30cdbb",
+        "created": "2026-12-15T09:15:15+00:00"
+      },
+      "quality": {
+        "ok": true,
+        "file_gate_ok": false,
+        "file_gate_errors": [
+          "file CRC-32 mismatch"
+        ],
+        "accepted": [],
+        "rejected": {
+          "0": [
+            "file_integrity: file CRC-32 mismatch"
+          ],
+          "1": [
+            "file_integrity: file CRC-32 mismatch"
+          ],
+          "2": [
+            "file_integrity: file CRC-32 mismatch",
+            "bad_crc_records=1 > 0"
+          ],
+          "3": [
+            "file_integrity: file CRC-32 mismatch"
+          ],
+          "4": [
+            "file_integrity: file CRC-32 mismatch",
+            "incomplete_episode: start=True end=False"
+          ]
+        },
+        "episodes": {
+          "0": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: file CRC-32 mismatch"
+            ]
+          },
+          "1": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: file CRC-32 mismatch"
+            ]
+          },
+          "2": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: file CRC-32 mismatch",
+              "bad_crc_records=1 > 0"
+            ]
+          },
+          "3": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: file CRC-32 mismatch"
+            ]
+          },
+          "4": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: file CRC-32 mismatch",
+              "incomplete_episode: start=True end=False"
+            ]
+          }
+        },
+        "report": "generated/faults/20261215T091513397662Z/crc_corruption/quality/summary.json"
+      },
+      "verify_rec": {
+        "ok": true,
+        "PASS": false,
+        "failed": [
+          "R1_file_structure",
+          "R2_record_integrity"
+        ],
+        "report": "generated/faults/20261215T091513397662Z/crc_corruption/vr_verify_rec.json"
+      },
+      "detected": true,
+      "detected_by": [
+        "saros.quality",
+        "saros.verify_rec"
+      ],
+      "affected_episode_status": "REJECT",
+      "affected_episode_reasons": [
+        "file_integrity: file CRC-32 mismatch",
+        "bad_crc_records=1 > 0"
+      ],
+      "inspect": {
+        "recording": "generated/faults/20261215T091513397662Z/crc_corruption/rec_crc_corruption.bin",
+        "i": 2999
+      }
+    },
+    {
+      "key": "sequence_gap",
+      "label": "Sequence-number gap",
+      "what": "sequence numbers from record k on are shifted by +3 (record CRCs recomputed); no data removed",
+      "expect": "3 sequence numbers missing that the trailer does not account for",
+      "meta": {
+        "scenario": "sequence_gap",
+        "source_recording": "evidence/v0.2/step4_integration/run2/rec_run2.bin",
+        "source_sha256": "b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937",
+        "source_run": "evidence/v0.2/step4_integration/run2",
+        "record_index": 2999,
+        "cycle": 3000,
+        "sim_step": 2999,
+        "episode": 2,
+        "seq": 2999,
+        "injected": "sequence numbers from record k on are shifted by +3 (record CRCs recomputed); no data removed",
+        "copy": "generated/faults/20261215T091513397662Z/sequence_gap/rec_sequence_gap.bin",
+        "copy_sha256": "2909e0797e69d30be7e983578a55ce7f1ef1fb94b307de58206de764caf03a23",
+        "created": "2026-12-15T09:15:16+00:00"
+      },
+      "quality": {
+        "ok": true,
+        "file_gate_ok": true,
+        "file_gate_errors": [],
+        "accepted": [
+          0,
+          1,
+          3
+        ],
+        "rejected": {
+          "2": [
+            "missing_records=3 > 0",
+            "missing_fraction=0.002050580997949419 > 0.0"
+          ],
+          "4": [
+            "incomplete_episode: start=True end=False"
+          ]
+        },
+        "episodes": {
+          "0": {
+            "status": "ACCEPT",
+            "reasons": []
+          },
+          "1": {
+            "status": "ACCEPT",
+            "reasons": []
+          },
+          "2": {
+            "status": "REJECT",
+            "reasons": [
+              "missing_records=3 > 0",
+              "missing_fraction=0.002050580997949419 > 0.0"
+            ]
+          },
+          "3": {
+            "status": "ACCEPT",
+            "reasons": []
+          },
+          "4": {
+            "status": "REJECT",
+            "reasons": [
+              "incomplete_episode: start=True end=False"
+            ]
+          }
+        },
+        "report": "generated/faults/20261215T091513397662Z/sequence_gap/quality/summary.json"
+      },
+      "verify_rec": {
+        "ok": true,
+        "PASS": false,
+        "failed": [
+          "R3_loss_accounting"
+        ],
+        "report": "generated/faults/20261215T091513397662Z/sequence_gap/vr_verify_rec.json"
+      },
+      "detected": true,
+      "detected_by": [
+        "saros.quality",
+        "saros.verify_rec"
+      ],
+      "affected_episode_status": "REJECT",
+      "affected_episode_reasons": [
+        "missing_records=3 > 0",
+        "missing_fraction=0.002050580997949419 > 0.0"
+      ],
+      "inspect": {
+        "recording": "generated/faults/20261215T091513397662Z/sequence_gap/rec_sequence_gap.bin",
+        "i": 2999
+      }
+    },
+    {
+      "key": "recorder_interruption",
+      "label": "Recorder interruption",
+      "what": "the file ends after record k\u22121 with no trailer, as if the recorder process was killed",
+      "expect": "missing trailer / incomplete file; every episode rejected by the file gate",
+      "meta": {
+        "scenario": "recorder_interruption",
+        "source_recording": "evidence/v0.2/step4_integration/run2/rec_run2.bin",
+        "source_sha256": "b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937",
+        "source_run": "evidence/v0.2/step4_integration/run2",
+        "record_index": 2999,
+        "cycle": 3000,
+        "sim_step": 2999,
+        "episode": 2,
+        "seq": 2999,
+        "injected": "the file ends after record k\u22121 with no trailer, as if the recorder process was killed",
+        "copy": "generated/faults/20261215T091513397662Z/recorder_interruption/rec_recorder_interruption.bin",
+        "copy_sha256": "d934e040ddd4f168c690dafdcac3375f612e0331cd8f3dbd4639c72de6336ae7",
+        "created": "2026-12-15T09:15:18+00:00"
+      },
+      "quality": {
+        "ok": true,
+        "file_gate_ok": false,
+        "file_gate_errors": [
+          "bad or missing trailer (magic '\\x00\\x7f\u00f2\u00fa')",
+          "record area 503704 bytes is not a whole number of 168-byte records",
+          "file CRC-32 mismatch",
+          "trailer records_written 4185682113697652801 != 2998 records in file",
+          "recording incomplete: producer_done != 1",
+          "recorder reported write/bad/order errors",
+          "trailer loss accounting does not close"
+        ],
+        "accepted": [],
+        "rejected": {
+          "0": [
+            "file_integrity: bad or missing trailer (magic '\\x00\\x7f\u00f2\u00fa'); record area 503704 bytes is not a whole number of 168-byte records; file CRC-32 mismatch; trailer records_written 4185682113697652801 != 2998 records in file; recording incomplete: producer_done != 1; recorder reported write/bad/order errors; trailer loss accounting does not close"
+          ],
+          "1": [
+            "file_integrity: bad or missing trailer (magic '\\x00\\x7f\u00f2\u00fa'); record area 503704 bytes is not a whole number of 168-byte records; file CRC-32 mismatch; trailer records_written 4185682113697652801 != 2998 records in file; recording incomplete: producer_done != 1; recorder reported write/bad/order errors; trailer loss accounting does not close"
+          ],
+          "2": [
+            "file_integrity: bad or missing trailer (magic '\\x00\\x7f\u00f2\u00fa'); record area 503704 bytes is not a whole number of 168-byte records; file CRC-32 mismatch; trailer records_written 4185682113697652801 != 2998 records in file; recording incomplete: producer_done != 1; recorder reported write/bad/order errors; trailer loss accounting does not close",
+            "missing_records=3136566470463541863 > 0",
+            "missing_fraction=1.0 > 0.0",
+            "incomplete_episode: start=True end=False"
+          ]
+        },
+        "episodes": {
+          "0": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: bad or missing trailer (magic '\\x00\\x7f\u00f2\u00fa'); record area 503704 bytes is not a whole number of 168-byte records; file CRC-32 mismatch; trailer records_written 4185682113697652801 != 2998 records in file; recording incomplete: producer_done != 1; recorder reported write/bad/order errors; trailer loss accounting does not close"
+            ]
+          },
+          "1": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: bad or missing trailer (magic '\\x00\\x7f\u00f2\u00fa'); record area 503704 bytes is not a whole number of 168-byte records; file CRC-32 mismatch; trailer records_written 4185682113697652801 != 2998 records in file; recording incomplete: producer_done != 1; recorder reported write/bad/order errors; trailer loss accounting does not close"
+            ]
+          },
+          "2": {
+            "status": "REJECT",
+            "reasons": [
+              "file_integrity: bad or missing trailer (magic '\\x00\\x7f\u00f2\u00fa'); record area 503704 bytes is not a whole number of 168-byte records; file CRC-32 mismatch; trailer records_written 4185682113697652801 != 2998 records in file; recording incomplete: producer_done != 1; recorder reported write/bad/order errors; trailer loss accounting does not close",
+              "missing_records=3136566470463541863 > 0",
+              "missing_fraction=1.0 > 0.0",
+              "incomplete_episode: start=True end=False"
+            ]
+          }
+        },
+        "report": "generated/faults/20261215T091513397662Z/recorder_interruption/quality/summary.json"
+      },
+      "verify_rec": {
+        "ok": true,
+        "PASS": false,
+        "failed": [
+          "R1_file_structure",
+          "R3_loss_accounting",
+          "R8_guest_summaries"
+        ],
+        "report": "generated/faults/20261215T091513397662Z/recorder_interruption/vr_verify_rec.json"
+      },
+      "detected": true,
+      "detected_by": [
+        "saros.quality",
+        "saros.verify_rec"
+      ],
+      "affected_episode_status": "REJECT",
+      "affected_episode_reasons": [
+        "file_integrity: bad or missing trailer (magic '\\x00\\x7f\u00f2\u00fa'); record area 503704 bytes is not a whole number of 168-byte records; file CRC-32 mismatch; trailer records_written 4185682113697652801 != 2998 records in file; recording incomplete: producer_done != 1; recorder reported write/bad/order errors; trailer loss accounting does not close",
+        "missing_records=3136566470463541863 > 0",
+        "missing_fraction=1.0 > 0.0",
+        "incomplete_episode: start=True end=False"
+      ],
+      "inspect": {
+        "recording": "generated/faults/20261215T091513397662Z/recorder_interruption/rec_recorder_interruption.bin",
+        "i": 2997
+      }
+    },
+    {
+      "key": "mismatched_observation",
+      "label": "Delayed / mismatched observation",
+      "what": "record k carries the previous step's observation under its own step label (CRC recomputed)",
+      "expect": "observation does not match its simulator step; pairing errors",
+      "meta": {
+        "scenario": "mismatched_observation",
+        "source_recording": "evidence/v0.2/step4_integration/run2/rec_run2.bin",
+        "source_sha256": "b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937",
+        "source_run": "evidence/v0.2/step4_integration/run2",
+        "record_index": 2999,
+        "cycle": 3000,
+        "sim_step": 2999,
+        "episode": 2,
+        "seq": 2999,
+        "injected": "record k carries the previous step's observation under its own step label (CRC recomputed)",
+        "copy": "generated/faults/20261215T091513397662Z/mismatched_observation/rec_mismatched_observation.bin",
+        "copy_sha256": "2ba38b57ffeaabf910e9965ae7ed7dd03700b7bac1c6295e4d1a00745f9ffb6e",
+        "created": "2026-12-15T09:15:18+00:00"
+      },
+      "quality": {
+        "ok": true,
+        "file_gate_ok": true,
+        "file_gate_errors": [],
+        "accepted": [
+          0,
+          1,
+          3
+        ],
+        "rejected": {
+          "2": [
+            "pairing_errors=1 > 0"
+          ],
+          "4": [
+            "incomplete_episode: start=True end=False"
+          ]
+        },
+        "episodes": {
+          "0": {
+            "status": "ACCEPT",
+            "reasons": []
+          },
+          "1": {
+            "status": "ACCEPT",
+            "reasons": []
+          },
+          "2": {
+            "status": "REJECT",
+            "reasons": [
+              "pairing_errors=1 > 0"
+            ]
+          },
+          "3": {
+            "status": "ACCEPT",
+            "reasons": []
+          },
+          "4": {
+            "status": "REJECT",
+            "reasons": [
+              "incomplete_episode: start=True end=False"
+            ]
+          }
+        },
+        "report": "generated/faults/20261215T091513397662Z/mismatched_observation/quality/summary.json"
+      },
+      "verify_rec": {
+        "ok": true,
+        "PASS": false,
+        "failed": [
+          "R6_observation_pairing"
+        ],
+        "report": "generated/faults/20261215T091513397662Z/mismatched_observation/vr_verify_rec.json"
+      },
+      "detected": true,
+      "detected_by": [
+        "saros.quality",
+        "saros.verify_rec"
+      ],
+      "affected_episode_status": "REJECT",
+      "affected_episode_reasons": [
+        "pairing_errors=1 > 0"
+      ],
+      "inspect": {
+        "recording": "generated/faults/20261215T091513397662Z/mismatched_observation/rec_mismatched_observation.bin",
+        "i": 2999
+      }
+    }
+  ],
+  "summary": {
+    "injected": 5,
+    "detected": 5,
+    "not_detected": 0,
+    "validator_errors": 0,
+    "affected_cycles": [
+      3000
+    ],
+    "episodes_rejected": [
+      2
+    ],
+    "control_pass": true,
+    "control_verify_rec": true,
+    "source_unchanged": true,
+    "source_sha256": "b9fabeb64c9454e9b6ba92c8026b103329608acdea89392cd2fdfdb2e391e937"
+  },
+  "note_delay": "A delayed observation that is correctly labelled (lag > 1) is normal SAROS behaviour and is NOT a fault: the record names the older step it used. The injected fault is the dangerous case: a wrong observation under the expected step label."
+}

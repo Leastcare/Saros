@@ -1,0 +1,61 @@
+{
+  "dataset": "evidence/v0.3/step3_export/run1/run2/accepted",
+  "which": "accepted",
+  "lerobot_loader": "lerobot.datasets.lerobot_dataset.LeRobotDataset",
+  "checks": {
+    "V1_load": {
+      "codebase_version": "v3.0",
+      "fps": 100,
+      "robot_type": "so101_sim",
+      "ok": true
+    },
+    "V2_schema": {
+      "saros_features": 13,
+      "mismatched": [],
+      "missing_default_features": [],
+      "ok": true
+    },
+    "V3_counts": {
+      "num_episodes": 4,
+      "num_frames": 5840,
+      "manifest_episodes": 4,
+      "manifest_frames": 5840,
+      "ok": true
+    },
+    "V4_values": {
+      "frames": 5840,
+      "unmatched_seq": 0,
+      "float_fields_not_bit_exact": {
+        "observation.state": 0,
+        "observation.velocity": 0,
+        "action": 0,
+        "saros.obs_target": 0
+      },
+      "int_fields_mismatch": {
+        "saros.cycle": 0,
+        "saros.echo_sim_step": 0,
+        "saros.t_cycle_ns": 0,
+        "saros.obs_sim_time_ns": 0,
+        "saros.loop_overrun_us": 0,
+        "saros.missed_state_total": 0,
+        "saros.filter_rc": 0
+      },
+      "record_crc_flag_mismatch": 0,
+      "ok": true
+    },
+    "V5_indices": {
+      "episode_index_ok": true,
+      "frame_index_ok": true,
+      "index_ok": true,
+      "timestamp_max_err_s": 4.5776367230132564e-07,
+      "sim_episode_mapping_ok": true,
+      "ok": true
+    },
+    "V6_pairing": {
+      "frames_filter_rc0": 5840,
+      "action_ne_clamped_target": 0,
+      "ok": true
+    }
+  },
+  "PASS": true
+}

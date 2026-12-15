@@ -1,0 +1,1 @@
+saros-load: workers=12 duty_pct=75 window_ms=10 seconds=70

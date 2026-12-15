@@ -1,0 +1,11 @@
+# get /data/home/root/saros/b_qnx_c4_rec_load_r2.rec -> evidence/v0.4/runs/qnx_c4_rec_load_r2/rec_qnx_c4_rec_load_r2.bin
+
+### [1] openssl dgst -sha256 '/data/home/root/saros/b_qnx_c4_rec_load_r2.rec'
+openssl dgst -sha256 '/data/home/root/saros/b_qnx_c4_rec_load_r2.rec'; echo MK""RD_1
+SHA2-256(/data/home/root/saros/b_qnx_c4_rec_load_r2.rec)= 310c381741a03a850d7ee5547986195d86dbea34a065916a7a25a2826ce565c9
+MKRD_1
+
+# base64 lines 17685, bytes 1008024, transfer 64.2 s, timeout False
+# guest sha256 310c381741a03a850d7ee5547986195d86dbea34a065916a7a25a2826ce565c9
+# host  sha256 310c381741a03a850d7ee5547986195d86dbea34a065916a7a25a2826ce565c9
+# RESULT MATCH
