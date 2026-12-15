@@ -11,6 +11,8 @@ import { pose, view, useView, type Preset } from "./store";
 import { replay } from "./replay";
 import { liveFeed } from "./live";
 import { apiUrl } from "../api";
+import { useTheme } from "../theme";
+import { boot } from "../boot";
 
 export type Layout = "stage" | "lab" | "dock";
 
@@ -75,7 +77,16 @@ function Bridge() {
   const { invalidate, gl, scene, camera, controls } = useThree() as unknown as { invalidate: () => void; gl: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; controls: OC | null };
   useEffect(() => pose.onRaw(invalidate), [invalidate]);
   const frames = useRef(0);
-  useFrame(() => { frames.current++; });
+  const after = useRef(0);
+  useFrame(() => {
+    frames.current++;
+    const b = boot.get();
+    if (!b.frame && b.model === "ok" && b.meshes.total > 0 && b.meshes.done + b.meshes.failed >= b.meshes.total) {
+      after.current++;
+      if (after.current >= 2) boot.set({ frame: true }); else invalidate();
+    }
+  });
+  useEffect(() => boot.subscribe(() => { if (!boot.get().frame) invalidate(); }), [invalidate]);
   useEffect(() => {
     // world position of each named MJCF body, converted back to the MuJoCo frame (Z-up): (x, -z, y) -> (x, y, z)
     const bodies = () => {
@@ -110,15 +121,20 @@ function Bridge() {
   return null;
 }
 
+// viewport colours per theme (the robot's materials and lighting are the same in both)
+const VIEW = { dark: { bg: "#0c0e0d", floor: "#131615", cell: "#2a2e2c", section: "#3b403d" },
+               light: { bg: "#E3E7DD", floor: "#D3D9CB", cell: "#BFC6B6", section: "#A3AC98" } } as const;
+
 function Floor() {
+  const c = VIEW[useTheme()];
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow position={[0, -0.0005, 0]}>
         <circleGeometry args={[4, 96]} />
-        <meshStandardMaterial color="#131615" roughness={0.94} metalness={0.04} />
+        <meshStandardMaterial color={c.floor} roughness={0.94} metalness={0.04} />
       </mesh>
-      <Grid position={[0, 0.0002, 0]} args={[6, 6]} cellSize={0.05} cellThickness={0.6} cellColor="#2a2e2c" sectionSize={0.25} sectionThickness={1}
-        sectionColor="#3b403d" fadeDistance={2.4} fadeStrength={1.6} infiniteGrid followCamera={false} />
+      <Grid position={[0, 0.0002, 0]} args={[6, 6]} cellSize={0.05} cellThickness={0.6} cellColor={c.cell} sectionSize={0.25} sectionThickness={1}
+        sectionColor={c.section} fadeDistance={2.4} fadeStrength={1.6} infiniteGrid followCamera={false} />
     </group>
   );
 }
@@ -140,6 +156,13 @@ function Lights() {
       </Environment>
     </>
   );
+}
+
+function ThemeBackground() {
+  const c = VIEW[useTheme()];
+  const invalidate = useThree((st) => st.invalidate);
+  useEffect(() => { invalidate(); }, [c, invalidate]);
+  return (<><color attach="background" args={[c.bg]} /><fog attach="fog" args={[c.bg, 1.9, 4.6]} /></>);
 }
 
 function Twin({ model }: { model: SO101 }) {
@@ -167,8 +190,7 @@ export function TwinCanvas({ layout, model }: { layout: Layout; model: SO101 }) 
       gl={{ antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: false }}
       onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.0; }}
       aria-label="SO-101 digital twin, 3D view">
-      <color attach="background" args={["#0c0e0d"]} />
-      <fog attach="fog" args={["#0c0e0d", 1.9, 4.6]} />
+      <ThemeBackground />
       <Lights />
       <Floor />
       <Suspense fallback={null}><Twin model={model} /></Suspense>
