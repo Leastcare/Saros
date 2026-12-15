@@ -22,7 +22,37 @@
   --font-display: "Instrument Serif", ui-serif, Georgia, serif;
 }
 
-:root { color-scheme: dark; }
+:root { color-scheme: dark; --stage-bg: #0c0e0d; --stage-rgb: 12 14 13; }
+
+/* SAGE & GRAPHITE light theme: the same semantic tokens, re-valued (no filters, no inversion).
+   accent = selected navigation / active controls / OK; ice = recorded evidence; amber = warning; red = error.
+   Text contrast on #F1F3ED: ink 11.9:1, lime (accent hover #687F4E) 4.3:1, mute 4.1:1, ice 5.4:1. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #F1F3ED;
+  --color-bg2: #F7F8F4;
+  --color-bg3: #EAF0E2;
+  --color-ink: #28332B;
+  --color-mute: #747D70;
+  --color-dim: #757D71;
+  --color-line: #D9DED2;
+  --color-line2: #C3CAB9;
+  --color-lime: #687F4E;
+  --color-ice: #3E6B79;
+  --color-amber: #956C25;
+  --color-red: #B34842;
+  --color-panel: #FFFFFF;
+  --color-accent: #78945B;
+  --color-accent-soft: #EAF0E2;
+  --stage-bg: #E3E7DD;
+  --stage-rgb: 241 243 237;
+}
+:root[data-theme="light"] ::selection { background: #EAF0E2; }
+:root[data-theme="light"] .plate { background: #FFFFFF; border-color: #D9DED2; box-shadow: none; }
+:root[data-theme="light"] .plate::before, :root[data-theme="light"] .plate::after { border-color: #9AA392; }
+:root[data-theme="light"] .scroll-thin { scrollbar-color: #C3CAB9 transparent; }
+:root[data-theme="light"] :focus-visible { outline-color: #78945B; }
+:root[data-theme="light"] select, :root[data-theme="light"] input { color-scheme: light; }
 html, body, #root { height: 100%; }
 body {
   margin: 0;

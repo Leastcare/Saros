@@ -3,15 +3,11 @@
 import * as THREE from "three";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { apiUrl, get } from "../api";
+import { apiUrl } from "../api";
+import { boot } from "../boot";
 
-export interface MJoint { name: string; type: string; axis: [number, number, number]; pos: [number, number, number]; range: [number, number] | null }
-export interface MGeom { type: string; mesh?: string; size?: number[]; pos: [number, number, number]; quat: [number, number, number, number]; rgba: [number, number, number, number]; material: string | null; name: string | null; group: number }
-export interface MBody { name: string; pos: [number, number, number]; quat: [number, number, number, number]; joints: MJoint[]; geoms: MGeom[]; children: MBody[] }
-export interface SO101 { joints: string[]; ctrlrange: Record<string, [number, number]>; bodies: MBody[]; meshes: Record<string, { file: string; bytes: number; scale: number[] }>; model_source: { file: string; sha256: string; note: string }; frame: string }
-
-let modelP: Promise<SO101> | null = null;
-export const loadModel = () => (modelP ??= get<SO101>("/model/so101"));
+export type { MJoint, MGeom, MBody, SO101 } from "./modelData";
+export { loadModel } from "./modelData";
 
 const geoms = new Map<string, Promise<THREE.BufferGeometry>>();
 let loadedBytes = 0;
@@ -31,8 +27,9 @@ export function loadMesh(name: string): Promise<THREE.BufferGeometry> {
         const c = toCreasedNormals(g, Math.PI / 6);
         g.dispose();
         c.computeBoundingSphere();
+        boot.mesh({ done: boot.get().meshes.done + 1, bytes: loadedBytes });
         return c;
-      });
+      }, (e: Error) => { boot.mesh({ failed: boot.get().meshes.failed + 1 }); throw e; });
     geoms.set(name, p);
   }
   return p;

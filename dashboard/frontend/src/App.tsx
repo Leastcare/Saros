@@ -9,6 +9,8 @@ import type { Layout } from "./twin/Scene";
 import { useLiveTwin } from "./twin/live";
 import { replay, useReplay } from "./twin/replay";
 import { pose, useView, view } from "./twin/store";
+import { theme, useTheme } from "./theme";
+import Splash from "./Splash";
 
 const Overview = lazy(() => import("./modules/Overview"));
 const Robot = lazy(() => import("./modules/Robot"));
@@ -86,6 +88,7 @@ export default function App() {
   const mode = status.error ? "ERROR" : live ? (statusLive ? "LIVE" : "LIVE · ENDED") : R.traj ? "RECORDED" : status.data ? "OFFLINE" : "…";
   return (
     <SysCtx.Provider value={ctx}>
+      <Splash />
       <Suspense fallback={null}><Stage layout={st.layout} /></Suspense>
       <TopBar active={route.id} mode={mode} />
       <AnimatePresence mode="wait">
@@ -111,6 +114,23 @@ function Clock() {
   const [t, setT] = useState(() => new Date());
   useEffect(() => { const i = setInterval(() => setT(new Date()), 1000); return () => clearInterval(i); }, []);
   return <span>{t.toISOString().slice(11, 19)} UTC</span>;
+}
+
+function ThemeToggle() {
+  const t = useTheme();
+  const light = t === "light";
+  return (
+    <button onClick={theme.toggle} aria-pressed={light} data-testid="theme-toggle"
+      aria-label={light ? "Switch to dark theme" : "Switch to light theme"} title={light ? "Dark theme" : "Light theme (Sage & Graphite)"}
+      className="flex h-7 w-7 items-center justify-center border border-line2 text-mute transition-colors hover:border-ink hover:text-ink">
+      {light ? (
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
+      ) : (
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" strokeWidth="1.4" /></svg>
+      )}
+    </button>
+  );
 }
 
 function TopBar({ active, mode }: { active: StationId; mode: string }) {
@@ -148,6 +168,7 @@ function TopBar({ active, mode }: { active: StationId; mode: string }) {
           </span>
           {s?.deployment?.read_only && <span className="border border-amber/50 px-2 py-1 text-amber" title={READ_ONLY_NOTE} data-testid="demo-stamp">PUBLIC DEMO · READ-ONLY</span>}
           {s && <span className="hidden text-mute 2xl:inline">{s.catalog.runs} runs · {s.catalog.recordings} recordings</span>}
+          <ThemeToggle />
           <span className="hidden text-mute lg:inline"><Clock /></span>
         </div>
       </div>

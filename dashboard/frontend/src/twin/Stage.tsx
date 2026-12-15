@@ -15,12 +15,12 @@ export function Stage({ layout }: { layout: Layout }) {
     ? "fixed right-0 top-[52px] bottom-0 hidden w-[30vw] border-l hair min-[1500px]:block"
     : "fixed inset-0";
   return (
-    <div className={frame + " z-0 bg-[#0c0e0d]"} data-layout={layout} id="twin-stage">
+    <div className={frame + " z-0 bg-[var(--stage-bg)]"} data-layout={layout} id="twin-stage">
       {model && <TwinCanvas layout={layout} model={model} />}
       {/* vignette: keeps overlay text legible at the edges, costs nothing */}
       <div className="pointer-events-none absolute inset-0" style={{ background: layout === "dock"
-        ? "linear-gradient(to bottom, rgb(12 14 13 / 0.0) 70%, rgb(12 14 13 / 0.9))"
-        : "radial-gradient(ellipse 70% 62% at 50% 52%, transparent 40%, rgb(12 14 13 / 0.72) 100%)" }} />
+        ? "linear-gradient(to bottom, rgb(var(--stage-rgb) / 0.0) 70%, rgb(var(--stage-rgb) / 0.9))"
+        : "radial-gradient(ellipse 70% 62% at 50% 52%, transparent 40%, rgb(var(--stage-rgb) / 0.72) 100%)" }} />
       {layout === "dock" && model && (
         <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-4">
           <DockSample />
